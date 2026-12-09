@@ -142,23 +142,27 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 
 <style>
 .guide{position:fixed;left:max(3vw,16px);bottom:76px;z-index:4;display:flex;align-items:flex-end;gap:8px;border:0;background:transparent;padding:0;cursor:pointer}
-.guide svg{width:78px;height:95px;display:block;filter:drop-shadow(0 4px 8px #0002);transition:transform .2s}
+.guide svg{width:92px;height:105px;display:block;filter:drop-shadow(0 4px 8px #0002);transition:transform .2s}
 .guide:hover svg{transform:rotate(-6deg) scale(1.05)}
 .guide .say{margin-bottom:44px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:14px 14px 14px 3px;background:var(--panel);font:600 13px Inter,sans-serif;color:var(--ink);white-space:nowrap}
 .guide.hide{display:none}
-.blob{transform-origin:0 30px;animation:squish 3.2s ease-in-out infinite}
+.blob{transform-origin:0 50px;animation:squish 3.2s ease-in-out infinite}
 .guide .blob{animation-duration:4.6s}
 .guide .awake{display:none}
 .guide:hover .awake,.guide:focus-visible .awake{display:inline}
 .guide:hover .asleep,.guide:focus-visible .asleep{display:none}
+.wave{transform-origin:-31px 6px;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.pupils{animation:look 2.6s steps(1) infinite}
+@keyframes look{0%{transform:none}40%{transform:translate(-3px,1px)}70%{transform:translate(1px,-2px)}}
 .zz{opacity:0;animation:zfloat 3.6s ease-in-out infinite}.z2{animation-delay:1.2s}.z3{animation-delay:2.4s}
 @keyframes squish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.05,.95) translateY(1px)}}
 @keyframes zfloat{0%{opacity:0;transform:translate(-4px,8px)}25%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(5px,-6px)}}
-@media (prefers-reduced-motion:reduce){.blob{animation:none}.zz{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.blob,.wave,.pupils{animation:none}.zz{animation:none;opacity:1}}
 #chat{position:fixed;left:max(3vw,16px);bottom:16px;z-index:6;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:none;flex-direction:column;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px #0002;overflow:hidden}
 #chat.open{display:flex}
 #chat header{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;border-bottom:1px solid var(--line)}
-#chat header svg{width:38px;height:38px;flex:none}
+#chat header svg{width:46px;height:46px;flex:none}
 #chat header b{font:700 15px Archivo,Inter,sans-serif;display:block}
 #chat header small{font-size:12px;color:var(--mute)}
 #chat header button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:18px}
@@ -175,9 +179,9 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 #chat form button{min-height:42px;padding:0 16px;border-radius:21px;border:0;background:var(--ink);color:var(--bg);font:600 14px Inter,sans-serif}
 #chat .fine{padding:0 14px 10px;font-size:11px;color:var(--mute)}
 </style>
-<button class="guide" id="guideBtn" aria-label="Ask my guide about Rodrigo's work"><svg id="guideFace" viewBox="-40 -72 92 112" aria-hidden="true"></svg><span class="say">Psst, ask me anything</span></button>
+<button class="guide" id="guideBtn" aria-label="Ask my guide about Rodrigo's work"><svg id="guideFace" viewBox="-56 -74 116 132" aria-hidden="true"></svg><span class="say">Psst, ask me anything</span></button>
 <section id="chat" aria-label="Ask about Rodrigo">
-  <header><svg id="guideFace2" viewBox="-40 -44 80 84" aria-hidden="true"></svg><div><b>Ask about Rodrigo</b><small>I know his CV, projects and this map</small></div><button id="chatClose" aria-label="Close chat">×</button></header>
+  <header><svg id="guideFace2" viewBox="-56 -58 116 116" aria-hidden="true"></svg><div><b>Ask about Rodrigo</b><small>I know his CV, projects and this map</small></div><button id="chatClose" aria-label="Close chat">×</button></header>
   <div class="msgs" id="msgs" aria-live="polite"></div>
   <div class="sugg" id="sugg"></div>
   <form id="chatForm"><input id="chatIn" maxlength="500" placeholder="Ask about his work…" aria-label="Your question" autocomplete="off"><button>Ask</button></form>
@@ -434,25 +438,41 @@ document.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>{const key=b.d
 
 
 // ── Guide avatar + chat ──
-function drawFace(el,sleepy){const r=rough.svg(el),NS='http://www.w3.org/2000/svg',ink='#3a2a22';
+function drawFace(el,sleepy){const r=rough.svg(el),NS='http://www.w3.org/2000/svg',ink='#3a2a22',paper='#fffbf2';
   const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
   const body=mk('g',{class:'blob'});el.append(body);
   const Z=(g,x,y,s,o)=>{g.append(r.linearPath([[x,y],[x+s,y],[x,y+s],[x+s,y+s]],{...o,strokeWidth:1.8}))};
+  const hand=(g,x,y,a,o)=>[-0.6,0,0.6].forEach(d=>g.append(r.line(x,y,x+Math.cos(a+d)*6,y+Math.sin(a+d)*6,{...o,strokeWidth:1.6})));
   for(let f=0;f<3;f++){
-    const o={roughness:1.3,seed:5+f*17,stroke:ink,strokeWidth:1.7,bowing:1.2};
+    const o={roughness:1.4,seed:5+f*17,stroke:ink,strokeWidth:1.8,bowing:1.4};
     const fr=mk('g',{class:'fr'});if(f)fr.style.display='none';body.append(fr);
+    // legs: one knobbly knee, mismatched feet
+    fr.append(r.linearPath([[-12,32],[-13,46],[-22,50]],o));
+    fr.append(r.linearPath([[12,32],[17,41],[12,49],[21,51]],o));
+    fr.append(r.circle(17,41,3.5,{...o,fill:ink,fillStyle:'solid'}));
+    // body
     fr.append(r.path('M-31 22 C-37 -4 -22 -36 0 -36 C23 -36 36 -6 32 20 C30 35 -27 37 -31 22 Z',{...o,fill:'#ec8b74',fillStyle:'hachure',hachureGap:3.4,fillWeight:1.5,hachureAngle:-38}));
-    fr.append(r.path('M-21 -17 Q-15 -26 -6 -28',{...o,stroke:'#fffbf2',strokeWidth:2.6}));
-    fr.append(r.ellipse(-21,13,10,6,{...o,stroke:'none',fill:'#d9534f',fillStyle:'zigzag',hachureGap:2.2,fillWeight:1}));
-    fr.append(r.ellipse(21,13,10,6,{...o,stroke:'none',fill:'#d9534f',fillStyle:'zigzag',hachureGap:2.2,fillWeight:1}));
+    // one curly hair
+    fr.append(r.path('M2 -36 C-1 -46 10 -50 9 -42 C8 -35 -1 -42 5 -54',o));
+    fr.append(r.ellipse(-22,15,9,5,{...o,stroke:'none',fill:'#d9534f',fillStyle:'zigzag',hachureGap:2.2,fillWeight:1}));
+    fr.append(r.ellipse(22,13,9,5,{...o,stroke:'none',fill:'#d9534f',fillStyle:'zigzag',hachureGap:2.2,fillWeight:1}));
+    // awake: mismatched googly eyes, waving noodle arm, goofy grin
     const aw=mk('g',{class:'awake'});fr.append(aw);
-    [-11,11].forEach(x=>{aw.append(r.ellipse(x,2,15,19,{...o,fill:'#2a1f1c',fillStyle:'solid'}));aw.append(r.circle(x+2.6,-2.6,5,{...o,stroke:'none',fill:'#fffbf2',fillStyle:'solid'}))});
-    aw.append(r.path('M-4 15 Q0 20 4 15',o));
+    aw.append(r.circle(-11,0,21,{...o,fill:paper,fillStyle:'solid'}));
+    aw.append(r.circle(12,-3,13,{...o,fill:paper,fillStyle:'solid'}));
+    const p=mk('g',{class:'pupils'});aw.append(p);
+    p.append(r.circle(-7,3,5.5,{...o,fill:ink,fillStyle:'solid'}));p.append(r.circle(9,-5,4,{...o,fill:ink,fillStyle:'solid'}));
+    aw.append(r.path('M-7 15 Q1 23 8 13',o));aw.append(r.rectangle(-1,16.5,3.5,3.5,{...o,strokeWidth:1.2,fill:paper,fillStyle:'solid'}));
+    const wv=mk('g',{class:'wave'});aw.append(wv);
+    wv.append(r.curve([[-31,6],[-42,-2],[-46,-16],[-43,-26]],o));hand(wv,-43,-26,-1.9,o);
+    aw.append(r.curve([[31,10],[44,16],[50,26],[46,33]],o));hand(aw,46,33,1.6,o);
     if(sleepy){
       const as=mk('g',{class:'asleep'});fr.append(as);
-      as.append(r.path('M-17 3 Q-11 8 -5 3',{...o,strokeWidth:2}));as.append(r.path('M5 3 Q11 8 17 3',{...o,strokeWidth:2}));
-      as.append(r.ellipse(0,16,4,3,o));
-      [[24,-34,7,'z1'],[31,-48,9,'z2'],[38,-64,11,'z3']].forEach(([x,y,sz,c])=>{const g=mk('g',{class:'zz '+c});as.append(g);Z(g,x,y,sz,o)});
+      as.append(r.line(-19,1,-4,3,{...o,strokeWidth:2}));as.append(r.line(6,1,17,-1,{...o,strokeWidth:2}));
+      as.append(r.ellipse(1,16,4,3,o));
+      as.append(r.curve([[-31,10],[-40,20],[-40,32]],o));hand(as,-40,32,1.7,o);
+      as.append(r.curve([[31,12],[40,22],[39,33]],o));hand(as,39,33,1.5,o);
+      [[26,-38,7,'z1'],[34,-52,9,'z2'],[42,-68,11,'z3']].forEach(([x,y,sz,c])=>{const g=mk('g',{class:'zz '+c});as.append(g);Z(g,x,y,sz,o)});
     }
   }
   return body;
