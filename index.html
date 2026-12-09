@@ -146,6 +146,11 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 .guide:hover svg{transform:rotate(-6deg) scale(1.05)}
 .guide .say{margin-bottom:38px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:14px 14px 14px 3px;background:var(--panel);font:600 13px Inter,sans-serif;color:var(--ink);white-space:nowrap}
 .guide.hide{display:none}
+.blob{transform-origin:0 30px;animation:squish 3.2s ease-in-out infinite}
+.eyes{transform-origin:0 2px;animation:blink 5s infinite}
+@keyframes squish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.05,.95) translateY(1px)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.blob,.eyes{animation:none}}
 #chat{position:fixed;left:max(3vw,16px);bottom:16px;z-index:6;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:none;flex-direction:column;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px #0002;overflow:hidden}
 #chat.open{display:flex}
 #chat header{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;border-bottom:1px solid var(--line)}
@@ -425,14 +430,15 @@ document.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>{const key=b.d
 
 
 // ── Guide avatar + chat ──
-function drawFace(el,seed){const r=rough.svg(el),o={roughness:1.2,seed,strokeWidth:1.8,stroke:'#3a2a22'};
-  el.append(r.circle(0,6,58,{...o,fill:'#e7b48c',fillStyle:'solid'}));
-  el.append(r.path('M-30 -6 Q-30 -36 0 -37 Q30 -36 30 -6 Z',{...o,fill:'#b9542f',fillStyle:'hachure',hachureGap:3}));
-  el.append(r.line(-36,-6,36,-6,{...o,strokeWidth:3}));
-  el.append(r.line(0,-37,0,-12,o));
-  el.append(r.circle(-10,8,5,{...o,fill:'#3a2a22',fillStyle:'solid'}));el.append(r.circle(10,8,5,{...o,fill:'#3a2a22',fillStyle:'solid'}));
-  el.append(r.path('M-10 20 Q0 28 10 20',o));
-  el.append(r.circle(-19,18,7,{...o,stroke:'none',fill:'#e07a5f88',fillStyle:'solid'}));el.append(r.circle(19,18,7,{...o,stroke:'none',fill:'#e07a5f88',fillStyle:'solid'}));
+function drawFace(el,seed){const r=rough.svg(el),o={roughness:1.1,seed,strokeWidth:1.8,stroke:'#3a2a22'},NS='http://www.w3.org/2000/svg';
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const body=mk('g',{class:'blob'});el.append(body);
+  body.append(r.path('M-31 22 C-37 -4 -22 -36 0 -36 C23 -36 36 -6 32 20 C30 35 -27 37 -31 22 Z',{...o,fill:'#ec8b74',fillStyle:'solid'}));
+  body.append(r.path('M-20 -18 Q-14 -27 -5 -29',{...o,stroke:'#fff8',strokeWidth:3}));
+  const eyes=mk('g',{class:'eyes'});body.append(eyes);
+  [-11,11].forEach(x=>{eyes.append(mk('ellipse',{cx:x,cy:2,rx:7.5,ry:9.5,fill:'#2a1f1c'}));eyes.append(mk('circle',{cx:x+2.6,cy:-2.5,r:2.8,fill:'#fff'}));eyes.append(mk('circle',{cx:x-2.4,cy:5.5,r:1.3,fill:'#fff'}))});
+  body.append(mk('ellipse',{cx:-22,cy:13,rx:5,ry:3,fill:'#d9534f55'}));body.append(mk('ellipse',{cx:22,cy:13,rx:5,ry:3,fill:'#d9534f55'}));
+  body.append(r.path('M-4 15 Q0 19.5 4 15',{...o,strokeWidth:1.6}));
 }
 drawFace(document.getElementById('guideFace'),7);drawFace(document.getElementById('guideFace2'),11);
 const chat=document.getElementById('chat'),gBtn=document.getElementById('guideBtn'),msgs=document.getElementById('msgs'),chatIn=document.getElementById('chatIn'),sugg=document.getElementById('sugg');
