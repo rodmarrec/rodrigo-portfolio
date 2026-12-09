@@ -58,7 +58,7 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 @media(max-width:700px){.acts .btn{padding:0 14px}#fit{display:none}}
 </style>
 <header class="top">
-  <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
+  <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p><div class="poplinks"><a class="li" href="/about/">About me</a><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
 </header>
 
 <style>
@@ -80,9 +80,13 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 .chip{min-height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;gap:7px;font-size:13px}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:var(--bg)}
+@media(max-width:700px){.key{width:auto;max-width:calc(100vw - 32px)}.key[open]{width:calc(100vw - 32px)}.key summary .long{display:none}.key[open] summary .long{display:inline}
+.tools .zoom,.vrow .li{display:none}.poplinks{display:flex!important}
+.keyopen .tools,.keyopen .guide{display:none}#panel .tourbar{margin:30px 0 16px!important}.key summary{gap:10px}.guide{bottom:68px}.guide svg{width:74px;height:84px}.guide .say{margin-bottom:34px;font-size:12px}}
+.poplinks{display:none;gap:8px;margin-top:12px}
 </style>
 <details class="key" id="key">
-  <summary>Key &amp; skill filters</summary>
+  <summary><span>Key<span class="long"> &amp; skill filters</span></span></summary>
   <div class="kin">
     <div class="legend"><span><i class="walk"></i>My path, with arrows in the direction I went</span><span><i class="thread"></i>A skill carried from one chapter to the next</span><span><i class="big"></i>Bigger badge = more time there</span><span><i class="sq"></i>Tilted square = maker project (built on my own time)</span></div>
     <h3>Show one skill</h3>
@@ -475,7 +479,7 @@ function bubble(cls,text){const d=document.createElement('div');d.className='m '
 function openChat(){chat.classList.add('open');gBtn.classList.add('hide');if(!msgs.children.length){bubble('b','Hi! I\u2019m Rodrigo\u2019s guide. Ask me about his experience, skills or side projects, and I\u2019ll point you to the right spot on the map.');sugg.innerHTML=SUGG.map(q=>`<button type="button">${esc(q)}</button>`).join('');sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent))}setTimeout(()=>chatIn.focus(),50)}
 function closeChat(){chat.classList.remove('open');if(!document.getElementById('key').open)gBtn.classList.remove('hide')}
 gBtn.onclick=openChat;document.getElementById('chatClose').onclick=closeChat;
-document.getElementById('key').addEventListener('toggle',e=>{if(!chat.classList.contains('open'))gBtn.classList.toggle('hide',e.target.open)});
+document.getElementById('key').addEventListener('toggle',e=>{document.body.classList.toggle('keyopen',e.target.open);if(!chat.classList.contains('open'))gBtn.classList.toggle('hide',e.target.open)});
 document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=chatIn.value.trim();if(q)ask(q)};
 async function ask(q){if(busy)return;busy=true;sugg.innerHTML='';chatIn.value='';bubble('u',q);convo.push({role:'user',content:q});const wait=bubble('b dots','Thinking…');
   try{const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:convo.slice(-6)})});
