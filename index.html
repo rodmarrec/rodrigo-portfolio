@@ -56,7 +56,7 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
     <h1>Rodrigo's career, mapped by hand</h1>
     <p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p>
   </div>
-  <div class="acts"><button class="btn primary" id="tour">Take the tour</button><button class="btn" id="fit">See it all</button></div>
+  <div class="acts"><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
 </header>
 
 <style>
@@ -127,6 +127,13 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 #panel .threads{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 #panel .threads em{font-style:normal;font-size:13px;padding:4px 10px;border-radius:12px;border:1px solid var(--line)}
 #panel .nav{display:flex;gap:8px;margin-top:22px}
+#panel .tourbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 52px 16px 0;padding:8px 8px 8px 14px;border:1px solid var(--line);border-radius:22px}
+#panel .tourbar .lbl{flex:1;font:600 13px Inter,sans-serif;white-space:nowrap}
+#panel .tourbar .bar{order:3;flex-basis:100%;margin:0 6px 4px 0;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+#panel .tourbar .bar i{display:block;height:100%;width:100%;background:var(--path);transform-origin:left;animation:tourfill linear forwards}
+@keyframes tourfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#panel .tourbar button{min-width:44px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600}
+#panel .tourbar button.pp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #panel .note{font-size:13px;color:var(--mute);margin-top:8px}
 #panel .art{margin:18px 0 6px}#panel .art img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}#panel .art figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 #panel .visit{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 16px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-decoration:none}
@@ -352,17 +359,35 @@ function open(id){
    (n.imgs||[]).map(m=>`<figure class="art"><img alt="${esc(m.cap)}"><figcaption>${esc(m.cap)}</figcaption></figure>`).join('')+(n.links||[]).map(l=>`<a class="visit" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>${l[2]?`<p class="note">${esc(l[2])}</p>`:''}`).join('')+(n.note?`<p class="note">${esc(n.note)}</p>`:'')+
    `<div class="nav"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>`;
   pbody.querySelectorAll('.art img').forEach((im,k)=>im.src=n.imgs[k].src);
-  const i=order.indexOf(id);
-  document.getElementById('prev').onclick=()=>open(order[(i+order.length-1)%order.length]);
-  document.getElementById('next').onclick=()=>open(order[(i+1)%order.length]);
+  if(tour){const k=tour.list.indexOf(id);if(k<0)stopTour();else if(k!==tour.i){tour.i=k;tour.paused=false;arm(DWELL)}}
+  const seq=tour?tour.list:order,i=seq.indexOf(id);
+  document.getElementById('prev').onclick=()=>{const t=seq[(i+seq.length-1)%seq.length];tour?tourGo(seq.indexOf(t)):open(t)};
+  document.getElementById('next').onclick=()=>{const t=seq[(i+1)%seq.length];tour?tourGo(seq.indexOf(t)):open(t)};
+  if(tour)renderTourBar();
   panel.classList.add('open');applyFocus();centerOn(n);
 }
-function closePanel(){panel.classList.remove('open');current=null;applyFocus()}
+function closePanel(){stopTour();panel.classList.remove('open');current=null;applyFocus()}
 document.getElementById('close').onclick=closePanel;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();if(current&&e.key==='ArrowRight')document.getElementById('next').click();if(current&&e.key==='ArrowLeft')document.getElementById('prev').click()});
-let tourTimer=null;
-function stopTour(){clearTimeout(tourTimer);tourTimer=null;document.getElementById('tour').textContent='Take the tour'}
-document.getElementById('tour').onclick=()=>{if(tourTimer!==null){stopTour();return}const TOUR=[...PATH,'next'];let i=0;const step=()=>{open(TOUR[i]);document.getElementById('tour').textContent='Stop tour';i++;tourTimer=i<TOUR.length?setTimeout(step,7500):(setTimeout(stopTour,7500),null)};step()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();if(tour&&e.key===' '&&!/^(BUTTON|A|INPUT)$/.test(document.activeElement.tagName)){e.preventDefault();togglePause()}if(current&&e.key==='ArrowRight')document.getElementById('next').click();if(current&&e.key==='ArrowLeft')document.getElementById('prev').click()});
+// tours: each stop lingers DWELL ms; pause/play from the panel
+const DWELL=7500;
+const TOURS={career:{list:[...PATH,'next'],name:'Career walk'},village:{list:['pub','etsy','art','specimen','hero','registry','pw','agent','books'],name:'Maker\u2019s village'}};
+const TOUR_LABEL={career:'Walk my career',village:'Visit the Maker\u2019s village'};
+let tour=null;
+function tourBtns(){document.querySelectorAll('[data-tour]').forEach(b=>{const on=tour&&tour.key===b.dataset.tour;b.textContent=on?'Stop tour':TOUR_LABEL[b.dataset.tour]})}
+function stopTour(){if(!tour)return;clearTimeout(tour.timer);tour=null;tourBtns();const tb=pbody.querySelector('.tourbar');if(tb)tb.remove()}
+function arm(ms){clearTimeout(tour.timer);tour.started=performance.now();tour.left=ms;tour.timer=setTimeout(()=>{if(tour.i<tour.list.length-1)tourGo(tour.i+1);else stopTour()},ms)}
+function tourGo(i){tour.i=i;tour.paused=false;arm(DWELL);open(tour.list[i])}
+function togglePause(){if(!tour)return;if(tour.paused){tour.paused=false;arm(tour.left)}else{clearTimeout(tour.timer);tour.left=Math.max(0,tour.left-(performance.now()-tour.started));tour.paused=true}renderTourBar(true)}
+function renderTourBar(keep){
+  let tb=pbody.querySelector('.tourbar');
+  if(!tb||!keep){if(tb)tb.remove();tb=document.createElement('div');tb.className='tourbar';
+    tb.innerHTML=`<span class="lbl">${esc(TOURS[tour.key].name)} · ${tour.i+1} of ${tour.list.length}</span><span class="bar"><i style="animation-duration:${DWELL}ms"></i></span><button class="pp"></button><button class="st" aria-label="End tour">End</button>`;
+    pbody.prepend(tb);tb.querySelector('.pp').onclick=togglePause;tb.querySelector('.st').onclick=stopTour}
+  const pp=tb.querySelector('.pp');pp.textContent=tour.paused?'\u25B6 Play':'\u275A\u275A Pause';pp.setAttribute('aria-label',tour.paused?'Resume tour':'Pause tour');
+  tb.querySelector('.bar i').style.animationPlayState=tour.paused?'paused':'running';
+}
+document.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>{const key=b.dataset.tour,was=tour&&tour.key;stopTour();if(was===key)return;tour={key,list:TOURS[key].list,i:0};tourBtns();tourGo(0)});
 
 const redraw=()=>draw();
 draw();startView();
