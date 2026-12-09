@@ -140,6 +140,40 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 </style>
 <aside id="panel" aria-live="polite"><button class="x" id="close" aria-label="Close">×</button><div id="pbody"></div></aside>
 
+<style>
+.guide{position:fixed;left:max(3vw,16px);bottom:76px;z-index:4;display:flex;align-items:flex-end;gap:8px;border:0;background:transparent;padding:0;cursor:pointer}
+.guide svg{width:68px;height:68px;display:block;filter:drop-shadow(0 4px 8px #0002);transition:transform .2s}
+.guide:hover svg{transform:rotate(-6deg) scale(1.05)}
+.guide .say{margin-bottom:38px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:14px 14px 14px 3px;background:var(--panel);font:600 13px Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.guide.hide{display:none}
+#chat{position:fixed;left:max(3vw,16px);bottom:16px;z-index:6;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:none;flex-direction:column;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px #0002;overflow:hidden}
+#chat.open{display:flex}
+#chat header{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;border-bottom:1px solid var(--line)}
+#chat header svg{width:38px;height:38px;flex:none}
+#chat header b{font:700 15px Archivo,Inter,sans-serif;display:block}
+#chat header small{font-size:12px;color:var(--mute)}
+#chat header button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:18px}
+#chat .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+#chat .m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+#chat .m.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+#chat .m.u{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+#chat .m.dots{color:var(--mute)}
+#chat .go{align-self:flex-start;min-height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--path);background:transparent;color:var(--ink);font:600 13px Inter,sans-serif}
+#chat .sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+#chat .sugg button{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:transparent;font-size:13px;color:var(--ink)}
+#chat form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+#chat input{flex:1;min-width:0;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px Inter,sans-serif}
+#chat form button{min-height:42px;padding:0 16px;border-radius:21px;border:0;background:var(--ink);color:var(--bg);font:600 14px Inter,sans-serif}
+#chat .fine{padding:0 14px 10px;font-size:11px;color:var(--mute)}
+</style>
+<button class="guide" id="guideBtn" aria-label="Ask my guide about Rodrigo's work"><svg id="guideFace" viewBox="-40 -44 80 84" aria-hidden="true"></svg><span class="say">Ask me anything</span></button>
+<section id="chat" aria-label="Ask about Rodrigo">
+  <header><svg id="guideFace2" viewBox="-40 -44 80 84" aria-hidden="true"></svg><div><b>Ask about Rodrigo</b><small>I know his CV, projects and this map</small></div><button id="chatClose" aria-label="Close chat">×</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="sugg" id="sugg"></div>
+  <form id="chatForm"><input id="chatIn" maxlength="500" placeholder="Ask about his work…" aria-label="Your question" autocomplete="off"><button>Ask</button></form>
+  <div class="fine">AI answers can be wrong. For anything important, ask Rodrigo on LinkedIn.</div>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
 {
@@ -388,6 +422,36 @@ function renderTourBar(keep){
   tb.querySelector('.bar i').style.animationPlayState=tour.paused?'paused':'running';
 }
 document.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>{const key=b.dataset.tour,was=tour&&tour.key;stopTour();if(was===key)return;tour={key,list:TOURS[key].list,i:0};tourBtns();tourGo(0)});
+
+
+// ── Guide avatar + chat ──
+function drawFace(el,seed){const r=rough.svg(el),o={roughness:1.2,seed,strokeWidth:1.8,stroke:'#3a2a22'};
+  el.append(r.circle(0,6,58,{...o,fill:'#e7b48c',fillStyle:'solid'}));
+  el.append(r.path('M-30 -6 Q-30 -36 0 -37 Q30 -36 30 -6 Z',{...o,fill:'#b9542f',fillStyle:'hachure',hachureGap:3}));
+  el.append(r.line(-36,-6,36,-6,{...o,strokeWidth:3}));
+  el.append(r.line(0,-37,0,-12,o));
+  el.append(r.circle(-10,8,5,{...o,fill:'#3a2a22',fillStyle:'solid'}));el.append(r.circle(10,8,5,{...o,fill:'#3a2a22',fillStyle:'solid'}));
+  el.append(r.path('M-10 20 Q0 28 10 20',o));
+  el.append(r.circle(-19,18,7,{...o,stroke:'none',fill:'#e07a5f88',fillStyle:'solid'}));el.append(r.circle(19,18,7,{...o,stroke:'none',fill:'#e07a5f88',fillStyle:'solid'}));
+}
+drawFace(document.getElementById('guideFace'),7);drawFace(document.getElementById('guideFace2'),11);
+const chat=document.getElementById('chat'),gBtn=document.getElementById('guideBtn'),msgs=document.getElementById('msgs'),chatIn=document.getElementById('chatIn'),sugg=document.getElementById('sugg');
+const convo=[];let busy=false;
+const SUGG=['What is he best at?','How has he used AI?','Show me his side projects','Has he run Airtable at scale?'];
+function bubble(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function openChat(){chat.classList.add('open');gBtn.classList.add('hide');if(!msgs.children.length){bubble('b','Hi! I\u2019m Rodrigo\u2019s guide. Ask me about his experience, skills or side projects, and I\u2019ll point you to the right spot on the map.');sugg.innerHTML=SUGG.map(q=>`<button type="button">${esc(q)}</button>`).join('');sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent))}setTimeout(()=>chatIn.focus(),50)}
+function closeChat(){chat.classList.remove('open');if(!document.getElementById('key').open)gBtn.classList.remove('hide')}
+gBtn.onclick=openChat;document.getElementById('chatClose').onclick=closeChat;
+document.getElementById('key').addEventListener('toggle',e=>{if(!chat.classList.contains('open'))gBtn.classList.toggle('hide',e.target.open)});
+document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=chatIn.value.trim();if(q)ask(q)};
+async function ask(q){if(busy)return;busy=true;sugg.innerHTML='';chatIn.value='';bubble('u',q);convo.push({role:'user',content:q});const wait=bubble('b dots','Thinking…');
+  try{const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:convo.slice(-6)})});
+    let d={};try{d=await r.json()}catch(_){}
+    if(!r.ok||!d.answer)throw new Error(d.error||'The guide only works on the live site.');
+    wait.className='m b';wait.textContent=d.answer;convo.push({role:'assistant',content:d.answer});
+    if(d.node&&byId[d.node]){const b=document.createElement('button');b.className='go';b.textContent='See '+byId[d.node].name+' on the map \u2192';b.onclick=()=>{stopTour();open(d.node);if(innerWidth<800)closeChat()};msgs.append(b);if(innerWidth>=800){stopTour();open(d.node)}}
+  }catch(err){wait.className='m b';wait.textContent=err instanceof TypeError?'I can\u2019t reach my brain from here. I only work on Rodrigo\u2019s live site.':err.message;convo.pop()}
+  msgs.scrollTop=msgs.scrollHeight;busy=false;chatIn.focus()}
 
 const redraw=()=>draw();
 draw();startView();
