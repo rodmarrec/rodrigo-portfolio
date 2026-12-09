@@ -13,6 +13,9 @@ export default function Header({ isDark, onToggleTheme }) {
         <div className="header-eyebrow">Interface Studio</div>
         <div className="header-top-actions">
           <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+          <a href="/map/" className="map-btn">
+            Explore my career map <span aria-hidden="true">→</span>
+          </a>
           <a
             href="https://www.linkedin.com/in/rodrigo-marron/"
             target="_blank"
