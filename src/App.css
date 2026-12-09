@@ -1014,3 +1014,27 @@ body {
   display: block;
   line-height: 1;
 }
+
+/* ── About page ── */
+.about-nav {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 48px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bio-label { font-size: 13px; }
+.bio-text { gap: 20px; }
+.bio-text p { font-size: 17px; line-height: 1.8; }
+.bio-text p:first-child { font-size: 19px; }
+
+@media (max-width: 768px) {
+  .about-nav { padding: 24px 24px 20px; }
+  .bio-text p { font-size: 16px; }
+  .bio-text p:first-child { font-size: 17px; }
+}
