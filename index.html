@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Career Map Prototype</title>
-<meta name="claude:search" content="A hand-drawn career map in the style of a design-thinking mind map and flow map. Each career chapter is a sketched badge on a colored plaza, grouped into city areas with trees, ponds and little mountains, and labeled with callouts. A terracotta walkway with arrows traces the real path from Mexico onward, and colored skill threads weave across the ground like a tapestry. A view cube switches between plan, 3D and elevation views; you pan, zoom, filter by skill and click a badge to read its story.">
+<meta name="claude:search" content="A hand-drawn career map in the style of a design-thinking mind map and flow map. Each career chapter is a sketched badge on a colored plaza, grouped into city areas with trees, ponds and little mountains, and labeled with callouts. A terracotta walkway with arrows traces the real path from Mexico onward, and colored skill threads weave across the ground like a tapestry. Buttons switch between plan, 3D and elevation views; you pan, zoom, filter by skill and click a badge to read its story.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@
    IDEA: a design-thinking mind map drawn as a flow map: city clusters, a walkway with arrows, skill threads woven like a tapestry.
    PICTURE: the map fills the screen; sketched badges on plazas, terracotta walkway, colored threads on the ground, callout labels.
    COLOUR and TYPE: warm paper, sepia ink, cobalt, jade, aqua, violet, rosa; Kalam for hand lettering, Archivo + Inter for the interface.
-   LAYOUT: title top left, actions top right, key box bottom left, view cube and zoom bottom right, story panel from the right. */
+   LAYOUT: About + actions top right, key box bottom left, view switch and zoom bottom right, story panel from the right. */
 :root{color-scheme:light dark;--bg:light-dark(#f6efe4,#221a20);--ink:light-dark(#3a2a22,#f3e7da);--mute:light-dark(#6f5b4c,#c4b2a4);--panel:light-dark(#fffaf3f2,#2a2028f2);--line:light-dark(#dccbb6,#4a3b45);--paper:light-dark(#fffaf2,#2d242b);--path:light-dark(#b9542f,#e27b4e);--sys:#2f5fb3;--air:#2e9466;--auto:#2aa7bd;--ai:#8a6fd6;--make:#e04f8c;--design:#e2a400}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,21 +42,23 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 <svg id="map" aria-label="Hand-drawn career map"><defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .06 0"/></filter><path id="measure"/></defs><rect width="100%" height="100%" filter="url(#grain)"/><g id="world"></g></svg>
 
 <style>
-.top{position:fixed;left:0;right:0;top:0;padding:18px max(3vw,16px);display:flex;gap:16px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.top{position:fixed;left:0;right:0;top:0;padding:18px max(3vw,16px);display:flex;gap:16px;align-items:flex-start;justify-content:flex-end;pointer-events:none;z-index:3}
 .top>*{pointer-events:auto}
-.ttl h1{font-size:clamp(26px,3.4vw,40px);font-weight:800}
-.ttl p{margin:6px 0 0;color:var(--mute);max-width:46ch;font-size:15px}
-.acts{display:flex;gap:8px;flex:none}
+.acts{position:relative;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.about summary{list-style:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:'\25BE';font-size:12px;transition:transform .2s}
+.about[open] summary::after{transform:rotate(180deg)}
+.about[open] summary{border-color:var(--ink)}
+.aboutpop{position:absolute;left:0;top:52px;width:min(380px,calc(100vw - 32px));padding:18px 20px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px #0002}
+.aboutpop h1{font-size:24px;font-weight:800;margin:0 0 8px}
+.aboutpop p{margin:0 0 8px;color:var(--mute);font-size:15px}.aboutpop p:last-child{margin:0}
 .btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media(max-width:700px){.ttl p{display:none}.acts .btn{padding:0 14px}#fit{display:none}}
+@media(max-width:700px){.acts .btn{padding:0 14px}#fit{display:none}}
 </style>
 <header class="top">
-  <div class="ttl">
-    <h1>Rodrigo's career, mapped by hand</h1>
-    <p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p>
-  </div>
-  <div class="acts"><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
+  <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
 </header>
 
 <style>
@@ -90,11 +92,6 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 
 <style>
 .tools{position:fixed;right:max(3vw,16px);bottom:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.cubewrap{width:64px;height:64px;perspective:240px;margin-bottom:6px}
-.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s ease}
-.face{position:absolute;inset:0;display:grid;place-items:center;border:1.5px solid var(--ink);background:var(--panel);font:700 10px Inter,sans-serif;color:var(--ink);backface-visibility:hidden;cursor:pointer;user-select:none}
-.face:hover{color:var(--path)}
-.f-front{transform:translateZ(32px)}.f-right{transform:rotateY(90deg) translateZ(32px)}.f-top{transform:rotateX(90deg) translateZ(32px)}.f-back{transform:rotateY(180deg) translateZ(32px)}.f-left{transform:rotateY(-90deg) translateZ(32px)}
 .views,.zoom{display:flex;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
 .views button{min-height:40px;padding:0 11px;border:0;background:transparent;font-size:12px;font-weight:600}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -103,10 +100,8 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 .vrow{display:flex;gap:8px;align-items:center}
 .li{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);font:600 12px Inter,sans-serif;text-decoration:none}
 .li:hover{color:var(--path);border-color:var(--path)}
-@media(max-width:700px){.cubewrap{display:none}}
 </style>
 <div class="tools">
-  <div class="cubewrap" aria-hidden="true"><div class="cube" id="cube"><div class="face f-front" data-v="elev">Front</div><div class="face f-right" data-v="iso">3D</div><div class="face f-top" data-v="plan">Top</div><div class="face f-back" data-v="elev">Back</div><div class="face f-left" data-v="iso">3D</div></div></div>
   <div class="vrow"><a class="li" href="/about/">About me</a><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
 <div class="views" id="views" aria-label="Views"><button data-v="plan" aria-pressed="false">Plan</button><button data-v="iso" aria-pressed="true">3D</button><button data-v="elev" aria-pressed="false">Elevation</button></div></div>
   <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
@@ -373,14 +368,11 @@ svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0
 document.getElementById('zin').onclick=()=>zoomAt(1.25);document.getElementById('zout').onclick=()=>zoomAt(.8);
 document.getElementById('fit').onclick=()=>{closePanel();stopTour();const f=fitAll();goTo(f.x,f.y,f.k)};
 
-// views: plan, 3D, elevation, driven by the cube or the buttons
-const cube=document.getElementById('cube');
-const CUBE={plan:'rotateX(-90deg)',iso:'rotateX(-28deg) rotateY(-38deg)',elev:'rotateX(0deg)'};
-function setView(v){if(v===mode)return;mode=v;pr=PROJ[v];setH();cube.style.transform=CUBE[v];
+// views: plan, 3D, elevation
+function setView(v){if(v===mode)return;mode=v;pr=PROJ[v];setH();
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
   world.classList.add('fade');setTimeout(()=>{draw();if(current)centerOn(byId[current]);else startView();world.classList.remove('fade')},reduce?0:220)}
-cube.style.transform=CUBE.iso;
-document.querySelectorAll('#views button,.face').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
 
 // filters
 const chips=document.getElementById('chips');let active=null,current=null;
@@ -494,6 +486,7 @@ async function ask(q){if(busy)return;busy=true;sugg.innerHTML='';chatIn.value=''
   }catch(err){wait.className='m b';wait.textContent=err instanceof TypeError?'I can\u2019t reach my brain from here. I only work on Rodrigo\u2019s live site.':err.message;convo.pop()}
   msgs.scrollTop=msgs.scrollHeight;busy=false;chatIn.focus()}
 
+document.addEventListener('click',e=>{const ab=document.getElementById('about');if(ab.open&&!ab.contains(e.target))ab.open=false});
 const redraw=()=>draw();
 draw();startView();
 document.fonts&&document.fonts.ready.then(redraw);
