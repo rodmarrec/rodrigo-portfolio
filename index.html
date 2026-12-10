@@ -82,7 +82,7 @@ button:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid
 .chip[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:var(--bg)}
 @media(max-width:700px){.key{width:auto;max-width:calc(100vw - 32px)}.key[open]{width:calc(100vw - 32px)}.key summary .long{display:none}.key[open] summary .long{display:inline}
 .tools .zoom,.vrow .li{display:none}.poplinks{display:flex!important}
-.keyopen .tools,.keyopen .guide{display:none}#panel .tourbar{margin:30px 0 16px!important}.key summary{gap:10px}.guide{bottom:68px}.guide svg{width:74px;height:84px}.guide .say{margin-bottom:34px;font-size:12px}}
+.keyopen .tools,.keyopen .guide{display:none}.key summary{gap:10px}.guide{bottom:68px}.guide svg{width:74px;height:84px}.guide .say{margin-bottom:34px;font-size:12px}}
 .poplinks{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
 button.li{cursor:pointer}
 .linkish{border:0;background:none;padding:0;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer}
@@ -118,7 +118,10 @@ button.li{cursor:pointer}
 <style>
 #panel{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--panel);backdrop-filter:blur(10px);border-left:1px solid var(--line);padding:28px 26px 100px;transform:translateX(105%);transition:transform .35s ease;overflow-y:auto;z-index:5}
 #panel.open{transform:none}
-#panel .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px}
+#panel .pnav{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:2}
+#panel .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:20px;line-height:1;cursor:pointer}
+#panel #prev,#panel #next{font-size:28px;padding-bottom:4px}
+#pbody{padding-top:40px}
 #panel .when{color:var(--mute);font-size:14px}
 #panel .loc{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:600}
 #panel h2{font-size:34px;margin:8px 0 4px}
@@ -131,7 +134,7 @@ button.li{cursor:pointer}
 #panel .threads em{font-style:normal;font-size:13px;padding:4px 10px;border-radius:12px;border:1px solid var(--line)}
 #panel .nav{display:flex;gap:8px;margin-top:22px}
 #panel .bul{margin:4px 0 14px;padding-left:20px}#panel .bul li{margin:0 0 8px;line-height:1.5}#panel .bul li::marker{color:var(--path)}#panel p.sub{font-weight:700;margin:16px 0 6px}
-#panel .tourbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 52px 16px 0;padding:8px 8px 8px 14px;border:1px solid var(--line);border-radius:22px}
+#panel .tourbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 16px;padding:8px 8px 8px 14px;border:1px solid var(--line);border-radius:22px}
 #panel .tourbar .lbl{flex:1;font:600 13px Inter,sans-serif;white-space:nowrap}
 #panel .tourbar .bar{order:3;flex-basis:100%;margin:0 6px 4px 0;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 #panel .tourbar .bar i{display:block;height:100%;width:100%;background:var(--path);transform-origin:left;animation:tourfill linear forwards}
@@ -142,7 +145,7 @@ button.li{cursor:pointer}
 #panel .art{margin:18px 0 6px}#panel .art img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}#panel .art figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 #panel .visit{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 16px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-decoration:none}
 </style>
-<aside id="panel" aria-live="polite"><button class="x" id="close" aria-label="Close">×</button><div id="pbody"></div></aside>
+<aside id="panel" aria-live="polite"><div class="pnav"><button class="x" id="prev" aria-label="Previous stop">‹</button><button class="x" id="next" aria-label="Next stop">›</button><button class="x" id="close" aria-label="Close">×</button></div><div id="pbody"></div></aside>
 
 <style>
 .guide{position:fixed;left:max(3vw,16px);bottom:76px;z-index:4;display:flex;align-items:flex-end;gap:8px;border:0;background:transparent;padding:0;cursor:pointer}
@@ -408,7 +411,7 @@ function open(id){
    (n.stats.length?`<div class="stats">${n.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:'')+
    `<div class="threads">${n.t.map(t=>{const T=THREADS.find(x=>x.id===t);return `<em style="border-color:var(${T.c})">${esc(T.name)}</em>`}).join('')}</div>`+
    (n.imgs||[]).map(m=>`<figure class="art"><img alt="${esc(m.cap)}"><figcaption>${esc(m.cap)}</figcaption></figure>`).join('')+(n.links||[]).map(l=>`<a class="visit" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>${l[2]?`<p class="note">${esc(l[2])}</p>`:''}`).join('')+(n.note?`<p class="note">${esc(n.note)}</p>`:'')+
-   `<div class="nav"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>`;
+   ``;
   pbody.querySelectorAll('.art img').forEach((im,k)=>im.src=n.imgs[k].src);
   if(tour){const k=tour.list.indexOf(id);if(k<0)stopTour();else if(k!==tour.i){tour.i=k;tour.paused=false;arm(DWELL)}}
   const seq=tour?tour.list:order,i=seq.indexOf(id);
