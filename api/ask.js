@@ -47,7 +47,7 @@ export default async function handler(req, res) {
   const messages = history
     .filter(m => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
     .slice(-MAX_TURNS)
-    .map(m => ({ role: m.role, content: m.content.slice(0, MAX_QUESTION) }))
+    .map(m => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? MAX_QUESTION : 2000) }))
   if (!messages.length || messages[messages.length - 1].role !== 'user') {
     return res.status(400).json({ error: 'Ask a question.' })
   }
@@ -63,7 +63,10 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 400,
+        max_tokens: 600,
+        // Haiku 5.5 thinks by default and thinking counts toward max_tokens,
+        // which cut replies off mid-sentence. Short factual answers don't need it.
+        thinking: { type: 'disabled' },
         system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
         messages,
       }),
@@ -76,7 +79,13 @@ export default async function handler(req, res) {
     const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim()
     const m = text.match(/\n?\s*NODE:\s*([a-z]+)\s*$/i)
     const node = m && (NODE_IDS.includes(m[1].toLowerCase()) || SPECIAL.includes(m[1].toLowerCase())) ? m[1].toLowerCase() : null
-    const answer = (m ? text.slice(0, m.index) : text).trim()
+    let answer = (m ? text.slice(0, m.index) : text).trim()
+    if (data.stop_reason === 'max_tokens') {
+      // safety net: never show a reply that stops mid-word
+      const end = Math.max(answer.lastIndexOf('. '), answer.lastIndexOf('! '), answer.lastIndexOf('? '), answer.lastIndexOf('.\n'))
+      if (end > 0) answer = answer.slice(0, end + 1)
+      console.warn('Reply hit max_tokens', data.usage)
+    }
     return res.status(200).json({ answer, node })
   } catch (e) {
     console.error(e)
