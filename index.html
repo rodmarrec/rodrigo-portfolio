@@ -99,7 +99,7 @@ button.li{cursor:pointer}
 <details class="key" id="key">
   <summary><span>Key<span class="long"> &amp; skill filters</span></span></summary>
   <div class="kin">
-    <div class="legend"><span><i class="walk"></i>My path, with arrows in the direction I went</span><span><i class="thread"></i>A skill carried from one chapter to the next</span><span><i class="big"></i>Bigger badge = more time there</span><span><i class="sq"></i>Tilted square = maker project (built on my own time)</span></div>
+    <div class="legend"><span><i class="walk"></i>My path, with arrows in the direction I went</span><span><i class="thread"></i>A skill carried from one chapter to the next. Hover or tap a stop to light up its skills</span><span><i class="big"></i>Bigger badge = more time there</span><span><i class="sq"></i>Tilted square = maker project (built on my own time)</span></div>
     <h3>Show one skill</h3>
     <div class="chips" id="chips"></div>
   </div>
@@ -349,7 +349,8 @@ function drawHub(){
   const pill=`${VILLAGE_N} projects \u00b7 tap to open`,yw=pill.length*10+28;
   el('rect',{x:X-yw/2,y:ly+10,width:yw,height:30,rx:15,fill:paper,stroke:mk,'stroke-width':2},g);
   const s2=el('text',{class:'yrs',x:X,y:ly+31,'text-anchor':'middle'},g);s2.style.fontSize='16px';s2.textContent=pill;
-  g.addEventListener('click',()=>setVillage(true,true));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setVillage(true,true)}});
+  g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hot='village';applyFocus()}});g.addEventListener('pointerleave',()=>{hot=null;applyFocus()});
+  g.addEventListener('click',()=>{hot=null;setVillage(true,true)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setVillage(true,true)}});
 }
 function setVillage(open_,fly){if(villageOpen===open_)return;villageOpen=open_;if(!open_&&current&&byId[current].side)closePanel();draw();
   if(open_&&fly){const vs=N.filter(n=>n.side).map(n=>P(n.x,n.z)),xs=vs.map(p=>p[0]),ys=vs.map(p=>p[1]),W=innerWidth-(innerWidth>700?160:20),H=innerHeight-260,k=Math.min(1.3,Math.min(W/(Math.max(...xs)-Math.min(...xs)+340),H/(Math.max(...ys)-Math.min(...ys)+260)));
@@ -429,6 +430,7 @@ function draw(){
     const yw=Math.max(60,n.when.length*8.2+18);
     el('rect',{x:X-yw/2,y:ly+7,width:yw,height:22,rx:11,fill:paper,stroke:c,'stroke-width':1.5},g);
     const s=el('text',{class:'yrs',x:X,y:ly+23,'text-anchor':'middle'},g);s.textContent=n.when;
+    const heat=v=>()=>{hot=v;applyFocus()};g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')heat(n.id)()});g.addEventListener('pointerleave',heat(null));g.addEventListener('focus',heat(n.id));g.addEventListener('blur',heat(null));
     g.addEventListener('click',()=>open(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n.id)}});
   });
   if(!villageOpen)drawHub();
@@ -491,9 +493,13 @@ document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click'
 const chips=document.getElementById('chips');let active=null,current=null;
 THREADS.forEach(t=>{const c=document.createElement('button');c.className='chip';c.setAttribute('aria-pressed','false');c.style.setProperty('--c',`var(${t.c})`);c.innerHTML='<i></i>';c.append(t.name);
   c.addEventListener('click',()=>{active=active===t.id?null:t.id;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',String(x===c&&active===t.id)));applyFocus()});chips.appendChild(c)});
-const isOn=t=>(!current||t.a===current||t.b===current)&&(!active||t.th===active);
+// threads sit faded until something asks for them: a hovered or open stop lights its own threads, a Key filter lights one skill
+let hot=null;
+const touches=(t,id)=>t.a===id||t.b===id;
+const isOn=t=>{const f=hot||current;if(active)return t.th===active&&(!current||touches(t,current));return !!f&&touches(t,f)};
 function applyFocus(){
-  frames.forEach(fr=>{fr.querySelectorAll('[data-thread]').forEach(p=>p.style.opacity=isOn(threads[+p.dataset.thread])?1:.1)});
+  const any=!!(active||hot||current);
+  frames.forEach(fr=>{fr.querySelectorAll('[data-thread]').forEach(p=>p.style.opacity=isOn(threads[+p.dataset.thread])?1:(any?.06:.13))});
   threads.forEach(t=>{if(t.dot)t.dot.style.display=isOn(t)?'':'none'});
   N.forEach(n=>{if(n.g){n.g.classList.toggle('dim',!!active&&!n.t.includes(active));n.g.classList.toggle('on',n.id===current)}});
 }
