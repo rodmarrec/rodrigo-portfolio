@@ -89,7 +89,7 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
 .chip[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:var(--bg)}
 @media(max-width:700px){.key{width:auto;max-width:calc(100vw - 32px)}.key[open]{width:calc(100vw - 32px)}.key summary .long{display:none}.key[open] summary .long{display:inline}
 .tools .zoom,.vrow .li{display:none}.poplinks{display:flex!important}
-.keyopen .tools,.keyopen .guide{display:none}.key summary{gap:10px}.guide{bottom:68px}.guide svg{width:74px;height:84px}.guide .say{margin-bottom:34px;font-size:12px}}
+.keyopen .tools,.keyopen .guide{display:none}.key summary{gap:10px}.guide{bottom:68px}.guide svg{width:74px;height:84px}.guide .say{margin-bottom:30px;font-size:13px;padding:7px 11px}.guide .say small{display:none}}
 .poplinks{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
 button.li{cursor:pointer}
 .linkish{border:0;background:none;padding:0;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer}
@@ -110,6 +110,11 @@ button.li{cursor:pointer}
 .views,.zoom{display:flex;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
 .views button{min-height:40px;padding:0 11px;border:0;background:transparent;font-size:12px;font-weight:600}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.views button[data-v=blue][aria-pressed=true]{background:#1c4f8c;color:#fff}
+html.bp body{background-color:#174a83;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+html.bp #map{background:transparent}
+html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
+@media(max-width:700px){.views button{padding:0 8px}}
 .zoom button{width:44px;height:40px;border:0;background:transparent;font-size:20px;font-weight:600}
 .zoom button+button{border-left:1px solid var(--line)}
 .vrow{display:flex;gap:8px;align-items:center}
@@ -118,7 +123,7 @@ button.li{cursor:pointer}
 </style>
 <div class="tools">
   <div class="vrow"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-<div class="views" id="views" aria-label="Views"><button data-v="plan" aria-pressed="false">Plan</button><button data-v="iso" aria-pressed="true">3D</button><button data-v="elev" aria-pressed="false">Elevation</button></div></div>
+<div class="views" id="views" aria-label="Views"><button data-v="plan" aria-pressed="false">Plan</button><button data-v="iso" aria-pressed="true">3D</button><button data-v="elev" aria-pressed="false">Elevation</button><button data-v="blue" aria-pressed="false">Blueprint</button></div></div>
   <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
 </div>
 
@@ -158,7 +163,20 @@ button.li{cursor:pointer}
 .guide{position:fixed;left:max(3vw,16px);bottom:76px;z-index:4;display:flex;align-items:flex-end;gap:8px;border:0;background:transparent;padding:0;cursor:pointer}
 .guide svg{width:92px;height:105px;display:block;filter:drop-shadow(0 4px 8px #0002);transition:transform .2s}
 .guide:hover svg{transform:rotate(-6deg) scale(1.05)}
-.guide .say{margin-bottom:44px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:14px 14px 14px 3px;background:var(--panel);font:600 13px Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.guide .say{margin-bottom:44px;padding:9px 14px;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;background:var(--path);font:700 15px Inter,sans-serif;color:#fffbf2;white-space:nowrap;text-align:left;box-shadow:4px 5px 0 var(--ink);transform-origin:0 100%;animation:sayNudge 6s ease-in-out 2s infinite}
+.guide .say b{display:block}.guide .say small{display:block;font-weight:500;font-size:12px;opacity:.9;margin-top:2px}
+.guide:hover .say{animation:none;transform:rotate(-2deg) scale(1.04)}
+@keyframes sayNudge{0%,86%,100%{transform:none}89%{transform:rotate(-4deg) scale(1.06)}92%{transform:rotate(3deg) scale(1.06)}95%{transform:rotate(-2deg) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.guide .say{animation:none}}
+#panel .preview{margin:18px 0 10px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:5px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+#panel .pv-head{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1.5px solid var(--ink);font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#panel .pv-dot{width:9px;height:9px;border-radius:50%;background:#2e9466;box-shadow:0 0 0 3px #2e946633}
+#panel .pv-frame{position:relative;overflow:hidden;height:220px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#panel .pv-frame iframe{position:absolute;left:0;top:0;width:1200px;height:750px;border:0;transform-origin:0 0;background:#fff}
+#panel .pv-load{position:absolute;inset:0;margin:auto;width:max-content;height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:var(--paper);font:700 14px Inter,sans-serif;color:var(--ink)}
+#panel .pv-cap{padding:8px 12px;font-size:13px;color:var(--mute);border-top:1.5px solid var(--line)}
+#panel .why{margin:14px 0 6px;padding:12px 14px;border-radius:12px;border:2px dashed var(--path);background:color-mix(in srgb,var(--path) 9%,transparent);font-size:15px;line-height:1.5}
+#panel .why b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--path);margin-bottom:4px}
 .guide.hide{display:none}
 .blob{transform-origin:0 50px;animation:squish 3.2s ease-in-out infinite}
 .guide .blob{animation-duration:4.6s}
@@ -183,6 +201,8 @@ button.li{cursor:pointer}
 #chat .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
 #chat .m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
 #chat .m.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+#chat .m.b.fit{border:2px dashed var(--path)}
+#chat .go.tourgo{background:var(--path);border-color:var(--path);color:#fffbf2;min-height:44px;font-size:14px}
 #chat .m.u{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
 #chat .m.dots{color:var(--mute)}
 #chat .go{align-self:flex-start;min-height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--path);background:transparent;color:var(--ink);font:600 13px Inter,sans-serif}
@@ -193,13 +213,13 @@ button.li{cursor:pointer}
 #chat form button{min-height:42px;padding:0 16px;border-radius:21px;border:0;background:var(--ink);color:var(--bg);font:600 14px Inter,sans-serif}
 #chat .fine{padding:0 14px 10px;font-size:11px;color:var(--mute)}
 </style>
-<button class="guide" id="guideBtn" aria-label="Ask my guide about Rodrigo's work"><svg id="guideFace" viewBox="-56 -74 116 132" aria-hidden="true"></svg><span class="say">Psst, ask me anything</span></button>
+<button class="guide" id="guideBtn" aria-label="Hiring for something? Ask my guide for a tour tailored to the role"><svg id="guideFace" viewBox="-56 -74 116 132" aria-hidden="true"></svg><span class="say"><b>Hiring for something?</b><small>Tell me the role, I’ll give you a tour</small></span></button>
 <div id="toast" role="status" aria-live="polite"></div>
 <section id="chat" aria-label="Ask about Rodrigo">
-  <header><svg id="guideFace2" viewBox="-56 -58 116 116" aria-hidden="true"></svg><div><b>Ask about Rodrigo</b><small>I know his CV, projects and this map</small></div><button id="chatClose" aria-label="Close chat">×</button></header>
+  <header><svg id="guideFace2" viewBox="-56 -58 116 116" aria-hidden="true"></svg><div><b>Hiring for something?</b><small>Tell me the role and I’ll tailor a tour</small></div><button id="chatClose" aria-label="Close chat">×</button></header>
   <div class="msgs" id="msgs" aria-live="polite"></div>
   <div class="sugg" id="sugg"></div>
-  <form id="chatForm"><input id="chatIn" maxlength="500" placeholder="Ask about his work…" aria-label="Your question" autocomplete="off"><button>Ask</button></form>
+  <form id="chatForm"><input id="chatIn" maxlength="6000" placeholder="Describe the role, paste a job description, or ask anything…" aria-label="Your question" autocomplete="off"><button>Ask</button></form>
   <div class="fine">AI answers can be wrong. For anything important, <button type="button" class="mail linkish">email Rodrigo</button> or reach him on LinkedIn.</div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
@@ -237,6 +257,8 @@ const CITIES={
  sf:{ev:-115,name:'San Francisco, CA',c:'#8faab4',tree:'cyp',zones:[[-16,-4,6.5],[-9,-11,5.5]],label:[-24,-22],to:[-15,-11]},
  sun:{ev:-115,name:'Sunnyvale, CA',c:'#cdb784',tree:'orch',zones:[[0,-1,6.5],[8,3,6.5],[17,-1,6.5],[26,3,6],[35,-1,6],[-3,-26,5.5],[2,-13,5.5],[7,-26,5.5],[12,-13,5.5],[17,-26,5.5],[22,-13,5.5],[27,-26,5.5],[32,-13,5.5],[37,-26,5.5],[42,-13,5.5],[47,-26,5.5]],label:[30,17],to:[27,8]}};
 const FEATURES=[['mtn',-51,-11,1.2],['mtn',-44,-12,.9],['pond',-45,9,2.2],['pond',-21,6,2],['hill',-19,-17,1],['hill',-11,-20,.8],['pond',-4,-6,1.8],['mtn',-12,-33,1],['mtn',4,-45,1.3],['mtn',55,-40,1.1],['mtn',30,-44,.9],['pond',21,8,2.4],['pond',3,8,1.6]];
+// live previews shown inside Maker's village panels
+const PREVIEW={"pw": "https://pw-league.vercel.app", "books": "https://books-sigma-murex.vercel.app", "hero": "https://airtable-sites.vercel.app/", "capsule": "https://airtable-sites-swart.vercel.app", "registry": "https://airtable.com/embed/appS9d0XHoJeUFGMi/shrCVIkigswaHQLJe", "specimen": "https://airtable.com/embed/appA1vgLoApdC9wL1/shrK7dwmjDTJgoX0V", "pub": "https://drive.google.com/file/d/1gewpvcBPogtuatoEr-WzsU-TgSz1y1UW/preview"};
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
 // Maker's village collapses into one hub until someone opens it
 const VILLAGE_N=N.filter(n=>n.side).length;
@@ -245,7 +267,7 @@ const shown=n=>!n.side||villageOpen;
 N.forEach(n=>{n.R=n.side?32:30+Math.min(n.yrs||1,5)*5;n.H0=n.side?56:64+Math.min(n.yrs||1,5)*6});
 const S=24;
 const PROJ={plan:{a:0,b:.95,c:0},iso:{a:.45,b:.62,c:1},elev:{a:0,b:0,c:1}};
-let mode='iso',pr=PROJ.iso;
+let mode='iso',pr=PROJ.iso,blue=false; // blue = blueprint styling on top of the plan view
 const P=(x,z,h=0)=>[(x+z*pr.a)*S,z*pr.b*S-h*pr.c];
 const SIDE=N.filter(n=>n.side).sort((a,b)=>a.x-b.x).map(n=>n.id);
 const setH=()=>N.forEach(n=>n.H=n.H0+(mode==='elev'&&n.side?100+(SIDE.indexOf(n.id)%3)*70:0));setH();
@@ -332,6 +354,36 @@ function drawHub(){
 function setVillage(open_,fly){if(villageOpen===open_)return;villageOpen=open_;if(!open_&&current&&byId[current].side)closePanel();draw();
   if(open_&&fly){const vs=N.filter(n=>n.side).map(n=>P(n.x,n.z)),xs=vs.map(p=>p[0]),ys=vs.map(p=>p[1]),W=innerWidth-(innerWidth>700?160:20),H=innerHeight-260,k=Math.min(1.3,Math.min(W/(Math.max(...xs)-Math.min(...xs)+340),H/(Math.max(...ys)-Math.min(...ys)+260)));
     goTo(W/2+10-k*(Math.min(...xs)+Math.max(...xs))/2,innerHeight*.5-k*((Math.min(...ys)+Math.max(...ys))/2-40),k)}}
+// Blueprint: a dimension chain of years under the career path, a title block, then everything recoloured white-on-blue
+const BP={line:'#eaf2ff',fill:'#1f5592',dark:'#0e3261',soft:'#9fc0ea'};
+const yearOf=n=>{const m=String(n.when).match(/(19|20)\d\d/);return m?+m[0]:null};
+function drawBlueprint(){
+  const g=el('g',{class:'bp-layer'},world),o={roughness:.6,stroke:BP.line,strokeWidth:1.4,seed:77},line=(a,b,c,d,w=1.4)=>g.appendChild(rc.line(a,b,c,d,{...o,strokeWidth:w}));
+  const txt=(x,y,t,sz=14,anchor='middle',w=600)=>{const e=el('text',{x,y,'text-anchor':anchor,'font-size':sz,'font-weight':w,class:'bpt'},g);e.textContent=t;return e};
+  const stops=PATH.concat('next').map(id=>byId[id]).filter(n=>yearOf(n)),pts=stops.map(n=>{const [X,Y]=P(n.x,n.z);return {n,X,Y,yr:yearOf(n)}});
+  const yMax=Math.max(...N.map(n=>P(n.x,n.z)[1])),cy=yMax+150;
+  line(pts[0].X-40,cy,pts[pts.length-1].X+40,cy,1.6);
+  pts.forEach((p,i)=>{line(p.X,p.Y+40,p.X,cy+14,.8);line(p.X-7,cy+7,p.X+7,cy-7,2);txt(p.X,cy+34,String(p.yr),15,'middle',700);
+    if(i<pts.length-1){const q=pts[i+1],d=q.yr-p.yr;txt((p.X+q.X)/2,cy-10,d<1?'< 1 yr':d+(d===1?' yr':' yrs'),13,'middle',500)}});
+  txt(pts[0].X-50,cy+5,'CAREER',12,'end',700);
+  // title block, bottom right
+  const x1=pts[pts.length-1].X+40,x0=x1-430,y0=cy+240,h=150,r=(a,b,c,d)=>g.appendChild(rc.rectangle(a,b,c,d,{...o,strokeWidth:1.6}));
+  r(x0,y0,430,h);line(x0,y0+50,x1,y0+50);line(x0,y0+100,x1,y0+100);line(x0+250,y0+50,x0+250,y0+h);
+  txt(x0+14,y0+22,'PROJECT',10,'start',700);txt(x0+14,y0+42,'The career of Rodrigo Marron',19,'start',700);
+  txt(x0+14,y0+68,'DRAWN BY',10,'start',700);txt(x0+14,y0+89,'R. Marron, BArch',15,'start',600);
+  txt(x0+264,y0+68,'SHEET',10,'start',700);txt(x0+264,y0+89,'A-101',15,'start',600);
+  txt(x0+14,y0+118,'SCALE',10,'start',700);txt(x0+14,y0+139,'1 badge = 1 chapter',15,'start',600);
+  txt(x0+264,y0+118,'DATE',10,'start',700);txt(x0+264,y0+139,'Dec 2026',15,'start',600);
+  // north arrow
+  const nx=x0-70,ny=y0+70;g.appendChild(rc.circle(nx,ny,64,o));g.appendChild(rc.polygon([[nx,ny-30],[nx+11,ny+12],[nx,ny+4],[nx-11,ny+12]],{...o,fill:BP.line,fillStyle:'solid'}));txt(nx,ny-38,'N',15,'middle',800);
+}
+function bpRecolor(){
+  world.querySelectorAll('path,line,circle,ellipse,rect,polygon,polyline').forEach(e=>{if(e.closest('[data-thread]'))return;
+    const st=e.getAttribute('stroke');if(st&&st!=='none'){e.setAttribute('stroke',BP.line);if(e.getAttribute('stroke-width')==='1.3'&&e.getAttribute('fill')==='none')e.setAttribute('stroke-opacity','.35')}
+    const f=e.getAttribute('fill');if(f&&f!=='none'){const dark=/^#(2|3|1|0)|rgb\((\d{1,2}),/.test(f)||f===css('--ink');e.setAttribute('fill',dark?BP.dark:BP.fill)}});
+  world.querySelectorAll('text').forEach(t=>{t.style.fill=BP.line});
+  world.querySelectorAll('[data-thread]').forEach(e=>e.style.filter='brightness(1.35) saturate(.8)');
+}
 function draw(){
   world.innerHTML='';frames=[];threads=villageOpen?T_OPEN:T_CLOSED;HUB.H=HUB.H0+(mode==='elev'?120:0);
   const ink=css('--ink'),paper=css('--paper'),path=css('--path');
@@ -392,7 +444,8 @@ function draw(){
     const w=C.name.length*14+24;world.appendChild(rc.rectangle(X-w/2,Y-30,w,42,{seed:21,roughness:1.2,stroke:ink,strokeWidth:1.6,fill:paper,fillStyle:'solid'}));world.appendChild(t);
     const sy=ty>Y?Y+12:Y-30;world.appendChild(rc.curve([[X,sy],[(X+tx)/2+20,(sy+ty)/2],[tx,ty]],{seed:22,stroke:ink,strokeWidth:1.6,roughness:1}));
     const ang=Math.atan2(ty-(sy+ty)/2,tx-((X+tx)/2+20));world.appendChild(rc.polygon([[tx,ty],[tx+Math.cos(ang+2.6)*11,ty+Math.sin(ang+2.6)*11],[tx+Math.cos(ang-2.6)*11,ty+Math.sin(ang-2.6)*11]],{seed:23,fill:ink,fillStyle:'solid',stroke:ink}))});
-  world.appendChild(live);buildLive();applyFocus();
+  if(blue)drawBlueprint();
+  world.appendChild(live);buildLive();if(blue)bpRecolor();applyFocus();
 }
 
 // moving dots: one on the walkway, one on each thread
@@ -409,7 +462,7 @@ const view={x:0,y:0,k:1};
 const applyView=()=>world.setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
 let anim=null;
 function goTo(x,y,k){const to={x,y,k};if(reduce){Object.assign(view,to);applyView();return}anim={from:{...view},to,s:performance.now()}}
-function bounds(){const xs=[],ys=[];N.forEach(n=>{const [X,Y]=P(n.x,n.z);xs.push(X-n.R*1.4,X+n.R*1.4);ys.push(Y-n.H*pr.c-n.R,Y+70)});Object.values(CITIES).forEach(C=>{const [X,Y]=P(mode==='elev'?C.to[0]:C.label[0],mode==='elev'?0:C.label[1],mode==='elev'?C.ev:0);xs.push(X-C.name.length*7-14,X+C.name.length*7+14);ys.push(Y-40,Y+20)});return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}
+function bounds(){const xs=[],ys=[];if(blue){const yM=Math.max(...N.map(n=>P(n.x,n.z)[1]));ys.push(yM+150+410);xs.push(Math.max(...PATH.concat('next').map(id=>P(byId[id].x,byId[id].z)[0]))+60)}N.forEach(n=>{const [X,Y]=P(n.x,n.z);xs.push(X-n.R*1.4,X+n.R*1.4);ys.push(Y-n.H*pr.c-n.R,Y+70)});Object.values(CITIES).forEach(C=>{const [X,Y]=P(mode==='elev'?C.to[0]:C.label[0],mode==='elev'?0:C.label[1],mode==='elev'?C.ev:0);xs.push(X-C.name.length*7-14,X+C.name.length*7+14);ys.push(Y-40,Y+20)});return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}
 function fitAll(){const side=innerWidth>700?150:20,W=innerWidth-side-30,top=110,bot=innerWidth>700?80:130,H=innerHeight-top-bot,[x0,x1,y0,y1]=bounds();const k=Math.min(W/(x1-x0),H/(y1-y0))*.96;return {k,x:30+W/2-k*(x0+x1)/2,y:top+H/2-k*(y0+y1)/2}}
 function startView(){const f=fitAll();if(innerWidth<700){const n=byId.arch,[X,Y]=P(n.x,n.z),k=Math.max(f.k,.7);f.k=k;f.x=innerWidth*.4-k*X;f.y=innerHeight*.5-k*(Y-n.H*pr.c*.5)}Object.assign(view,f);applyView()}
 function centerOn(n,k=1.4){const [X,Y]=P(n.x,n.z),W=innerWidth-(innerWidth>700?420:0);goTo(W/2-k*X,innerHeight*.45-k*(Y-n.H*pr.c*.5),k)}
@@ -429,7 +482,7 @@ document.getElementById('zin').onclick=()=>zoomAt(1.25);document.getElementById(
 document.getElementById('fit').onclick=()=>{closePanel();stopTour();const f=fitAll();goTo(f.x,f.y,f.k)};
 
 // views: plan, 3D, elevation
-function setView(v){if(v===mode)return;mode=v;pr=PROJ[v];setH();
+function setView(v){const wantBlue=v==='blue',m=wantBlue?'plan':v;if(m===mode&&wantBlue===blue)return;mode=m;blue=wantBlue;pr=PROJ[m];setH();document.documentElement.classList.toggle('bp',blue);
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
   world.classList.add('fade');setTimeout(()=>{draw();if(current)centerOn(byId[current]);else startView();world.classList.remove('fade')},reduce?0:220)}
 document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
@@ -458,6 +511,8 @@ function open(id){
    (n.imgs||[]).map(m=>`<figure class="art"><img alt="${esc(m.cap)}"><figcaption>${esc(m.cap)}</figcaption></figure>`).join('')+(n.links||[]).map(l=>`<a class="visit" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>${l[2]?`<p class="note">${esc(l[2])}</p>`:''}`).join('')+(n.note?`<p class="note">${esc(n.note)}</p>`:'')+
    ``;
   pbody.querySelectorAll('.art img').forEach((im,k)=>im.src=n.imgs[k].src);
+  if(PREVIEW[id])addPreview(PREVIEW[id],n);
+  if(tour&&tour.why&&tour.why[id]){const w=document.createElement('div');w.className='why';w.innerHTML='<b>Why it matters for your role</b>';w.append(tour.why[id]);const r=pbody.querySelector('.role');(r||pbody.querySelector('h2')).after(w)}
   if(tour){const k=tour.list.indexOf(id);if(k<0)stopTour();else if(k!==tour.i){tour.i=k;tour.paused=false;arm(DWELL)}}
   const seq=tour?tour.list:order,i=seq.indexOf(id);
   document.getElementById('prev').onclick=()=>{const t=seq[(i+seq.length-1)%seq.length];tour?tourGo(seq.indexOf(t)):open(t)};
@@ -467,6 +522,16 @@ function open(id){
 }
 function storyHTML(t){return t.split('\n\n').map(par=>{const ls=par.split('\n'),out=[];let ul=[];const flush=()=>{if(ul.length){out.push('<ul class="bul">'+ul.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');ul=[]}};
   ls.forEach((l,k)=>{if(l.startsWith('\u2022 ')){ul.push(l.slice(2))}else{flush();out.push(k===0&&ls.length>1&&ls[1].startsWith('\u2022 ')?'<p class="sub">'+esc(l)+'</p>':'<p>'+esc(l)+'</p>')}});flush();return out.join('')}).join('')}
+function addPreview(url,n){
+  const wrap=document.createElement('div');wrap.className='preview';
+  wrap.innerHTML=`<div class="pv-head"><span class="pv-dot"></span>Live preview</div><div class="pv-frame"></div><div class="pv-cap">Scroll and click inside, or <a href="${esc(url.replace('/embed/','/').replace('/preview',''))}" target="_blank" rel="noopener">open it full size \u2197</a></div>`;
+  const fr=wrap.querySelector('.pv-frame');
+  const load=()=>{fr.innerHTML='';const f=document.createElement('iframe');f.src=url;f.title=`Live preview of ${n.name}`;f.loading='lazy';f.setAttribute('referrerpolicy','no-referrer');
+    f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups');fr.append(f);
+    const fit=()=>{const k=fr.clientWidth/1200;f.style.transform=`scale(${k})`;fr.style.height=Math.round(750*k)+'px'};requestAnimationFrame(fit)};
+  if(LITE){const b=document.createElement('button');b.type='button';b.className='pv-load';b.textContent='\u25B6 Load live preview';b.onclick=load;fr.append(b);fr.style.height='120px'}else load();
+  const after=pbody.querySelector('.visit');(after||pbody.lastElementChild).before(wrap);
+}
 function closePanel(){stopTour();panel.classList.remove('open');current=null;applyFocus()}
 document.getElementById('close').onclick=closePanel;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();if(tour&&e.key===' '&&!/^(BUTTON|A|INPUT)$/.test(document.activeElement.tagName)){e.preventDefault();togglePause()}if(current&&e.key==='ArrowRight')document.getElementById('next').click();if(current&&e.key==='ArrowLeft')document.getElementById('prev').click()});
@@ -532,19 +597,25 @@ const faces=[drawFace(document.getElementById('guideFace'),true),drawFace(docume
 if(!reduce){let gf=0;setInterval(()=>{gf=(gf+1)%3;faces.forEach(b=>b.querySelectorAll(':scope>.fr').forEach((fr,k)=>fr.style.display=k===gf?'':'none'))},380)}
 const chat=document.getElementById('chat'),gBtn=document.getElementById('guideBtn'),msgs=document.getElementById('msgs'),chatIn=document.getElementById('chatIn'),sugg=document.getElementById('sugg');
 const convo=[];let busy=false;
-const SUGG=['What is he best at?','How has he used AI?','Show me his side projects','How can I reach him?'];
+const SUGG=['Hiring a solutions architect','Hiring for business systems','Hiring for operations','Show me his side projects','How can I reach him?'];
 function bubble(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
-function openChat(){chat.classList.add('open');gBtn.classList.add('hide');if(!msgs.children.length){bubble('b','Hi! I\u2019m Rodrigo\u2019s guide. Ask me about his experience, skills or side projects, and I\u2019ll point you to the right spot on the map.');sugg.innerHTML=SUGG.map(q=>`<button type="button">${esc(q)}</button>`).join('');sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent))}setTimeout(()=>chatIn.focus(),50)}
+function openChat(){chat.classList.add('open');gBtn.classList.add('hide');if(!msgs.children.length){bubble('b','Hiring for something? Tell me the role, or paste the job description, and I\u2019ll put together a quick tour of the parts of Rodrigo\u2019s career that fit. You can also just ask me anything about his work.');sugg.innerHTML=SUGG.map(q=>`<button type="button">${esc(q)}</button>`).join('');sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent))}setTimeout(()=>chatIn.focus(),50)}
 function closeChat(){chat.classList.remove('open');if(!document.getElementById('key').open)gBtn.classList.remove('hide')}
 gBtn.onclick=openChat;document.getElementById('chatClose').onclick=closeChat;
 document.getElementById('key').addEventListener('toggle',e=>{document.body.classList.toggle('keyopen',e.target.open);if(!chat.classList.contains('open'))gBtn.classList.toggle('hide',e.target.open)});
 document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=chatIn.value.trim();if(q)ask(q)};
+function startCustomTour(stops){stopTour();TOURS.custom={list:stops.map(s=>s.id),name:'Your tour'};tour={key:'custom',list:TOURS.custom.list,i:0,why:Object.fromEntries(stops.map(s=>[s.id,s.why]))};tourBtns();if(innerWidth<800)closeChat();tourGo(0)}
 async function ask(q){if(busy)return;busy=true;sugg.innerHTML='';chatIn.value='';bubble('u',q);convo.push({role:'user',content:q});const wait=bubble('b dots','Thinking…');
   try{const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:convo.slice(-6)})});
     let d={};try{d=await r.json()}catch(_){}
     if(!r.ok||!d.answer)throw new Error(d.error||'The guide only works on the live site.');
     wait.className='m b';wait.textContent=d.answer;convo.push({role:'assistant',content:d.answer});
-    if(d.node==='email'){const b=document.createElement('button');b.className='go';b.textContent='Copy Rodrigo\u2019s email';b.onclick=copyEmail;msgs.append(b)}
+    if(d.tour&&d.tour.length){
+      if(d.fit)bubble('b fit','Why he could fit: '+d.fit);
+      const b=document.createElement('button');b.className='go tourgo';b.textContent=`Start your tour (${d.tour.length} stops) \u2192`;
+      b.onclick=()=>startCustomTour(d.tour);msgs.append(b);
+    }
+    else if(d.node==='email'){const b=document.createElement('button');b.className='go';b.textContent='Copy Rodrigo\u2019s email';b.onclick=copyEmail;msgs.append(b)}
     else if(d.node&&byId[d.node]){const b=document.createElement('button');b.className='go';b.textContent='See '+byId[d.node].name+' on the map \u2192';b.onclick=()=>{stopTour();open(d.node);if(innerWidth<800)closeChat()};msgs.append(b);if(innerWidth>=800){stopTour();open(d.node)}}
   }catch(err){wait.className='m b';wait.textContent=err instanceof TypeError?'I can\u2019t reach my brain from here. I only work on Rodrigo\u2019s live site.':err.message;convo.pop()}
   msgs.scrollTop=msgs.scrollHeight;busy=false;chatIn.focus()}
