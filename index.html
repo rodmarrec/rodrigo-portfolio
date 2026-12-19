@@ -63,9 +63,19 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
 .btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:700px){.acts .btn{padding:0 14px}#fit{display:none}}
+/* site nav: always visible, so the CV, case files and About are one tap away */
+.site{pointer-events:auto;margin-right:auto;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:3px;box-shadow:0 4px 14px #0000000d}
+.site a{min-height:38px;display:flex;align-items:center;gap:7px;padding:0 13px;border-radius:19px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.site a:hover{background:var(--bg)}
+.site .navmail{display:none;min-height:38px;padding:0 12px;border-radius:19px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:13.5px;white-space:nowrap}
+.site a.brand{font-family:Archivo,Inter,sans-serif;font-weight:800}
+.site a.brand i{width:24px;height:24px;border-radius:7px;background:#1fa3b3;color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+@media(max-width:1100px){.site a.brand span{display:none}}
+@media(max-width:700px){.top{flex-wrap:wrap;gap:10px}.site{width:100%;justify-content:space-between}.site a{padding:0 9px;font-size:13.5px;min-height:38px}.site .navmail{display:block}}
 </style>
 <header class="top">
-  <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p><p>Prefer something you can scan? <a class="plain" href="/cv/">See the CV as a base</a> or read the <a class="plain" href="/cases/">case files</a>.</p><div class="poplinks"><a class="li" href="/about/">About me</a><a class="li" href="/cv/">CV</a><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
+  <nav class="site" aria-label="Site"><a data-site href="/" class="brand" aria-current="page"><i aria-hidden="true">⚡</i><span>RM Portfolio</span></a><a data-site href="/cv/">CV</a><a data-site href="/cases/">Case files</a><a data-site href="/about/">About</a><button class="mail navmail" type="button">Email me</button></nav>
+  <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p><p>Prefer something you can scan? <a class="plain" href="/cv/">See the CV as a base</a> or read the <a class="plain" href="/cases/">case files</a>.</p><div class="poplinks"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
 </header>
 
 <style>
@@ -122,7 +132,7 @@ html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
 .li:hover{color:var(--path);border-color:var(--path)}
 </style>
 <div class="tools">
-  <div class="vrow"><a class="li" href="/about/">About me</a><a class="li" href="/cv/">CV</a><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+  <div class="vrow"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
 <div class="views" id="views" aria-label="Views"><button data-v="plan" aria-pressed="false">Plan</button><button data-v="iso" aria-pressed="true">3D</button><button data-v="elev" aria-pressed="false">Elevation</button><button data-v="blue" aria-pressed="false">Blueprint</button></div></div>
   <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
 </div>
@@ -508,7 +518,7 @@ function applyFocus(){
 const panel=document.getElementById('panel'),pbody=document.getElementById('pbody');
 const SITE=/vercel\.app$|^localhost$|^127\./.test(location.hostname)?'':'https://rodrigo-portfolio-ashy.vercel.app';
 const CASE={netflix:'netflix',people:'people',apple:'apple',site:'map'};
-document.querySelectorAll('a.plain').forEach(a=>a.href=SITE+a.getAttribute('href'));
+document.querySelectorAll('a.plain,a[data-site]').forEach(a=>a.href=SITE+a.getAttribute('href'));
 const order=[...PATH,'next','pub','art','hero','specimen','registry','pw','etsy','agent','books','site','capsule'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function open(id){
