@@ -1,6 +1,6 @@
 // Portfolio guide: answers questions about Rodrigo using only the knowledge file.
 // Needs ANTHROPIC_API_KEY in Vercel's environment variables.
-import { CV, LINKEDIN, MAP } from './_knowledge.js'
+import { CV, LINKEDIN, MAP, PAGES } from './_knowledge.js'
 
 const MODEL = 'claude-haiku-5-5'
 const MAX_QUESTION = 6000 // characters (long enough for a pasted job description)
@@ -25,7 +25,9 @@ Rules:
 ${CV}
 ${LINKEDIN ? `\n# LinkedIn profile\n${LINKEDIN}\n` : ''}
 # Map stops (each is a chapter or side project on the map)
-${MAP}`
+${MAP}
+
+# ${PAGES}`
 
 const hits = new Map()
 function limited(ip) {

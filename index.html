@@ -59,13 +59,13 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
 .about[open] summary{border-color:var(--ink)}
 .aboutpop{position:absolute;left:0;top:52px;width:min(380px,calc(100vw - 32px));padding:18px 20px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px #0002}
 .aboutpop h1{font-size:24px;font-weight:800;margin:0 0 8px}
-.aboutpop p{margin:0 0 8px;color:var(--mute);font-size:15px}.aboutpop p:last-child{margin:0}
+.aboutpop p{margin:0 0 8px;color:var(--mute);font-size:15px}.aboutpop a.plain{color:var(--ink);font-weight:600}.aboutpop p:last-child{margin:0}
 .btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:700px){.acts .btn{padding:0 14px}#fit{display:none}}
 </style>
 <header class="top">
-  <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p><div class="poplinks"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
+  <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p><p>Prefer something you can scan? <a class="plain" href="/cv/">See the CV as a base</a> or read the <a class="plain" href="/cases/">case files</a>.</p><div class="poplinks"><a class="li" href="/about/">About me</a><a class="li" href="/cv/">CV</a><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
 </header>
 
 <style>
@@ -122,7 +122,7 @@ html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
 .li:hover{color:var(--path);border-color:var(--path)}
 </style>
 <div class="tools">
-  <div class="vrow"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+  <div class="vrow"><a class="li" href="/about/">About me</a><a class="li" href="/cv/">CV</a><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
 <div class="views" id="views" aria-label="Views"><button data-v="plan" aria-pressed="false">Plan</button><button data-v="iso" aria-pressed="true">3D</button><button data-v="elev" aria-pressed="false">Elevation</button><button data-v="blue" aria-pressed="false">Blueprint</button></div></div>
   <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
 </div>
@@ -506,12 +506,16 @@ function applyFocus(){
 
 // story panel
 const panel=document.getElementById('panel'),pbody=document.getElementById('pbody');
+const SITE=/vercel\.app$|^localhost$|^127\./.test(location.hostname)?'':'https://rodrigo-portfolio-ashy.vercel.app';
+const CASE={netflix:'netflix',people:'people',apple:'apple',site:'map'};
+document.querySelectorAll('a.plain').forEach(a=>a.href=SITE+a.getAttribute('href'));
 const order=[...PATH,'next','pub','art','hero','specimen','registry','pw','etsy','agent','books','site','capsule'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function open(id){
   const n=byId[id];if(n.side&&!villageOpen)setVillage(true);current=id;
   pbody.style.setProperty('--c',`var(${tc(n.t[0])})`);
   pbody.innerHTML=`<div class="when">${esc(n.when)}${n.yrs?` · ${n.yrs<1?'under a year':esc(n.yrs)+' yrs'}`:''}</div><h2>${esc(n.name)}</h2>`+(n.loc?`<div class="loc">📍 ${esc(n.loc)}</div>`:'')+`<p class="role">${esc(n.role)}</p>${storyHTML(n.story)}`+
+   (CASE[id]?`<a class="visit" href="${SITE}/cases/#${CASE[id]}">Read the case file →</a>`:'')+
    (n.stats.length?`<div class="stats">${n.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:'')+
    `<div class="threads">${n.t.map(t=>{const T=THREADS.find(x=>x.id===t);return `<em style="border-color:var(${T.c})">${esc(T.name)}</em>`}).join('')}</div>`+
    (n.imgs||[]).map(m=>`<figure class="art"><img alt="${esc(m.cap)}"><figcaption>${esc(m.cap)}</figcaption></figure>`).join('')+(n.links||[]).map(l=>`<a class="visit" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>${l[2]?`<p class="note">${esc(l[2])}</p>`:''}`).join('')+(n.note?`<p class="note">${esc(n.note)}</p>`:'')+
@@ -656,6 +660,7 @@ function tick(now){
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+{const q=new URLSearchParams(location.search).get('stop');if(q&&byId[q]&&q!=='village')setTimeout(()=>open(q),350)}
 }
 </script>
 </body>

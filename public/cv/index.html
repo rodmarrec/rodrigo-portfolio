@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV · RM Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1fa3b3">
+<meta name="description" content="Rodrigo Marron's CV as an Airtable-style base: grid, timeline, kanban by skill and gallery views of every role, project and certification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sheet.css">
+<style>
+.head{padding:22px clamp(14px,3vw,28px) 6px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.head h1{font-size:clamp(26px,4vw,36px)}
+.head p{margin:4px 0 0;color:var(--mute);font-size:18px}
+.base{margin:12px clamp(8px,2vw,20px) 40px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.tables{display:flex;gap:2px;padding:6px 8px 0;background:var(--soft);overflow-x:auto;scrollbar-width:none}
+.tables button{flex:none;border:0;background:transparent;color:var(--mute);font:600 13px Inter,sans-serif;padding:9px 14px;border-radius:9px 9px 0 0;cursor:pointer;white-space:nowrap}
+.tables button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.views{display:flex;gap:2px;background:var(--soft);padding:3px;border-radius:10px}
+.views button{border:0;background:transparent;color:var(--mute);font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.views button svg{width:15px;height:15px}
+.views button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px #0002}
+.search{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);min-height:36px;flex:0 1 260px}
+.search input{border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;outline:0;width:100%;padding:6px 0}
+.count{color:var(--mute);font-size:13px;padding:0 6px;white-space:nowrap}
+.skillchips{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.skillchips button{flex:none;border:1px solid var(--line);background:transparent;border-radius:14px;cursor:pointer;padding:3px 10px 3px 8px;font:600 12px Inter,sans-serif;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.skillchips button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.skillchips button[aria-pressed=true]{border-color:var(--c);color:var(--ink);box-shadow:inset 0 0 0 1px var(--c)}
+.stage{overflow:auto;max-height:calc(100dvh - 230px);min-height:340px}
+/* grid */
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;max-width:320px}
+th{position:sticky;top:0;background:var(--soft);font:600 12px Inter,sans-serif;color:var(--mute);z-index:2;cursor:pointer;user-select:none;white-space:nowrap}
+th .arr{opacity:.6;margin-left:4px}
+td.n,th.n{width:40px;color:var(--mute);text-align:center;position:sticky;left:0;background:var(--paper);z-index:1}
+th.n{z-index:3;background:var(--soft)}
+td.prim{font-weight:700;position:sticky;left:40px;background:var(--paper);z-index:1;min-width:190px;border-right:2px solid var(--line)}
+th.prim{position:sticky;left:40px;z-index:3;border-right:2px solid var(--line)}
+tr.rec{cursor:pointer}
+tr.rec:hover td{background:light-dark(#fbf3e6,#342a32)}
+td .wrap{display:flex;flex-wrap:wrap;gap:4px}
+td.title{min-width:220px;white-space:normal}
+td.metric{white-space:nowrap;font-weight:600}
+tr.grp td{background:var(--soft);font:700 12px Inter,sans-serif;color:var(--ink);position:sticky;left:0}
+/* timeline */
+.tl{position:relative;min-width:980px;padding:0 0 18px}
+.tl .axis{position:sticky;top:0;height:34px;background:var(--soft);border-bottom:1px solid var(--line);z-index:2}
+.tl .yr{position:absolute;top:0;bottom:0;font:600 11px Inter,sans-serif;color:var(--mute);padding:10px 0 0 4px;border-left:1px solid var(--line)}
+.tl .lane{position:relative;border-bottom:1px dashed var(--line)}
+.tl .lanelbl{position:sticky;left:0;display:inline-block;font:700 18px Kalam,cursive;padding:6px 12px 0;color:var(--mute);z-index:1}
+.tl .grid{position:absolute;inset:34px 0 0 0;pointer-events:none}
+.tl .grid i{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.tl .b{position:absolute;z-index:2;height:26px;border-radius:13px;display:flex;align-items:center;gap:6px;padding:0 10px;font:600 12px Inter,sans-serif;color:#fff;cursor:pointer;white-space:nowrap;border:0;box-shadow:0 1px 2px #0002}
+.tl .b.dot{padding:0;width:14px;height:14px;border-radius:50%;margin-top:6px}
+.tl .b .lb{position:absolute;left:100%;margin-left:6px;color:var(--ink);font-weight:600;background:var(--paper);padding:0 3px;border-radius:4px}
+.tl .b.dot .lb{top:-2px}
+.tl .b.dot.flip .lb{left:auto;right:100%;margin:0 6px 0 0}
+.tl .now{position:absolute;top:34px;bottom:0;border-left:2px dashed var(--path);z-index:0;opacity:.7}
+.tl .now span{position:absolute;top:2px;left:4px;font:700 14px Kalam,cursive;color:var(--path)}
+/* kanban */
+.kb{display:flex;gap:10px;padding:12px;min-width:max-content;align-items:flex-start}
+.col{width:250px;background:var(--soft);border-radius:12px;padding:8px}
+.col h3{font:700 13px Inter,sans-serif;display:flex;align-items:center;gap:7px;padding:4px 4px 8px}
+.col h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.col h3 small{margin-left:auto;color:var(--mute);font-weight:600}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer;display:block;width:100%;text-align:left;color:inherit;font:inherit}
+.card:hover{border-color:var(--ink)}
+.card b{display:block;font-size:14px}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.card .m{font-size:12.5px;font-weight:600;margin-top:6px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:14px}
+.gcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;color:inherit;font:inherit;padding:0}
+.gcard:hover{border-color:var(--ink)}
+.gcard .cover{height:92px;display:flex;align-items:flex-end;padding:10px 12px;position:relative}
+.gcard .cover span{font:700 26px Kalam,cursive;color:var(--ink);line-height:1}
+.gcard .gb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.gcard .gb b{font-size:15px}
+.gcard .gb p{margin:0;color:var(--mute);font-size:13px}
+.empty{padding:40px;text-align:center;color:var(--mute);font:20px Kalam,cursive}
+/* expanded record */
+#rec{position:fixed;inset:0;background:#0006;display:none;z-index:40;align-items:stretch;justify-content:flex-end}
+#rec.open{display:flex}
+#rec .sheet{width:min(560px,100%);background:var(--paper);height:100%;overflow:auto;padding:22px 24px 40px;box-shadow:-10px 0 30px #0003;animation:slide .22s ease}
+@keyframes slide{from{transform:translateX(30px);opacity:.4}}
+#rec .x{float:right;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+#rec h2{font-size:26px;margin:8px 0 2px}
+#rec .sub{color:var(--mute);margin:0 0 12px}
+#rec .fields{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:13.5px;margin:14px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#rec .fields dt{color:var(--mute);font-weight:600;font-size:12px;padding-top:2px}
+#rec .fields dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}
+#rec .sum{font-size:15px}
+#rec ul{padding-left:18px;margin:6px 0 14px}
+#rec li{margin:4px 0}
+#rec h4{font:700 13px Inter,sans-serif;margin:14px 0 2px}
+#rec .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:640px){.search{flex:1 1 100%;margin-left:0;order:3}.head{padding-top:16px}.stage{max-height:none}.views button span{display:none}.views button{padding:8px 11px}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/"><i>⚡</i>RM Portfolio</a>
+  <a class="nav" href="/">Map</a><a class="nav" href="/cv/" aria-current="page">CV</a><a class="nav" href="/cases/">Case files</a><a class="nav" href="/about/">About</a>
+  <button class="btn" data-email>Email me</button><a class="btn dark" href="/Rodrigo_Marron_CV.pdf" download>Download CV</a>
+</nav>
+<header class="head">
+  <div><h1>Rodrigo Marron's CV, as a base</h1><p class="hand">Same career as the map, laid out the way I'd build it. Pick a view.</p></div>
+</header>
+<main class="base" aria-label="CV base">
+  <div class="tables" id="tables" role="toolbar" aria-label="Record type"></div>
+  <div class="bar">
+    <div class="views" id="views" role="toolbar" aria-label="View"></div>
+    <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search: automation, Miro, Claude…" aria-label="Search records"></label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="skillchips" id="skills" role="toolbar" aria-label="Filter by skill"></div>
+  <div class="stage" id="stage"></div>
+</main>
+<div id="rec" role="dialog" aria-modal="true" aria-labelledby="rectitle"><div class="sheet" id="recbody"></div></div>
+<script src="/cvdata.js"></script>
+<script src="/contact.js"></script>
+<script>
+const D=window.CVDATA,R=D.records,TH=Object.fromEntries(D.threads.map(t=>[t.id,t]));
+const CASES={netflix:'Netflix: one onboarding flow',people:'People Inc.: a platform for 2,000+',apple:'Apple Music: rebuilding a broken dashboard',map:'This career map: from draft to final'};
+const TABLES=[['all','All records'],['Role','Roles'],['Side build','Side builds'],['edu','Education & certs'],['Creative','Creative']];
+const ICON={grid:'<path d="M3 5h18M3 12h18M3 19h18M9 5v14"/>',timeline:'<path d="M3 6h10M7 12h12M5 18h8"/>',kanban:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>',gallery:'<rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/>'};
+const VIEWS=[['grid','Grid'],['timeline','Timeline'],['kanban','By skill'],['gallery','Gallery']];
+const st={view:'grid',table:'all',q:'',skill:null,sort:['type',1]};
+const p=new URLSearchParams(location.search);if(VIEWS.some(v=>v[0]===p.get('view')))st.view=p.get('view');if(p.get('q'))st.q=p.get('q');if(TH[p.get('skill')])st.skill=p.get('skill');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pill=id=>`<span class="pill" style="--c:var(${TH[id].c})">${esc(TH[id].name)}</span>`;
+const tag=s=>`<span class="tag">${esc(s)}</span>`;
+const col=r=>`var(${TH[r.skills[0]]?.c||'--path'})`;
+const hay=r=>[r.name,r.title,r.org,r.type,r.when,r.loc,r.metric,r.summary,...r.body.map(b=>b.b||b.h),...r.tools,...r.skills.map(s=>TH[s].name)].join(' ').toLowerCase();
+function rows(){let a=R.filter(r=>st.table==='all'||(st.table==='edu'?['Education','Certification'].includes(r.type):r.type===st.table));
+  if(st.skill)a=a.filter(r=>r.skills.includes(st.skill));
+  const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);if(words.length)a=a.filter(r=>{const h=hay(r);return words.every(w=>h.includes(w))});
+  const [k,dir]=st.sort,TO=['Role','Education','Certification','Side build','Creative'],val=r=>k==='skills'?r.skills.length:k==='type'?TO.indexOf(r.type):String(r[k]||'');return a.slice().sort((x,y)=>{const A=val(x),B=val(y);return (A>B?1:A<B?-1:0)*dir||(x.start<y.start?1:-1)})}
+function bar(){
+  document.getElementById('tables').innerHTML=TABLES.map(([k,l])=>`<button data-t="${k}" aria-pressed="${st.table===k}">${l}</button>`).join('');
+  document.getElementById('views').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" aria-pressed="${st.view===k}" aria-label="${l} view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON[k]}</svg><span>${l}</span></button>`).join('');
+  document.getElementById('skills').innerHTML=D.threads.map(t=>`<button data-s="${t.id}" style="--c:var(${t.c})" aria-pressed="${st.skill===t.id}"><i></i>${esc(t.name)}</button>`).join('');
+}
+function grid(a){
+  const cols=[['name','Name'],['type','Type'],['start','When'],['title','Title'],['skills','Skills'],['tools','Tools'],['metric','Highlight']];
+  let h=`<table><thead><tr><th class="n">#</th>${cols.map(([k,l],i)=>`<th data-sort="${k}" class="${i?'':'prim'}">${l}${st.sort[0]===k?`<span class="arr">${st.sort[1]>0?'↑':'↓'}</span>`:''}</th>`).join('')}</tr></thead><tbody>`;
+  a.forEach((r,i)=>{h+=`<tr class="rec" data-id="${r.id}" tabindex="0"><td class="n">${i+1}</td><td class="prim">${esc(r.name)}</td><td>${tag(r.type)}</td><td style="white-space:nowrap">${esc(r.when)}</td><td class="title">${esc(r.title)}</td><td><div class="wrap">${r.skills.map(pill).join('')}</div></td><td><div class="wrap">${r.tools.map(tag).join('')}</div></td><td class="metric">${esc(r.metric||'')}</td></tr>`});
+  return h+'</tbody></table>'}
+const ym=s=>{const [y,m]=s.split('-').map(Number);return y+(m-1)/12};
+function timeline(a){
+  const Y0=2008,Y1=2027.5,W=Math.max(980,document.getElementById('stage').clientWidth),px=y=>(y-Y0)/(Y1-Y0)*(W-40)+20;
+  const lanes=[['Role','Career'],['Education','Education'],['Certification','Certifications'],['Side build','Side builds'],['Creative','Creative']];
+  let h=`<div class="tl" style="width:${W}px"><div class="axis">`;for(let y=Y0;y<=2027;y++)h+=`<span class="yr" style="left:${px(y)}px">${y}</span>`;h+='</div><div class="grid">';
+  for(let y=Y0;y<=2027;y++)h+=`<i style="left:${px(y)}px"></i>`;h+='</div>';
+  lanes.forEach(([type,label])=>{const rs=a.filter(r=>r.type===type).sort((x,y)=>x.start<y.start?-1:1);if(!rs.length)return;
+    // pack bars into rows so they never overlap (labels need room too)
+    const rowsEnd=[];const placed=rs.map(r=>{const s=px(ym(r.start)),e=Math.max(px(ym(r.end)+1/12),s+14),tw=r.name.length*6.8+10,point=e-s<tw+12;
+      // a short item shows as a dot with its label beside it, flipped to the left near the right edge
+      const flip=point&&e+tw>W-8,L=flip?s-tw:s,Rr=point&&!flip?e+tw:e;let k=rowsEnd.findIndex(x=>x<L-6);if(k<0){k=rowsEnd.length;rowsEnd.push(0)}rowsEnd[k]=Rr;return {r,s,e,k,point,flip}});
+    h+=`<div class="lane" style="height:${34+rowsEnd.length*34}px"><span class="lanelbl">${label}</span>`;
+    placed.forEach(({r,s,e,k,point,flip})=>{const top=34+k*34;
+      h+=point?`<button class="b dot${flip?' flip':''}" data-id="${r.id}" style="left:${s}px;top:${top}px;background:${col(r)}" aria-label="${esc(r.name)}, ${esc(r.when)}"><span class="lb">${esc(r.name)}</span></button>`
+        :`<button class="b" data-id="${r.id}" style="left:${s}px;width:${e-s}px;top:${top}px;background:${col(r)}" title="${esc(r.name)} · ${esc(r.when)}">${esc(r.name)}</button>`});
+    h+='</div>'});
+  h+=`<div class="now" style="left:${px(2026+11.5/12)}px"><span>today</span></div></div>`;return h}
+function card(r){return `<button class="card" data-id="${r.id}"><b>${esc(r.name)}</b><div class="meta">${tag(r.type)}<span>${esc(r.when)}</span></div>${r.metric?`<div class="m">${esc(r.metric)}</div>`:''}</button>`}
+function kanban(a){const th=st.skill?D.threads.filter(t=>t.id===st.skill):D.threads;
+  return `<div class="kb">${th.map(t=>{const rs=a.filter(r=>r.skills.includes(t.id));return `<section class="col" style="--c:var(${t.c})"><h3><i></i>${esc(t.name)}<small>${rs.length}</small></h3>${rs.map(card).join('')||'<p class="tag">Nothing here for this filter</p>'}</section>`}).join('')}</div>`}
+function gallery(a){return `<div class="gal">${a.map(r=>{const cs=r.skills.map(s=>`color-mix(in srgb,var(${TH[s].c}) 32%,var(--paper))`);const g=cs.length>1?`linear-gradient(120deg,${cs.map((c,i)=>`${c} ${i/cs.length*100}% ${(i+1)/cs.length*100}%`).join(',')})`:cs[0];
+  return `<button class="gcard" data-id="${r.id}"><div class="cover" style="background:${g}"><span>${esc(r.when)}</span></div><div class="gb"><b>${esc(r.name)}</b><p>${esc(r.title)}</p><div>${tag(r.type)} ${r.links.length?tag('Live link'):''}</div></div></button>`}).join('')}</div>`}
+function render(){bar();const a=rows();document.getElementById('count').textContent=`${a.length} record${a.length===1?'':'s'}`;
+  const stage=document.getElementById('stage');stage.innerHTML=!a.length?`<p class="empty">No records match. Try another word.</p>`:({grid,timeline,kanban,gallery})[st.view](a);
+  const u=new URL(location);u.searchParams.set('view',st.view);st.q?u.searchParams.set('q',st.q):u.searchParams.delete('q');st.skill?u.searchParams.set('skill',st.skill):u.searchParams.delete('skill');history.replaceState(null,'',u)}
+function openRec(id){const r=R.find(x=>x.id===id);if(!r)return;const onMap=!r.id.startsWith('cert');
+  const body=r.body.map(b=>b.h?`</ul><h4>${esc(b.h)}</h4><ul>`:`<li>${esc(b.b)}</li>`).join('');
+  document.getElementById('recbody').innerHTML=`<button class="x" id="recx" aria-label="Close">×</button>${tag(r.type)}<h2 id="rectitle">${esc(r.name)}</h2><p class="sub">${esc(r.title)}</p>
+  <dl class="fields"><dt>When</dt><dd>${esc(r.when)}</dd>${r.loc?`<dt>Where</dt><dd>${esc(r.loc)}</dd>`:''}<dt>Org</dt><dd>${esc(r.org)}</dd><dt>Skills</dt><dd>${r.skills.map(pill).join('')}</dd>${r.tools.length?`<dt>Tools</dt><dd>${r.tools.map(tag).join('')}</dd>`:''}${r.metric?`<dt>Highlight</dt><dd><b>${esc(r.metric)}</b></dd>`:''}</dl>
+  ${r.summary?`<p class="sum">${esc(r.summary)}</p>`:''}${body?`<ul>${body}</ul>`.replace('<ul></ul>',''):''}
+  <div class="acts">${r.case?`<a class="btn warm" href="/cases/#${r.case}">Read the case file →</a>`:''}${r.links.map(l=>`<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}${onMap?`<a class="btn" href="/?stop=${r.id}">See it on the map</a>`:''}</div>`;
+  const m=document.getElementById('rec');m.classList.add('open');document.getElementById('recx').focus();document.body.style.overflow='hidden'}
+function closeRec(){document.getElementById('rec').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const t=e.target;
+  const b=t.closest('[data-t]');if(b){st.table=b.dataset.t;render();return}
+  const v=t.closest('[data-v]');if(v){st.view=v.dataset.v;render();return}
+  const s=t.closest('[data-s]');if(s){st.skill=st.skill===s.dataset.s?null:s.dataset.s;render();return}
+  const so=t.closest('[data-sort]');if(so){const k=so.dataset.sort;st.sort=[k,st.sort[0]===k?-st.sort[1]:(k==='start'?-1:1)];render();return}
+  if(t.closest('#recx')||t.id==='rec'){closeRec();return}
+  const r=t.closest('#stage [data-id]');if(r)openRec(r.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRec();if(e.key==='Enter'&&e.target.matches('tr.rec'))openRec(e.target.dataset.id)});
+const q=document.getElementById('q');q.value=st.q;q.addEventListener('input',()=>{st.q=q.value;render()});
+let lw=innerWidth;addEventListener('resize',()=>{if(st.view==='timeline'&&Math.abs(innerWidth-lw)>40){lw=innerWidth;render()}});
+render();if(p.get('open'))openRec(p.get('open'));
+</script>
+</body>
+</html>

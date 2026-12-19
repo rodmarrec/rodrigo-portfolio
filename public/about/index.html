@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · RM Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1fa3b3">
+<meta name="description" content="About Rodrigo Marron: architect by training, business systems and solutions builder by trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sheet.css">
+<style>
+body{background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+.sheet{max-width:1080px;margin:26px auto 40px;padding:clamp(20px,4vw,44px);background:var(--paper);border:1.5px solid var(--ink);box-shadow:8px 8px 0 color-mix(in srgb,var(--ink) 12%,transparent);position:relative}
+.sheet::before{content:'';position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+.label{font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:0 0 8px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,4vw,48px);align-items:start}
+.hero h1{font-size:clamp(36px,6vw,58px)}
+.hero .tagline{font:400 clamp(20px,2.6vw,26px)/1.3 Kalam,cursive;color:var(--path);margin:6px 0 18px}
+.bio p{font-size:clamp(16px,1.6vw,18px);line-height:1.65;margin:0 0 14px}
+.side{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.guide{display:flex;align-items:flex-end;gap:6px}
+.guide svg{width:120px;height:120px;flex:none;overflow:visible}
+.bubble{font:400 17px/1.35 Kalam,cursive;background:var(--bg);border:1.5px solid var(--ink);border-radius:16px 16px 16px 4px;padding:10px 14px;margin-bottom:58px}
+.look{border:1.5px solid var(--ink);border-radius:4px;padding:16px 18px;background:light-dark(#fff6e8,#30252d)}
+.look h2{font-size:19px;margin-bottom:8px}
+.look ul{margin:0;padding-left:18px;font-size:15px}
+.look li{margin:5px 0}
+.contact{display:flex;gap:8px;flex-wrap:wrap}
+section.block{margin-top:clamp(30px,5vw,50px)}
+section.block>h2{font-size:clamp(22px,3vw,28px);margin-bottom:4px}
+section.block>.sub{font:400 18px Kalam,cursive;color:var(--mute);margin:0 0 14px}
+#process{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+.steps p{margin:0;font-size:14.5px;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.num{border-top:2px solid var(--ink);padding-top:10px}
+.num b{display:block;font:800 clamp(26px,3.4vw,34px)/1.05 Archivo,sans-serif;color:var(--path)}
+.num span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px)}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.list li b{display:block}
+.list li span{color:var(--mute);font-size:14px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rec{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:14.5px}
+.rec b{display:block;margin-top:8px;font-size:13.5px}
+.rec span{color:var(--mute);font-size:13px}
+.foot{margin-top:clamp(30px,5vw,50px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.foot .titleblock{grid-template-columns:repeat(4,auto)}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.foot .titleblock{grid-template-columns:1fr 1fr}.foot .titleblock>div:nth-child(3){border-left:0}.foot .titleblock>div:nth-child(n+3){border-top:1px solid var(--line)}.sheet{margin:12px 8px 30px}}
+@media (prefers-reduced-motion:no-preference){.wave{animation:wave 1.6s ease-in-out infinite;transform-origin:-31px 6px}@keyframes wave{50%{transform:rotate(-14deg)}}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/"><i>⚡</i>RM Portfolio</a>
+  <a class="nav" href="/">Map</a><a class="nav" href="/cv/">CV</a><a class="nav" href="/cases/">Case files</a><a class="nav" href="/about/" aria-current="page">About</a>
+  <button class="btn" data-email>Email me</button><a class="btn dark" href="/Rodrigo_Marron_CV.pdf" download>Download CV</a>
+</nav>
+<main class="sheet">
+  <div class="hero">
+    <div>
+      <p class="label">Sheet A-000 · About</p>
+      <h1>Hi, I'm Rodrigo.</h1>
+      <p class="tagline">Architect by training. Systems builder by trade.</p>
+      <div class="bio">
+        <p>I design the systems teams run on. I trained as an architect, and I still work like one: figure out how people actually move through a process, then build the structure that supports it.</p>
+        <p>I found Airtable in 2019 while putting together Lunch &amp; Learns at WeWork. A year later I was in a software engineering bootcamp, and in 2021 that turned into my first Airtable contract at Netflix. Since then I've owned the platform for 2,000+ people at People Inc., kept two live budget systems running at Apple Music, and led client work as a Senior Solutions Architect.</p>
+        <p>What I believe: automation and AI only work when the process underneath is clean. A lot of what gets called AI is really a well designed workflow, so that's where I start.</p>
+        <p>Outside client work I build things with Claude, from league apps and a reading tracker to job-search agents and this site.</p>
+      </div>
+    </div>
+    <div class="side">
+      <div class="guide"><svg id="face" viewBox="-60 -80 120 140" aria-hidden="true"></svg><div class="bubble">I'm the doodle from the map. He drew me, Claude helped.</div></div>
+      <div class="look">
+        <h2>What I'm looking for</h2>
+        <ul>
+          <li>Solutions architect, business systems and operations roles</li>
+          <li>Remote in the US, or around Sunnyvale</li>
+          <li>Happy to work Eastern hours</li>
+          <li>Available from January 2027</li>
+        </ul>
+      </div>
+      <div class="contact"><button class="btn warm" data-email>Email me</button><a class="btn" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="/cv/">See the CV</a></div>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>How I work</h2>
+    <p class="sub">Same four steps, whether it's a building or a base.</p>
+    <svg id="process" viewBox="0 0 1000 124" role="img" aria-label="Discover, then Simplify, then Build, then Hand off"></svg>
+    <div class="steps">
+      <p>Sit with the people doing the work and map what really happens, not what the doc says.</p>
+      <p>Cut steps before automating any. A clean process with a clear start and end comes first.</p>
+      <p>Prototype fast. Build it myself, or scope it tight enough to hand to a team.</p>
+      <p>Docs, training and a clear owner, plus metrics so we know it worked.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>A few numbers</h2>
+    <p class="sub">The ones I'd bring up over coffee.</p>
+    <div class="nums">
+      <div class="num"><b>12 hrs → 1</b><span>Netflix linguist onboarding, for a batch of 10</span></div>
+      <div class="num"><b>2,000+</b><span>employees on the Airtable platform I owned at People Inc.</span></div>
+      <div class="num"><b>60%</b><span>less manual work from 30+ automations</span></div>
+      <div class="num"><b>140 rules</b><span>automated validation, live in under 45 days</span></div>
+      <div class="num"><b>$100M</b><span>across 8 global builds at WeWork</span></div>
+    </div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Credentials</h2>
+      <ul class="list">
+        <li><b>Bachelor of Architecture</b><span>University of Houston, 2014</span></li>
+        <li><b>Software Engineering Immersive</b><span>General Assembly, 2020</span></li>
+        <li><b>Airtable Admin Certification</b><span>2024</span></li>
+        <li><b>Airtable AI-First Foundations Certification</b><span>2026</span></li>
+        <li><b>Published essay and two museum exhibitions</b><span>Baths of Caracalla (2018), Walt Disney Family Museum (2020, 2021)</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Off the clock</h2>
+      <ul class="list">
+        <li><b>Drawing</b><span>Procreate and Illustrator. Some of it lives in the Art Capsule.</span></li>
+        <li><b>Fantasy Premier League</b><span>I built our 12-person league its own app.</span></li>
+        <li><b>Heroscape game nights</b><span>With a stats app, because of course.</span></li>
+        <li><b>Reading</b><span>Every book goes in the tracker.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What people have said</h2>
+    <p class="sub">From recommendations on my LinkedIn, in my words.</p>
+    <div class="recs">
+      <div class="rec">Recommends me for work that needs advanced Airtable skills and process improvement, and points to how I turn complex processes into systems that scale.<b>Manny Dorticos</b><span>Teammate at WeWork</span></div>
+      <div class="rec">Talks about my integrity, attention to detail, and being able to give a status update at a moment's notice. Also my sense of humor.<b>Flora Bao, AIA</b><span>Managed me directly</span></div>
+      <div class="rec">Mentions how I built trust across roles, started a knowledge-sharing effort for the team, and keep learning new tools to solve problems.<b>Yongjoon Kim</b><span>WeWork enterprise projects</span></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="titleblock"><div><b>Project</b>RM Portfolio</div><div><b>Sheet</b>A-000 About</div><div><b>Drawn by</b>R. Marron, BArch</div><div><b>Date</b>Dec 2026</div></div>
+    <a class="btn" href="/">← Back to the map</a>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="/contact.js"></script>
+<script>
+(()=>{if(!window.rough)return;
+const dark=matchMedia('(prefers-color-scheme: dark)').matches,ink=dark?'#f3e7da':'#3a2a22',paper=dark?'#2d242b':'#fffbf2';
+const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+// the doodle, awake and waving
+const el=document.getElementById('face'),r=rough.svg(el),o={roughness:1.4,seed:5,stroke:ink,strokeWidth:1.8,bowing:1.4};
+const hand=(g,x,y,a)=>[-0.6,0,0.6].forEach(d=>g.append(r.line(x,y,x+Math.cos(a+d)*6,y+Math.sin(a+d)*6,{...o,strokeWidth:1.6})));
+el.append(r.linearPath([[-12,32],[-13,46],[-22,50]],o));el.append(r.linearPath([[12,32],[13,46],[21,50]],o));
+el.append(r.path('M-31 22 C-37 -4 -22 -36 0 -36 C23 -36 36 -6 32 20 C30 35 -27 37 -31 22 Z',{...o,fill:'#ec8b74',fillStyle:'hachure',hachureGap:3.4,fillWeight:1.5,hachureAngle:-38}));
+el.append(r.ellipse(-22,15,9,5,{...o,stroke:'none',fill:'#d9534f',fillStyle:'zigzag',hachureGap:2.2,fillWeight:1}));el.append(r.ellipse(22,13,9,5,{...o,stroke:'none',fill:'#d9534f',fillStyle:'zigzag',hachureGap:2.2,fillWeight:1}));
+el.append(r.circle(-11,0,15,{...o,fill:paper,fillStyle:'solid'}));el.append(r.circle(11,0,15,{...o,fill:paper,fillStyle:'solid'}));
+el.append(r.circle(-10,1.5,5,{...o,fill:ink,fillStyle:'solid'}));el.append(r.circle(12,1.5,5,{...o,fill:ink,fillStyle:'solid'}));
+el.append(r.path('M-7 15 Q1 23 8 13',o));
+const wv=mk('g',{class:'wave'});el.append(wv);wv.append(r.curve([[-31,6],[-42,-2],[-46,-16],[-43,-26]],o));hand(wv,-43,-26,-1.9);
+el.append(r.curve([[31,10],[44,16],[50,26],[46,33]],o));hand(el,46,33,1.6);
+// process diagram: four sketched boxes joined by the map's terracotta walkway
+const P=document.getElementById('process'),rp=rough.svg(P),C=['--sys','--design','--air','--ai'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+const names=['Discover','Simplify','Build','Hand off'],w=200,gap=(1000-4*w)/3;
+names.forEach((n,i)=>{const x=i*(w+gap);
+  P.append(rp.rectangle(x+4,30,w-8,86,{roughness:1.3,seed:11+i,stroke:ink,strokeWidth:1.7,fill:C[i],fillStyle:'hachure',hachureGap:9,fillWeight:1,hachureAngle:-40+i*20}));
+  const t=mk('text',{x:x+w/2,y:84,'text-anchor':'middle','font-family':'Kalam, cursive','font-weight':'700','font-size':'30',fill:ink,stroke:paper,'stroke-width':'7','paint-order':'stroke','stroke-linejoin':'round'});t.textContent=n;P.append(t);
+  const k=mk('text',{x:x+14,y:22,'font-family':'Inter, sans-serif','font-weight':'700','font-size':'13',fill:ink,opacity:.6});k.textContent='0'+(i+1);P.append(k);
+  if(i<3){const a=x+w+4,b=x+w+gap-4;P.append(rp.line(a,73,b,73,{roughness:1,seed:40+i,stroke:'#b9542f',strokeWidth:3.2}));P.append(rp.linearPath([[b-14,63],[b,73],[b-14,83]],{roughness:1,seed:50+i,stroke:'#b9542f',strokeWidth:3.2}))}});
+})();
+</script>
+</body>
+</html>

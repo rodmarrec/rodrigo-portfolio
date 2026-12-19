@@ -3,14 +3,13 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 
 // https://vite.dev/config/
-// Two pages: the career map is the landing page (/), the React app is /about/
+// The career map is the landing page (/). /about/, /cv/ and /cases/ are static pages in public/.
 export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
-        about: resolve(import.meta.dirname, 'about/index.html'),
       },
     },
   },
