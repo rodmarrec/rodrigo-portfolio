@@ -63,6 +63,8 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
 .btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:700px){.acts .btn{padding:0 14px}#fit{display:none}}
+#zhint{display:none}
+@media(max-width:700px){#zhint{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:230px;z-index:3;margin:0;padding:7px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font:600 13px Inter,sans-serif;color:var(--mute);white-space:nowrap;pointer-events:none;transition:opacity .4s}#zhint.gone{opacity:0}}
 #welcome{position:fixed;inset:0;z-index:60;display:flex;padding:16px;overflow-y:auto;overscroll-behavior:contain;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:wfade .25s ease}
 #welcome[hidden]{display:none}
 @keyframes wfade{from{opacity:0}}
@@ -126,6 +128,7 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
     <button class="wback" id="wback">← Back</button>
   </div>
 </div></div>
+<p id="zhint" aria-hidden="true">Pinch to zoom in, or tap any stop</p>
 <header class="top">
   <nav class="site" aria-label="Site"><a data-site href="/hire/" class="brand"><i aria-hidden="true">⚡</i><span>RM Portfolio</span></a><a data-site href="/hire/" class="hire">Recruiter<span class="lg">&nbsp;view</span></a><a data-site href="/cases/">Case<span class="lg">&nbsp;file</span>s</a><a data-site href="/about/">About</a><button class="mail navmail" type="button">Email<span class="lg">&nbsp;me</span></button></nav>
   <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p><p>Prefer something you can scan? <a class="plain" href="/cv/">See the CV as a base</a> or read the <a class="plain" href="/cases/">case files</a>.</p><div class="poplinks"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
@@ -536,14 +539,15 @@ const applyView=()=>world.setAttribute('transform',`translate(${view.x},${view.y
 let anim=null;
 function goTo(x,y,k){const to={x,y,k};if(reduce){Object.assign(view,to);applyView();return}anim={from:{...view},to,s:performance.now()}}
 function bounds(){const xs=[],ys=[];if(blue){const yM=Math.max(...N.map(n=>P(n.x,n.z)[1]));ys.push(yM+150+410);xs.push(Math.max(...PATH.concat('next').map(id=>P(byId[id].x,byId[id].z)[0]))+60)}N.forEach(n=>{const [X,Y]=P(n.x,n.z);xs.push(X-n.R*1.4,X+n.R*1.4);ys.push(Y-n.H*pr.c-n.R,Y+70)});Object.values(CITIES).forEach(C=>{const [X,Y]=P(mode==='elev'?C.to[0]:C.label[0],mode==='elev'?0:C.label[1],mode==='elev'?C.ev:0);xs.push(X-C.name.length*7-14,X+C.name.length*7+14);ys.push(Y-40,Y+20)});return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}
-function fitAll(){const side=innerWidth>700?150:20,W=innerWidth-side-30,top=110,bot=innerWidth>700?80:130,H=innerHeight-top-bot,[x0,x1,y0,y1]=bounds();const k=Math.min(W/(x1-x0),H/(y1-y0))*.96;return {k,x:30+W/2-k*(x0+x1)/2,y:top+H/2-k*(y0+y1)/2}}
-function startView(){const f=fitAll();if(innerWidth<700){const n=byId.arch,[X,Y]=P(n.x,n.z),k=Math.max(f.k,.7);f.k=k;f.x=innerWidth*.4-k*X;f.y=innerHeight*.5-k*(Y-n.H*pr.c*.5)}Object.assign(view,f);applyView()}
+function fitAll(){const ph=innerWidth<=700,tb=document.querySelector('.top'),side=ph?0:150,W=innerWidth-side-(ph?16:30),top=ph&&tb?tb.getBoundingClientRect().bottom+10:110,bot=ph?150:80,H=innerHeight-top-bot,[x0,x1,y0,y1]=bounds();const k=Math.min(W/(x1-x0),H/(y1-y0))*.96;return {k,x:(ph?8:30)+W/2-k*(x0+x1)/2,y:top+H/2-k*(y0+y1)/2}}
+// the whole map fits on screen at the start, on every device; people zoom in or pick a tour from there
+let minK=.25;function startView(){const f=fitAll();minK=Math.min(.25,f.k*.9);Object.assign(view,f);applyView()}
 function centerOn(n,k=1.4){const [X,Y]=P(n.x,n.z),W=innerWidth-(innerWidth>700?420:0);goTo(W/2-k*X,innerHeight*.45-k*(Y-n.H*pr.c*.5),k)}
-const zoomAt=(f,cx=innerWidth/2,cy=innerHeight/2)=>{const k=Math.max(.25,Math.min(3,view.k*f));view.x=cx-(cx-view.x)*(k/view.k);view.y=cy-(cy-view.y)*(k/view.k);view.k=k;anim=null;applyView();
+const zoomAt=(f,cx=innerWidth/2,cy=innerHeight/2)=>{const k=Math.max(minK,Math.min(3,view.k*f));view.x=cx-(cx-view.x)*(k/view.k);view.y=cy-(cy-view.y)*(k/view.k);view.k=k;anim=null;applyView();
   if(!villageOpen&&f>1&&k>=1){const [X,Y]=P(HUB.x,HUB.z),sx=view.x+k*X,sy=view.y+k*(Y-HUB.H*pr.c);if(Math.hypot(sx-cx,sy-cy)<320*Math.min(1.5,k))setVillage(true)}};
 const ptrs=new Map();let last=null,moved=0;
 let moving=0;const still=()=>{moving=performance.now()+300};
-svg.addEventListener('pointerdown',e=>{moving=Infinity;ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;last=null;svg.classList.add('drag')});
+svg.addEventListener('pointerdown',e=>{document.getElementById('zhint').classList.add('gone');moving=Infinity;ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;last=null;svg.classList.add('drag')});
 svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);anim=null;
   if(ptrs.size===1){view.x+=e.clientX-prev[0];view.y+=e.clientY-prev[1];moved+=Math.abs(e.clientX-prev[0])+Math.abs(e.clientY-prev[1]);if(moved>6)svg.setPointerCapture(e.pointerId);applyView()}
   else{const [a,b]=[...ptrs.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last)zoomAt(dd/last,(a[0]+b[0])/2,(a[1]+b[1])/2);last=dd;moved=99}});
