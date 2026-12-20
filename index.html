@@ -112,7 +112,7 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
 </style>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wtitle" hidden><div class="wcard">
   <div class="whead"><svg id="wLolo" viewBox="-62 -56 124 112" aria-hidden="true"></svg>
-    <div class="wsay"><h2 id="wtitle">Hi, I'm Lolo! What brings you here?</h2><p id="wsub">I'm the guide to Rodrigo Marron's portfolio. He's a solutions architect for business systems and operations.</p></div></div>
+    <div class="wsay"><h2 id="wtitle">Hi, I'm Lolo the axolotl! What brings you here?</h2><p id="wsub">I'm the guide to Rodrigo Marron's portfolio. He's a solutions architect for business systems and operations.</p></div></div>
   <div class="wstep1"><div class="wopts">
     <button class="whire" data-mode="hire"><b>I'm hiring</b><span class="wfor">For recruiters and hiring managers</span>
       <ul><li>Experience you can search and filter</li><li>Case files with real results</li><li>Availability, location, one-page CV</li></ul><em>Next: paste a job description (optional) →</em></button>
@@ -712,7 +712,7 @@ const convo=[];let busy=false;
 const SUGG=['Hiring a solutions architect','Hiring for business systems','Check a job description\u2019s fit','Sketch a system for my team','How can I reach him?'];
 const SUGG_LINK={'Check a job description\u2019s fit':'/hire/#paste','Sketch a system for my team':'/sketch/'};
 function bubble(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
-function openChat(){chat.classList.add('open');gBtn.classList.add('hide');if(!msgs.children.length){bubble('b','Hi, I\u2019m Lolo! Hiring for something? Tell me the role, or paste the job description, and I\u2019ll put together a quick tour of the parts of Rodrigo\u2019s career that fit. You can also just ask me anything about his work.');sugg.innerHTML=SUGG.map(q=>`<button type="button">${esc(q)}</button>`).join('');sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>SUGG_LINK[b.textContent]?location.href=SITE+SUGG_LINK[b.textContent]:ask(b.textContent))}setTimeout(()=>chatIn.focus(),50)}
+function openChat(){chat.classList.add('open');gBtn.classList.add('hide');if(!msgs.children.length){bubble('b','Hi, I\u2019m Lolo the axolotl! Hiring for something? Tell me the role, or paste the job description, and I\u2019ll put together a quick tour of the parts of Rodrigo\u2019s career that fit. You can also just ask me anything about his work.');sugg.innerHTML=SUGG.map(q=>`<button type="button">${esc(q)}</button>`).join('');sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>SUGG_LINK[b.textContent]?location.href=SITE+SUGG_LINK[b.textContent]:ask(b.textContent))}setTimeout(()=>chatIn.focus(),50)}
 function closeChat(){chat.classList.remove('open');if(!document.getElementById('key').open)gBtn.classList.remove('hide')}
 gBtn.onclick=openChat;document.getElementById('chatClose').onclick=closeChat;
 document.getElementById('key').addEventListener('toggle',e=>{document.body.classList.toggle('keyopen',e.target.open);if(!chat.classList.contains('open'))gBtn.classList.toggle('hide',e.target.open)});
