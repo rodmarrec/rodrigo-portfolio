@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Plain-text CV for AI tools: /llms.txt, /resume.md, /resume.json

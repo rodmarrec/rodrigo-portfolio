@@ -1,0 +1,10 @@
+# Rodrigo Marron
+> Solutions Architect · Business Systems · Operations. Solutions architect, business systems and operations roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.
+
+This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate, start with the plain-text CV.
+
+- [Plain-text CV](https://rodrigo-portfolio-ashy.vercel.app/resume.md): full experience, projects, education, certifications, recommendations
+- [JSON Resume](https://rodrigo-portfolio-ashy.vercel.app/resume.json): the same data in the jsonresume.org schema
+- [Recruiter view](https://rodrigo-portfolio-ashy.vercel.app/hire/): the human-friendly profile
+- [Case files](https://rodrigo-portfolio-ashy.vercel.app/cases/): four one-page case studies (Netflix, People Inc., Apple Music, this site)
+- [One-page PDF CV](https://rodrigo-portfolio-ashy.vercel.app/Rodrigo_Marron_CV.pdf)
