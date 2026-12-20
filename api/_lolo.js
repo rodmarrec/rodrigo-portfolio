@@ -39,6 +39,8 @@ export function limiter(perHour) {
     return list.length > perHour
   }
 }
+// The eval page sends a private key so a full 30-question run isn't stopped by the visitor limit.
+export const isEval = req => !!process.env.EVAL_KEY && process.env.EVAL_KEY.length >= 12 && req.headers['x-eval-key'] === process.env.EVAL_KEY
 export const ipOf = req => (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'anon'
 export const bodyOf = req => (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}))
 

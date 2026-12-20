@@ -127,7 +127,7 @@ Links: Open the Heroscape app https://airtable-sites.vercel.app/
 - BArch · University of Houston, University of Houston (2008 – 2014)
 
 ## Certifications
-- Airtable AI-First Foundations (Feb 2026)
+- Airtable AI App Builder (Feb 2026)
 - Airtable Admin (Nov 2024)
 - Airtable Builder (expired) (May 2024)
 

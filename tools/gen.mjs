@@ -32,7 +32,7 @@ const records=N.filter(n=>META[n.id]).map(n=>{const m=META[n.id],p=parse(n.story
 records.push(
  {id:'cert-builder',name:'Airtable Builder',type:'Certification',org:'Airtable',title:'Certification (since expired)',when:'May 2024',start:'2024-05',end:'2024-05',skills:['air'],tools:['Airtable'],summary:'',body:[],links:[],stats:[]},
  {id:'cert-admin',name:'Airtable Admin',type:'Certification',org:'Airtable',title:'Certification',when:'Nov 2024',start:'2024-11',end:'2024-11',skills:['air','sys'],tools:['Airtable'],summary:'',body:[],links:[],stats:[]},
- {id:'cert-ai',name:'Airtable AI-First Foundations',type:'Certification',org:'Airtable',title:'Certification',when:'Feb 2026',start:'2026-02',end:'2026-02',skills:['air','ai'],tools:['Airtable'],summary:'',body:[],links:[],stats:[]});
+ {id:'cert-ai',name:'Airtable AI App Builder',type:'Certification',org:'Airtable',title:'Certification',when:'Feb 2026',start:'2026-02',end:'2026-02',skills:['air','ai'],tools:['Airtable'],summary:'',body:[],links:[],stats:[]});
 const data={threads:THREADS.map(t=>({id:t.id,name:t.name,c:t.c})),records};
 fs.writeFileSync('/home/claude/rodrigo-portfolio/public/cvdata.js','// Generated from the career map stops. Do not edit by hand.\nwindow.CVDATA='+JSON.stringify(data)+';\n');
 console.log(records.length,'records');

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /eval/
 
 # Plain-text CV for AI tools: /llms.txt, /resume.md, /resume.json

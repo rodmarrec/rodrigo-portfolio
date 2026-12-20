@@ -1,6 +1,6 @@
 // Lolo, the portfolio guide: answers questions about Rodrigo using only the knowledge file.
 // Needs ANTHROPIC_API_KEY in Vercel's environment variables.
-import { NODE_IDS, GROUND_RULES, validSource, limiter, ipOf, bodyOf, callClaude } from './_lolo.js'
+import { NODE_IDS, GROUND_RULES, validSource, limiter, ipOf, bodyOf, callClaude, isEval } from './_lolo.js'
 
 const MAX_QUESTION = 6000 // characters (long enough for a pasted job description)
 const MAX_TURNS = 6 // earlier messages kept for context
@@ -22,7 +22,7 @@ ${GROUND_RULES}
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' })
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'The guide is not set up yet.' })
-  if (limited(ipOf(req))) return res.status(429).json({ error: "That's a lot of questions! Try again in a bit, or reach Rodrigo on LinkedIn." })
+  if (!isEval(req) && limited(ipOf(req))) return res.status(429).json({ error: "That's a lot of questions! Try again in a bit, or reach Rodrigo on LinkedIn." })
 
   const body = bodyOf(req)
   const history = Array.isArray(body.messages) ? body.messages : []
