@@ -22,7 +22,7 @@
     {
       "name": "Spark",
       "position": "Senior Solutions Architect",
-      "location": "London, UK · remote",
+      "location": "Remote · client based in London",
       "startDate": "2026-05",
       "endDate": "2026-12",
       "summary": "Senior Solutions Architect in a client-facing role, leading discovery, scoping and delivery of operational systems for enterprise clients.",
@@ -266,14 +266,6 @@
       ]
     },
     {
-      "name": "Joy Roc",
-      "description": "Etsy shop: SVGs and seamless patterns",
-      "startDate": "2026-11",
-      "keywords": [
-        "Illustrator"
-      ]
-    },
-    {
       "name": "Job-search agents",
       "description": "Scheduled Claude agents with MCP tools",
       "startDate": "2026-11",
@@ -323,22 +315,6 @@
         "Vercel",
         "Claude"
       ]
-    },
-    {
-      "name": "Exhibited art",
-      "description": "Digital art in two Walt Disney Family Museum virtual exhibitions",
-      "startDate": "2020-06",
-      "url": "https://www.waltdisney.org/magic-planet/start",
-      "keywords": [
-        "Illustrator"
-      ]
-    },
-    {
-      "name": "Baths of Caracalla",
-      "description": "Published essay · International Journal of Interior Architecture + Spatial Design, Vol. V: Adaptive Interventions",
-      "startDate": "2018-10",
-      "url": "https://drive.google.com/file/d/1gewpvcBPogtuatoEr-WzsU-TgSz1y1UW/view",
-      "keywords": []
     }
   ],
   "meta": {

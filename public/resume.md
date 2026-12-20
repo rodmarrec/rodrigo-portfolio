@@ -5,6 +5,7 @@ Contact: use the "Email me" button on https://rodrigo-portfolio-ashy.vercel.app/
 
 ## Looking for
 Solutions architect, business systems and operations roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.
+US citizen, no visa sponsorship needed. Available from January 2027.
 
 ## Summary
 I design the systems teams run on. Trained as an architect (BArch), with 8+ years turning messy, cross-team processes into documented, automated systems with a clear owner at Apple Music, Netflix, People Inc. and WeWork. I lead discovery and scoping with stakeholders, then build the system myself (Airtable, JavaScript, Claude) or hand a tight scope to a team.
@@ -14,7 +15,7 @@ Discovery and scoping; Process redesign; Solution architecture; Platform governa
 
 ## Experience
 ### Senior Solutions Architect, Spark
-May – Dec 2026 · London, UK · remote
+May – Dec 2026 · Remote · client based in London
 Headline result: 140-rule validation in under 45 days
 Senior Solutions Architect in a client-facing role, leading discovery, scoping and delivery of operational systems for enterprise clients.
 - Built operational planning and reporting platforms for a global consumer beverage brand, then supported rising adoption and post-launch feature requests across delivery teams.
@@ -97,9 +98,6 @@ Links: Open Art Capsule https://airtable-sites-swart.vercel.app
 Hand-drawn, interactive portfolio, built with Claude and deployed on Vercel. The portfolio you are looking at. I wanted one place for my career, my architecture start and everything I tinker with, laid out like a mind map: chaotic at first glance, with a method to the madness up close.
 Links: View the code on GitHub https://github.com/rodmarrec/rodrigo-portfolio
 
-### Joy Roc (Nov 2026)
-Etsy shop: SVGs and seamless patterns. A small shop selling SVG downloads and hand-made seamless patterns. Designed, priced and shipped as a real product.
-
 ### Job-search agents (Nov 2026)
 Scheduled Claude agents with MCP tools. Daily agents that scan for roles, score them against a rubric, log the results and adjust to feedback.
 
@@ -119,13 +117,10 @@ Links: Play Specimen 7 https://airtable.com/appA1vgLoApdC9wL1/shrK7dwmjDTJgoX0V
 Public card library, with member-only stats behind a sign-in. A companion app for our Heroscape board game group. Anyone can browse the game’s cards.
 Links: Open the Heroscape app https://airtable-sites.vercel.app/
 
-### Exhibited art (2020 – 2021)
-Digital art in two Walt Disney Family Museum virtual exhibitions. My artwork was part of the Walt Disney Family Museum’s virtual community art exhibitions, where artists from around the world submitted work.
-Links: Visit Conserving the Magic of Our Planet https://www.waltdisney.org/magic-planet/start
-
-### Baths of Caracalla (2018)
-Published essay · International Journal of Interior Architecture + Spatial Design, Vol. V: Adaptive Interventions. An essay on the ruins of the Baths of Caracalla in Rome. Preservation had left them lifeless, so I asked what it would take to awaken them instead of remodeling them.
-Links: Read the full article (PDF) https://drive.google.com/file/d/1gewpvcBPogtuatoEr-WzsU-TgSz1y1UW/view
+## Also
+- Joy Roc, Etsy shop (Nov 2026)
+- Exhibited art, Walt Disney Family Museum (2020 – 2021)
+- Baths of Caracalla, IJIA+SD, Vol. V (2018)
 
 ## Education
 - Software Engineering Immersive · General Assembly, General Assembly (Sep – Nov 2020)

@@ -11,10 +11,10 @@ const SITE='https://rodrigo-portfolio-ashy.vercel.app';
 const ORG={uh:'University of Houston',bootcamp:'General Assembly',arch:'dsk architects; Patrick Berrios Designs',apple:'Apple (Apple Music)',people:'People Inc.',netflix:'Netflix',wework:'WeWork',now:'Spark'};
 const CASE={netflix:'netflix',people:'people',apple:'apple',site:'map'};
 const by=t=>R.filter(r=>t.includes(r.type)).sort((a,b)=>a.start<b.start?1:-1);
-const roles=by(['Role']),projects=by(['Side build','Creative']),edu=by(['Education']),certs=by(['Certification']);
+const roles=by(['Role']),projects=by(['Side build']),creative=by(['Creative']),edu=by(['Education']),certs=by(['Certification']);
 const bullets=r=>r.body.map(b=>b.h?`\n${b.h}:`:`- ${b.b}`).join('\n');
 const PROFILE={name:'Rodrigo Marron',headline:'Solutions Architect · Business Systems · Operations',location:'Sunnyvale, California, USA',
- looking:'Solutions architect, business systems and operations roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.',
+ looking:'Solutions architect, business systems and operations roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.',auth:'US citizen, no visa sponsorship needed. Available from January 2027.',
  summary:"I design the systems teams run on. Trained as an architect (BArch), with 8+ years turning messy, cross-team processes into documented, automated systems with a clear owner at Apple Music, Netflix, People Inc. and WeWork. I lead discovery and scoping with stakeholders, then build the system myself (Airtable, JavaScript, Claude) or hand a tight scope to a team.",
  skills:['Discovery and scoping','Process redesign','Solution architecture','Platform governance','Training and adoption','Airtable (multi-base design, scripting, automations, interfaces, AI fields)','JavaScript','SQL','Claude, MCP and AI agents','Supabase','Vercel','Miro'],
  linkedin:'https://www.linkedin.com/in/rodrigo-marron/'};
@@ -25,6 +25,7 @@ Contact: use the "Email me" button on ${SITE}/hire/ or message on LinkedIn.
 
 ## Looking for
 ${PROFILE.looking}
+${PROFILE.auth}
 
 ## Summary
 ${PROFILE.summary}
@@ -42,6 +43,9 @@ Skills: ${r.skills.map(s=>TH[s]).join(', ')}. Tools: ${r.tools.join(', ')}.${CAS
 ## Projects
 ${projects.map(r=>`### ${r.name} (${r.when})
 ${r.title}${r.summary?`. ${r.summary}`:''}${r.links.length?`\nLinks: ${r.links.map(l=>`${l.label} ${l.url}`).join(' · ')}`:''}`).join('\n\n')}
+
+## Also
+${creative.map(r=>`- ${r.name}, ${r.org} (${r.when})`).join('\n')}
 
 ## Education
 ${edu.map(r=>`- ${r.title}, ${ORG[r.id]||r.org} (${r.when})`).join('\n')}
@@ -67,7 +71,7 @@ const json={$schema:'https://raw.githubusercontent.com/jsonresume/resume-schema/
  projects:projects.map(r=>({name:r.name,description:r.title,startDate:r.start,url:r.links[0]?.url,keywords:r.tools})),
  meta:{canonical:SITE+'/resume.json',lastModified:new Date().toISOString().slice(0,10)}};
 const llms=`# Rodrigo Marron
-> ${PROFILE.headline}. ${PROFILE.looking}
+> ${PROFILE.headline}. ${PROFILE.looking} ${PROFILE.auth}
 
 This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate, start with the plain-text CV.
 

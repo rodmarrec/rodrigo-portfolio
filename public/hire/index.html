@@ -38,6 +38,14 @@
 .who h1{font-size:clamp(26px,3.4vw,32px);margin-top:12px}
 .headline{font-size:17px;margin:4px 0 6px}
 .whometa{color:var(--mute);font-size:14px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.glance{display:grid;grid-template-columns:1.6fr 1fr 1.3fr 1fr 1.3fr;margin:16px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.glance>div{padding:10px 12px;border-left:1px solid var(--line)}
+.glance>div:first-child{border-left:0}
+.glance dt{font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.glance dd{margin:3px 0 0;font-size:14px;font-weight:600;line-height:1.35}
+.glance .g-open{background:light-dark(#e8f5ee,#1f3329)}
+.glance .g-open dt{color:light-dark(#1e6b48,#7fd3a7)}
+@media (max-width:900px){.glance{grid-template-columns:1fr 1fr}.glance>div{border-left:0;border-top:1px solid var(--line)}.glance>div:nth-child(1){grid-column:1/-1;border-top:0}.glance>div:nth-child(odd):not(:first-child){border-left:1px solid var(--line)}}
 .open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:light-dark(#e8f5ee,#1f3329);border:1px solid color-mix(in srgb,var(--air) 40%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}
 .open b{color:light-dark(#1e6b48,#7fd3a7)}
 .whobtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
@@ -70,7 +78,20 @@ mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padd
 .item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
 .item:first-of-type{border-top:0;padding-top:2px}
 .logo{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font:800 18px Archivo,sans-serif;color:#fff;background:var(--c)}
-.item h3{font:700 16.5px/1.3 Inter,sans-serif}
+.item h3{font:700 16.5px/1.3 Inter,sans-serif;margin:0}
+.ihead{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit}
+button.ihead{cursor:pointer}
+.ihead .it{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.ihead .org{font-size:14.5px}
+.ihead .dim{font-size:13.5px;color:var(--mute)}
+.ihead .metric{align-self:flex-start}
+.ihead .lead{font-size:14.5px;line-height:1.55;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item.is-open .ihead .lead{-webkit-line-clamp:unset;display:block}
+.chev{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;transition:transform .2s}
+button.ihead:hover .chev{border-color:var(--ink);color:var(--ink)}
+.item.is-open .chev{transform:rotate(180deg)}
+.det{display:none}
+.item.is-open .det{display:block;animation:fade .2s ease}
 .item .org{font-size:14.5px;margin-top:1px}
 .item .dim{font-size:13.5px;color:var(--mute);margin-top:1px}
 .item .sum{margin:10px 0 6px;font-size:14.5px;line-height:1.6}
@@ -95,6 +116,8 @@ mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padd
 .casebox .role{background:light-dark(#fff6e8,#3a2e36);border-left:3px solid var(--ink);padding:10px 14px;margin-top:10px;font-size:14px}
 .casebox .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .hidden{display:none!important}
+.secnote{margin:-8px 0 12px;font-size:13.5px;color:var(--mute)}
+.also{margin:14px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}.also b{color:var(--ink)}.also a{color:var(--ink)}
 .alt{font-size:13px;color:var(--mute);margin:16px 4px 0}.alt a{color:var(--ink);font-weight:600}
 .empty{padding:26px;text-align:center;color:var(--mute);font:20px Kalam,cursive}
 .recs{display:grid;gap:12px}
@@ -107,6 +130,7 @@ mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padd
 .side dl{margin:0;display:grid;gap:10px;font-size:14px}
 .side dt{font-size:12px;color:var(--mute);font-weight:600}
 .side dd{margin:2px 0 0}
+.core{list-style:none;margin:0;padding:0}.core li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.core li:last-child{border-bottom:0}.core b{white-space:nowrap;color:var(--path)}
 .skillbar{display:grid;gap:8px}
 .skillbar button{display:grid;grid-template-columns:1fr auto;gap:4px 8px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:600 13px Inter,sans-serif}
 .skillbar button span{color:var(--mute);font-weight:500}
@@ -136,8 +160,8 @@ mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padd
       <div class="avatar" id="avatar" aria-label="Rodrigo Marron">RM</div>
       <h1>Rodrigo Marron</h1>
       <p class="headline">Solutions Architect · Business Systems · Operations</p>
-      <div class="whometa"><span>Sunnyvale, California</span><span>Architect by training (BArch)</span><span>8+ years in ops and systems</span></div>
-      <div class="open"><b>Open to work</b> Solutions architect, business systems and operations roles. Remote US or Bay Area.</div>
+      <div class="whometa"><span>Sunnyvale, California</span><span>Architect by training (BArch)</span></div>
+      <dl class="glance"><div class="g-open"><dt>Open to work</dt><dd>Solutions architect, business systems and operations roles</dd></div><div><dt>Experience</dt><dd>8+ years</dd></div><div><dt>Location</dt><dd>Remote US, or around Sunnyvale</dd></div><div><dt>Available</dt><dd>January 2027</dd></div><div><dt>Work authorization</dt><dd>US citizen, no sponsorship needed</dd></div></dl>
       <div class="whobtns"><button class="btn warm" data-email>Email me</button><a class="btn" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="/Rodrigo_Marron_CV.pdf" download>Download CV (PDF)</a></div>
     </div>
     <div class="stats"><div><b>2,000+</b><span>employees on a platform I owned</span></div><div><b>12 hrs → 1</b><span>Netflix onboarding per batch</span></div><div><b>60%</b><span>less manual work from 30+ automations</span></div><div><b>50%</b><span>more adoption at Apple Music</span></div></div>
@@ -160,162 +184,111 @@ mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padd
     <button class="more" id="aboutbtn" aria-expanded="false">…see more</button>
   </section>
 
-  <section class="card sec" id="s-exp" data-sec="exp"><h2>Experience <small id="c-exp"></small></h2><div id="exp"><article class="item" data-id="now"><div class="logo" style="--c:var(--sys)" aria-hidden="true">S</div><div>
-  <h3>Senior Solutions Architect</h3><div class="org">Spark</div><div class="dim">May – Dec 2026 · 8 mos</div><div class="dim">London, UK · remote</div>
-  <span class="metric">140-rule validation in under 45 days</span>
-  <p class="sum">Senior Solutions Architect in a client-facing role, leading discovery, scoping and delivery of operational systems for enterprise clients.</p><ul><li>Built operational planning and reporting platforms for a global consumer beverage brand, then supported rising adoption and post-launch feature requests across delivery teams.</li><li>Delivered a quarterly planning platform with SLA tracking, trend indicators and scripted automations, giving leadership live visibility into bottlenecks.</li><li>Designed actual-vs-planned capacity modeling so teams could see where workloads were outpacing plans.</li><li class="x hidden">Automated weekly reporting with AI-generated, brand-consistent HTML updates pulled from live tracker data, with human review before sending.</li><li class="x hidden">Used Claude with the Airtable MCP to generate live schema diagrams and system documentation.</li></ul>
-  <button class="more showall" data-id="now" aria-expanded="false">Show all 5 highlights</button>
+  <section class="card sec" id="s-exp" data-sec="exp"><h2>Experience <small id="c-exp"></small></h2><div id="exp"><article class="item" data-id="now"><div class="logo" style="--c:#2f5fb3" aria-hidden="true">S</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-now"><span class="it"><h3>Senior Solutions Architect</h3><span class="org">Spark</span><span class="dim">May 2026 – Dec 2026 · 8 mos · Remote · client based in London</span>
+  <span class="metric">140-rule validation in under 45 days</span><span class="lead">Senior Solutions Architect in a client-facing role, leading discovery, scoping and delivery of operational systems for enterprise clients.</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-now"><ul><li>Built operational planning and reporting platforms for a global consumer beverage brand, then supported rising adoption and post-launch feature requests across delivery teams.</li><li>Delivered a quarterly planning platform with SLA tracking, trend indicators and scripted automations, giving leadership live visibility into bottlenecks.</li><li>Designed actual-vs-planned capacity modeling so teams could see where workloads were outpacing plans.</li><li>Automated weekly reporting with AI-generated, brand-consistent HTML updates pulled from live tracker data, with human review before sending.</li><li>Used Claude with the Airtable MCP to generate live schema diagrams and system documentation.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--sys)">Systems thinking</span><span class="pill" style="--c:var(--ai)">AI</span><span class="pill" style="--c:var(--auto)">Automation &amp; code</span><span class="tag">Airtable</span><span class="tag">Claude</span><span class="tag">MCP</span><span class="tag">JavaScript</span></div>
   <div class="acts"><a class="btn" href="/?mode=map&amp;stop=now">See it on the map</a></div>
-  </div></article><article class="item" data-id="apple"><div class="logo" style="--c:var(--air)" aria-hidden="true">AM</div><div>
-  <h3>Senior Business Systems Engineer</h3><div class="org">Apple Music (Apple) · Contract</div><div class="dim">2024 – 2026 · 1 yr 5 mos</div><div class="dim">Cupertino, CA · remote contract</div>
-  <span class="metric">50% more adoption</span>
-  <p class="sum">Engineer responsible for two inherited, live budget systems used daily across Apple Music Business Operations and reviewed by leadership, driving a 50% adoption increase across 20+ stakeholders. Every change had to ship without disrupting the people relying on them.</p><h4>Forecast vs. Actuals platform (optimized with my manager)</h4><ul><li>Implemented an Allocated Hold model, which became the foundation for later features. Teams reserved BizOps-approved funds up front and drew them down as needed without re-approval, while any change to the approved total still went through BizOps.</li><li>Engineered spreadsheet-style forecasting in Airtable: users edit cells and see the impact in real time, and live data stays untouched until they submit.</li><li>Mapped the new feature data flows and impacts in Miro so changes to a live system were planned, discussed and controlled.</li></ul><h4 class="x hidden">Content Campaign Tracker (system owner)</h4><ul><li class="x hidden">Owned and optimized the Airtable system a cross-media marketing team used to manage campaign budgets across Apple TV, Music, MLS, MLB and F1, including partner- and region-specific allocation percentages and multi-title bundles split evenly across titles.</li><li class="x hidden">Served as the team's point of contact for feedback, feature requests and bug reports, triaging and shipping fixes to a live system.</li><li class="x hidden">Rebuilt the data model of a failing Power BI dashboard in Airtable using join tables after its owner left, so the team no longer depended on it.</li><li class="x hidden">Built CRUD automations that handled bundles being repurposed and titles being added or removed, with changes flowing correctly to every downstream table.</li><li class="x hidden">Mapped the undocumented schema, data flows and hidden dependencies in Miro so changes to a live system were planned and controlled.</li></ul>
-  <button class="more showall" data-id="apple" aria-expanded="false">Show all 8 highlights</button>
+  </div></div></article><article class="item" data-id="apple"><div class="logo" style="--c:#8a6fd6" aria-hidden="true">AM</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-apple"><span class="it"><h3>Senior Business Systems Engineer</h3><span class="org">Apple Music (Apple) · Contract</span><span class="dim">Dec 2024 – Apr 2026 · 1 yr 5 mos · Cupertino, CA · remote contract</span>
+  <span class="metric">50% more adoption</span><span class="lead">Engineer responsible for two inherited, live budget systems used daily across Apple Music Business Operations and reviewed by leadership, driving a 50% adoption increase across 20+ stakeholders. Every change had to ship without disrupting the people relying on them.</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-apple"><h4>Forecast vs. Actuals platform (optimized with my manager)</h4><ul><li>Implemented an Allocated Hold model, which became the foundation for later features. Teams reserved BizOps-approved funds up front and drew them down as needed without re-approval, while any change to the approved total still went through BizOps.</li><li>Engineered spreadsheet-style forecasting in Airtable: users edit cells and see the impact in real time, and live data stays untouched until they submit.</li><li>Mapped the new feature data flows and impacts in Miro so changes to a live system were planned, discussed and controlled.</li></ul><h4>Content Campaign Tracker (system owner)</h4><ul><li>Owned and optimized the Airtable system a cross-media marketing team used to manage campaign budgets across Apple TV, Music, MLS, MLB and F1, including partner- and region-specific allocation percentages and multi-title bundles split evenly across titles.</li><li>Served as the team's point of contact for feedback, feature requests and bug reports, triaging and shipping fixes to a live system.</li><li>Rebuilt the data model of a failing Power BI dashboard in Airtable using join tables after its owner left, so the team no longer depended on it.</li><li>Built CRUD automations that handled bundles being repurposed and titles being added or removed, with changes flowing correctly to every downstream table.</li><li>Mapped the undocumented schema, data flows and hidden dependencies in Miro so changes to a live system were planned and controlled.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--air)">Airtable</span><span class="pill" style="--c:var(--auto)">Automation &amp; code</span><span class="pill" style="--c:var(--ai)">AI</span><span class="tag">Airtable</span><span class="tag">JavaScript</span><span class="tag">Miro</span><span class="tag">Claude</span></div>
   <div class="acts"><button class="btn warm casebtn" data-case="apple" aria-expanded="false">Read the case file ▾</button><a class="btn" href="/?mode=map&amp;stop=apple">See it on the map</a></div>
-  <div class="casebox" id="case-apple"></div></div></article><article class="item" data-id="people"><div class="logo" style="--c:var(--air)" aria-hidden="true">PI</div><div>
-  <h3>Business Systems Manager, Airtable Platform</h3><div class="org">People Inc.</div><div class="dim">2022 – 2024 · 2 yrs 4 mos</div><div class="dim">New York, NY · remote</div>
-  <span class="metric">60% less manual work</span>
-  <p class="sum">Business Systems Manager and Airtable platform owner for 2,000+ employees across 60+ teams, handling both requirements gathering and builds.</p><ul><li>Designed and launched 30+ workflow automation systems across content, video, e-commerce and marketing operations, cutting manual work by 60% and saving hundreds of hours every quarter.</li><li>Automated every workflow where teams had clear outcomes, regularly pushing past the platform's automation limits and working with Airtable Enterprise Support to raise them.</li><li>Owned the platform roadmap and security governance, deciding what got built and keeping access and data secure across teams.</li><li class="x hidden">Partnered with Product Engineering to build a real-time publishing API integration.</li><li class="x hidden">Built a citizen developer program with office hours and coaching, helping teams build their own tools safely and supporting people who inherited existing bases.</li></ul>
-  <button class="more showall" data-id="people" aria-expanded="false">Show all 5 highlights</button>
+  <div class="casebox" id="case-apple"></div></div></div></article><article class="item" data-id="people"><div class="logo" style="--c:#2e9466" aria-hidden="true">PI</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-people"><span class="it"><h3>Business Systems Manager, Airtable Platform</h3><span class="org">People Inc.</span><span class="dim">Aug 2022 – Nov 2024 · 2 yrs 4 mos · New York, NY · remote</span>
+  <span class="metric">60% less manual work</span><span class="lead">Business Systems Manager and Airtable platform owner for 2,000+ employees across 60+ teams, handling both requirements gathering and builds.</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-people"><ul><li>Designed and launched 30+ workflow automation systems across content, video, e-commerce and marketing operations, cutting manual work by 60% and saving hundreds of hours every quarter.</li><li>Automated every workflow where teams had clear outcomes, regularly pushing past the platform's automation limits and working with Airtable Enterprise Support to raise them.</li><li>Owned the platform roadmap and security governance, deciding what got built and keeping access and data secure across teams.</li><li>Partnered with Product Engineering to build a real-time publishing API integration.</li><li>Built a citizen developer program with office hours and coaching, helping teams build their own tools safely and supporting people who inherited existing bases.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--air)">Airtable</span><span class="pill" style="--c:var(--auto)">Automation &amp; code</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Airtable</span><span class="tag">JavaScript</span><span class="tag">APIs</span></div>
   <div class="acts"><button class="btn warm casebtn" data-case="people" aria-expanded="false">Read the case file ▾</button><a class="btn" href="/?mode=map&amp;stop=people">See it on the map</a></div>
-  <div class="casebox" id="case-people"></div></div></article><article class="item" data-id="netflix"><div class="logo" style="--c:var(--air)" aria-hidden="true">N</div><div>
-  <h3>Business Operations Specialist, Vendor Ops</h3><div class="org">Netflix · Contract</div><div class="dim">2021 – 2022 · 1 yr 7 mos</div><div class="dim">Los Gatos, CA · remote contract</div>
-  <span class="metric">Onboarding 12 hrs → 1 hr</span>
-  <p class="sum">Business Operations Specialist (contract). Took a defined scope, worked out the detailed requirements, and designed and built the platform end to end.</p><ul><li>Consolidated three separate vendor onboarding tracks into a single platform managing the full intake lifecycle for 200+ users across APAC, EMEA and the Americas, cutting linguist onboarding for a batch of 10, from 12 hours to 1.</li><li>Mapped the roadmap and system blueprint in Miro before building, turning a defined scope into detailed requirements.</li><li>Aligned Business Operations, Vendor Management and Sourcing on centralized data standards.</li><li class="x hidden">Ran global training rollouts across multiple time zones to drive adoption.</li></ul>
-  <button class="more showall" data-id="netflix" aria-expanded="false">Show all 4 highlights</button>
+  <div class="casebox" id="case-people"></div></div></div></article><article class="item" data-id="netflix"><div class="logo" style="--c:#b9542f" aria-hidden="true">N</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-netflix"><span class="it"><h3>Business Operations Specialist, Vendor Ops</h3><span class="org">Netflix · Contract</span><span class="dim">Jan 2021 – Jul 2022 · 1 yr 7 mos · Los Gatos, CA · remote contract</span>
+  <span class="metric">Onboarding 12 hrs → 1 hr</span><span class="lead">Took a defined scope, worked out the detailed requirements, and designed and built the platform end to end.</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-netflix"><ul><li>Consolidated three separate vendor onboarding tracks into a single platform managing the full intake lifecycle for 200+ users across APAC, EMEA and the Americas, cutting linguist onboarding for a batch of 10, from 12 hours to 1.</li><li>Mapped the roadmap and system blueprint in Miro before building, turning a defined scope into detailed requirements.</li><li>Aligned Business Operations, Vendor Management and Sourcing on centralized data standards.</li><li>Ran global training rollouts across multiple time zones to drive adoption.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--air)">Airtable</span><span class="pill" style="--c:var(--sys)">Systems thinking</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Airtable</span><span class="tag">Miro</span></div>
   <div class="acts"><button class="btn warm casebtn" data-case="netflix" aria-expanded="false">Read the case file ▾</button><a class="btn" href="/?mode=map&amp;stop=netflix">See it on the map</a></div>
-  <div class="casebox" id="case-netflix"></div></div></article><article class="item" data-id="wework"><div class="logo" style="--c:var(--sys)" aria-hidden="true">WW</div><div>
-  <h3>Associate Project Manager</h3><div class="org">WeWork</div><div class="dim">2018 – 2020 · 2 yrs</div><div class="dim">San Francisco, CA · on-site</div>
-  <span class="metric">$100M across 8 builds</span>
-  <p class="sum">Associate Project Manager. Managed project operations for a portfolio of 8 concurrent global builds totaling $100M across Berlin, London, Melbourne and San Francisco as WeWork grew from 5,000 to 10,000 employees worldwide.</p><ul><li>Taught myself Airtable and built the project management dashboards that became the team's operating source of truth.</li><li>Ran payment reconciliation across POs, invoices and change orders on the Adidas engagement, chasing stuck payments and making sure client billing and payouts to the GC and subcontractors were correct.</li><li>Coordinated timelines, budgets and stakeholders across four countries and multiple time zones.</li></ul>
-  
+  <div class="casebox" id="case-netflix"></div></div></div></article><article class="item" data-id="wework"><div class="logo" style="--c:#2aa7bd" aria-hidden="true">WW</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-wework"><span class="it"><h3>Associate Project Manager</h3><span class="org">WeWork</span><span class="dim">Jul 2018 – Jun 2020 · 2 yrs · San Francisco, CA · on-site</span>
+  <span class="metric">$100M across 8 builds</span><span class="lead">Managed project operations for a portfolio of 8 concurrent global builds totaling $100M across Berlin, London, Melbourne and San Francisco as WeWork grew from 5,000 to 10,000 employees worldwide.</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-wework"><ul><li>Taught myself Airtable and built the project management dashboards that became the team's operating source of truth.</li><li>Ran payment reconciliation across POs, invoices and change orders on the Adidas engagement, chasing stuck payments and making sure client billing and payouts to the GC and subcontractors were correct.</li><li>Coordinated timelines, budgets and stakeholders across four countries and multiple time zones.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--sys)">Systems thinking</span><span class="pill" style="--c:var(--air)">Airtable</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Airtable</span></div>
   <div class="acts"><a class="btn" href="/?mode=map&amp;stop=wework">See it on the map</a></div>
-  </div></article><article class="item" data-id="arch"><div class="logo" style="--c:var(--sys)" aria-hidden="true">AD</div><div>
-  <h3>Architectural Designer · DSK Architects, Patrick Berrios Designs</h3><div class="org">dsk architects · Patrick Berrios Designs</div><div class="dim">2014 – 2018 · 4 yrs 1 mo</div><div class="dim">San Francisco, CA / Sugar Land, TX · on-site</div>
-  <span class="metric">27+ custom homes</span>
-  <p class="sum">Architectural Designer at dsk architects (2016 – 2018) and Patrick Berrios Designs (2014 – 2015). Designed K-12 schools, healthcare centers and 27+ high-end custom homes, from concept through construction documents.</p><ul><li>Coordinated engineers, contractors and clients to deliver projects on time and on budget.</li><li>Learned Revit (Building Information Modeling) in 30 days and put it to work on live projects.</li><li>Planned how people move through spaces, the same user-first thinking I now apply to business systems.</li></ul>
-  
+  </div></div></article><article class="item" data-id="arch"><div class="logo" style="--c:#6f5b4c" aria-hidden="true">AD</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-arch"><span class="it"><h3>Architectural Designer</h3><span class="org">dsk architects · Patrick Berrios Designs</span><span class="dim">Jul 2014 – Jul 2018 · 4 yrs 1 mo · San Francisco, CA / Sugar Land, TX · on-site</span>
+  <span class="metric">27+ custom homes</span><span class="lead">Architectural Designer at dsk architects (2016 – 2018) and Patrick Berrios Designs (2014 – 2015). Designed K-12 schools, healthcare centers and 27+ high-end custom homes, from concept through construction documents.</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-arch"><ul><li>Coordinated engineers, contractors and clients to deliver projects on time and on budget.</li><li>Learned Revit (Building Information Modeling) in 30 days and put it to work on live projects.</li><li>Planned how people move through spaces, the same user-first thinking I now apply to business systems.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--sys)">Systems thinking</span><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Revit</span><span class="tag">Illustrator</span><span class="tag">InDesign</span></div>
   <div class="acts"><a class="btn" href="/?mode=map&amp;stop=arch">See it on the map</a></div>
-  </div></article></div><!--/exp--></section>
-  <section class="card sec" id="s-proj" data-sec="proj"><h2>Projects <small id="c-proj"></small></h2><div id="proj"><article class="item" data-id="books"><div class="logo" style="--c:var(--make)" aria-hidden="true">RT</div><div>
-  <h3>Reading tracker</h3><div class="org">Personal book tracker, moved from Airtable to its own web app on Vercel</div><div class="dim">Dec 2026</div><div class="dim">Sunnyvale, CA</div>
-  
-  <p class="sum">Started as an Airtable base for the books I’ve read and want to read, with authors and ratings. Now it’s a standalone web app on Vercel.</p>
-  
+  </div></div></article></div><!--/exp--></section>
+  <section class="card sec" id="s-proj" data-sec="proj"><h2>Projects <small id="c-proj"></small></h2><p class="secnote">Things I build on my own time, mostly with Claude.</p><div id="proj"><article class="item" data-id="books"><div class="logo" style="--c:var(--make)" aria-hidden="true">RT</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-books"><span class="it"><h3>Reading tracker</h3><span class="dim">Dec 2026</span>
+  <span class="lead">Personal book tracker, moved from Airtable to its own web app on Vercel</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-books"><p class="sum">Started as an Airtable base for the books I’ve read and want to read, with authors and ratings. Now it’s a standalone web app on Vercel.</p>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="pill" style="--c:var(--ai)">AI</span><span class="tag">Airtable</span><span class="tag">Vercel</span><span class="tag">Claude</span></div>
   <div class="acts"><a class="btn" href="https://books-sigma-murex.vercel.app" target="_blank" rel="noopener">Open the reading tracker ↗</a><a class="btn" href="/?mode=map&amp;stop=books">See it on the map</a></div>
-  </div></article><article class="item" data-id="capsule"><div class="logo" style="--c:var(--make)" aria-hidden="true">AC</div><div>
-  <h3>Art Capsule</h3><div class="org">Interactive gallery for my illustrations, deployed on Vercel</div><div class="dim">Dec 2026</div><div class="dim">Sunnyvale, CA</div>
-  
-  <p class="sum">A playful home for my illustrations, made in Procreate and Illustrator. Instead of a grid of thumbnails, the art lives on a studio desk you can play with. AI built it; I directed the design and tested every interaction.</p><ul><li>A studio desk: a heap of prints on an artist’s cutting mat. Toss them around, flip them over to read handwritten notes, and sort them into contact sheets by series, colour or year.</li></ul>
-  
+  </div></div></article><article class="item" data-id="capsule"><div class="logo" style="--c:var(--make)" aria-hidden="true">AC</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-capsule"><span class="it"><h3>Art Capsule</h3><span class="dim">Dec 2026</span>
+  <span class="lead">Interactive gallery for my illustrations, deployed on Vercel</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-capsule"><p class="sum">A playful home for my illustrations, made in Procreate and Illustrator. Instead of a grid of thumbnails, the art lives on a studio desk you can play with. AI built it; I directed the design and tested every interaction.</p><ul><li>A studio desk: a heap of prints on an artist’s cutting mat. Toss them around, flip them over to read handwritten notes, and sort them into contact sheets by series, colour or year.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--ai)">AI</span><span class="tag">Claude</span><span class="tag">Vercel</span><span class="tag">Procreate</span></div>
   <div class="acts"><a class="btn" href="https://airtable-sites-swart.vercel.app" target="_blank" rel="noopener">Open Art Capsule ↗</a><a class="btn" href="/?mode=map&amp;stop=capsule">See it on the map</a></div>
-  </div></article><article class="item" data-id="site"><div class="logo" style="--c:var(--make)" aria-hidden="true">TC</div><div>
-  <h3>This career map</h3><div class="org">Hand-drawn, interactive portfolio, built with Claude and deployed on Vercel</div><div class="dim">Dec 2026</div><div class="dim">Sunnyvale, CA</div>
-  
-  <p class="sum">The portfolio you are looking at. I wanted one place for my career, my architecture start and everything I tinker with, laid out like a mind map: chaotic at first glance, with a method to the madness up close.</p><h4>AI wrote every line of code. The vision, the judgement calls and the taste were mine: I set the direction, reviewed every version, tested it on desktop and phone, and kept giving feedback until it felt right. The early drafts below show how far it moved.</h4><ul><li>Hand-drawn with Rough.js: every line boils like a sketch, with Plan, 3D and Elevation views as a nod to architecture drawings.</li><li>Skill threads, guided tours with pause and play, and skill filters.</li><li>An AI guide (the sleepy doodle) that answers questions from my CV and LinkedIn using Claude, and points you to the right stop.</li><li class="x hidden">From a 3D city model to this hand-drawn map, one round of feedback at a time.</li></ul>
-  <button class="more showall" data-id="site" aria-expanded="false">Show all 4 highlights</button>
+  </div></div></article><article class="item" data-id="site"><div class="logo" style="--c:var(--make)" aria-hidden="true">TC</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-site"><span class="it"><h3>This career map</h3><span class="dim">Dec 2026</span>
+  <span class="lead">Hand-drawn, interactive portfolio, built with Claude and deployed on Vercel</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-site"><p class="sum">The portfolio you are looking at. I wanted one place for my career, my architecture start and everything I tinker with, laid out like a mind map: chaotic at first glance, with a method to the madness up close.</p><h4>AI wrote every line of code. The vision, the judgement calls and the taste were mine: I set the direction, reviewed every version, tested it on desktop and phone, and kept giving feedback until it felt right. The early drafts below show how far it moved.</h4><ul><li>Hand-drawn with Rough.js: every line boils like a sketch, with Plan, 3D and Elevation views as a nod to architecture drawings.</li><li>Skill threads, guided tours with pause and play, and skill filters.</li><li>An AI guide (the sleepy doodle) that answers questions from my CV and LinkedIn using Claude, and points you to the right stop.</li><li>From a 3D city model to this hand-drawn map, one round of feedback at a time.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="pill" style="--c:var(--ai)">AI</span><span class="pill" style="--c:var(--auto)">Automation &amp; code</span><span class="tag">Claude</span><span class="tag">Rough.js</span><span class="tag">Vercel</span></div>
   <div class="acts"><button class="btn warm casebtn" data-case="map" aria-expanded="false">Read the case file ▾</button><a class="btn" href="https://github.com/rodmarrec/rodrigo-portfolio" target="_blank" rel="noopener">View the code on GitHub ↗</a><a class="btn" href="/?mode=map&amp;stop=site">See it on the map</a></div>
-  <div class="casebox" id="case-site"></div></div></article><article class="item" data-id="etsy"><div class="logo" style="--c:var(--make)" aria-hidden="true">JR</div><div>
-  <h3>Joy Roc</h3><div class="org">Etsy shop: SVGs and seamless patterns</div><div class="dim">Nov 2026</div><div class="dim">Sunnyvale, CA</div>
-  
-  <p class="sum">A small shop selling SVG downloads and hand-made seamless patterns. Designed, priced and shipped as a real product.</p>
-  
-  <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Illustrator</span></div>
-  <div class="acts"><a class="btn" href="/?mode=map&amp;stop=etsy">See it on the map</a></div>
-  </div></article><article class="item" data-id="agent"><div class="logo" style="--c:var(--make)" aria-hidden="true">JA</div><div>
-  <h3>Job-search agents</h3><div class="org">Scheduled Claude agents with MCP tools</div><div class="dim">Nov 2026</div><div class="dim">Sunnyvale, CA</div>
-  
-  <p class="sum">Daily agents that scan for roles, score them against a rubric, log the results and adjust to feedback.</p>
-  
+  <div class="casebox" id="case-site"></div></div></div></article><article class="item" data-id="agent"><div class="logo" style="--c:var(--make)" aria-hidden="true">JA</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-agent"><span class="it"><h3>Job-search agents</h3><span class="dim">Nov 2026</span>
+  <span class="lead">Scheduled Claude agents with MCP tools</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-agent"><p class="sum">Daily agents that scan for roles, score them against a rubric, log the results and adjust to feedback.</p>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--ai)">AI</span><span class="pill" style="--c:var(--auto)">Automation &amp; code</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Claude</span><span class="tag">MCP</span></div>
   <div class="acts"><a class="btn" href="/?mode=map&amp;stop=agent">See it on the map</a></div>
-  </div></article><article class="item" data-id="pw"><div class="logo" style="--c:var(--make)" aria-hidden="true">EF</div><div>
-  <h3>EPL Fantasy League app</h3><div class="org">Supabase + Vercel, built with Claude</div><div class="dim">Oct 2026</div><div class="dim">Sunnyvale, CA</div>
-  <span class="metric">12 managers using it</span>
-  <p class="sum">Moved a 12-person fantasy league off Airtable onto Supabase and shipped a live web app, owning requirements, UX and launch.</p>
-  
+  </div></div></article><article class="item" data-id="pw"><div class="logo" style="--c:var(--make)" aria-hidden="true">EF</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-pw"><span class="it"><h3>EPL Fantasy League app</h3><span class="dim">Oct 2026</span>
+  <span class="metric">12 managers using it</span><span class="lead">Supabase + Vercel, built with Claude</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-pw"><p class="sum">Moved a 12-person fantasy league off Airtable onto Supabase and shipped a live web app, owning requirements, UX and launch.</p>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--auto)">Automation &amp; code</span><span class="pill" style="--c:var(--ai)">AI</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">Claude</span></div>
   <div class="acts"><a class="btn" href="https://pw-league.vercel.app" target="_blank" rel="noopener">Open the league app ↗</a><a class="btn" href="/?mode=map&amp;stop=pw">See it on the map</a></div>
-  </div></article><article class="item" data-id="registry"><div class="logo" style="--c:var(--make)" aria-hidden="true">BR</div><div>
-  <h3>Base registry</h3><div class="org">Custom admin panel that keeps track of every Airtable base</div><div class="dim">May 2026</div><div class="dim">Sunnyvale, CA</div>
-  <span class="metric">4 versions</span>
-  <p class="sum">An admin hub that catalogs every base by status, category and purpose, so it’s easy to see what exists, what’s active and what can be retired.</p><h4>It went through four versions: two built from native Airtable dashboards, then two rebuilt as custom elements for more control over the layout.</h4>
-  
+  </div></div></article><article class="item" data-id="registry"><div class="logo" style="--c:var(--make)" aria-hidden="true">BR</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-registry"><span class="it"><h3>Base registry</h3><span class="dim">May 2026</span>
+  <span class="metric">4 versions</span><span class="lead">Custom admin panel that keeps track of every Airtable base</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-registry"><p class="sum">An admin hub that catalogs every base by status, category and purpose, so it’s easy to see what exists, what’s active and what can be retired.</p><h4>It went through four versions: two built from native Airtable dashboards, then two rebuilt as custom elements for more control over the layout.</h4>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--air)">Airtable</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Airtable</span><span class="tag">Custom elements</span></div>
   <div class="acts"><a class="btn" href="https://airtable.com/appS9d0XHoJeUFGMi/shrCVIkigswaHQLJe" target="_blank" rel="noopener">Open the base registry ↗</a><a class="btn" href="/?mode=map&amp;stop=registry">See it on the map</a></div>
-  </div></article><article class="item" data-id="specimen"><div class="logo" style="--c:var(--make)" aria-hidden="true">S7</div><div>
-  <h3>Specimen 7</h3><div class="org">Choose-your-own-adventure game, playable in English or Mexican Spanish</div><div class="dim">Apr 2026</div><div class="dim">Sunnyvale, CA</div>
-  <span class="metric">493 story paths</span>
-  <p class="sum">A sci-fi mystery told through transmissions from a space station. Each scene offers up to three choices, earns mystery points and branches toward one of several endings.</p><h4>AI drafted every story node and I edited them. AI also translated and localized the whole story into Mexican Spanish, and players can switch between the two languages as they go.</h4>
-  
+  </div></div></article><article class="item" data-id="specimen"><div class="logo" style="--c:var(--make)" aria-hidden="true">S7</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-specimen"><span class="it"><h3>Specimen 7</h3><span class="dim">Apr 2026</span>
+  <span class="metric">493 story paths</span><span class="lead">Choose-your-own-adventure game, playable in English or Mexican Spanish</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-specimen"><p class="sum">A sci-fi mystery told through transmissions from a space station. Each scene offers up to three choices, earns mystery points and branches toward one of several endings.</p><h4>AI drafted every story node and I edited them. AI also translated and localized the whole story into Mexican Spanish, and players can switch between the two languages as they go.</h4>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--ai)">AI</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="pill" style="--c:var(--air)">Airtable</span><span class="tag">Airtable</span><span class="tag">Claude</span></div>
   <div class="acts"><a class="btn" href="https://airtable.com/appA1vgLoApdC9wL1/shrK7dwmjDTJgoX0V" target="_blank" rel="noopener">Play Specimen 7 ↗</a><a class="btn" href="/?mode=map&amp;stop=specimen">See it on the map</a></div>
-  </div></article><article class="item" data-id="hero"><div class="logo" style="--c:var(--make)" aria-hidden="true">HA</div><div>
-  <h3>Heroscape app</h3><div class="org">Public card library, with member-only stats behind a sign-in</div><div class="dim">Jun 2025</div><div class="dim">Sunnyvale, CA</div>
-  
-  <p class="sum">A companion app for our Heroscape board game group. Anyone can browse the game’s cards.</p><h4>Members sign in with a password to see career stats, game summaries, winners and losers, the GOAT, the most-picked cards, and the cards with the most wins and the most losses.</h4>
-  
+  </div></div></article><article class="item" data-id="hero"><div class="logo" style="--c:var(--make)" aria-hidden="true">HA</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-hero"><span class="it"><h3>Heroscape app</h3><span class="dim">Jun 2025</span>
+  <span class="lead">Public card library, with member-only stats behind a sign-in</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-hero"><p class="sum">A companion app for our Heroscape board game group. Anyone can browse the game’s cards.</p><h4>Members sign in with a password to see career stats, game summaries, winners and losers, the GOAT, the most-picked cards, and the cards with the most wins and the most losses.</h4>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="pill" style="--c:var(--ai)">AI</span><span class="tag">Airtable</span><span class="tag">Vercel</span><span class="tag">Claude</span></div>
   <div class="acts"><a class="btn" href="https://airtable-sites.vercel.app/" target="_blank" rel="noopener">Open the Heroscape app ↗</a><a class="btn" href="/?mode=map&amp;stop=hero">See it on the map</a></div>
-  </div></article><article class="item" data-id="art"><div class="logo" style="--c:var(--make)" aria-hidden="true">EA</div><div>
-  <h3>Exhibited art</h3><div class="org">Digital art in two Walt Disney Family Museum virtual exhibitions</div><div class="dim">2020 – 2021 · 11 mos</div>
-  <span class="metric">2 exhibitions</span>
-  <p class="sum">My artwork was part of the Walt Disney Family Museum’s virtual community art exhibitions, where artists from around the world submitted work.</p><h4>World of Tomorrow (June 2020), the museum’s first-ever virtual exhibition, featuring Living Sea ALVIOR.</h4><h4>Conserving the Magic of Our Planet (Earth Day, April 2021), its third, featuring Gyian the Whale, a digital illustration made in Adobe Illustrator and inspired by the story “Baiyami, and Gyian the Whale.”</h4>
-  
-  <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--design)">Design thinking</span><span class="tag">Illustrator</span></div>
-  <div class="acts"><a class="btn" href="https://www.waltdisney.org/magic-planet/start" target="_blank" rel="noopener">Visit Conserving the Magic of Our Planet ↗</a><a class="btn" href="/?mode=map&amp;stop=art">See it on the map</a></div>
-  </div></article><article class="item" data-id="pub"><div class="logo" style="--c:var(--make)" aria-hidden="true">BO</div><div>
-  <h3>Baths of Caracalla</h3><div class="org">Published essay · International Journal of Interior Architecture + Spatial Design, Vol. V: Adaptive Interventions</div><div class="dim">2018</div>
-  <span class="metric">Published essay</span>
-  <p class="sum">An essay on the ruins of the Baths of Caracalla in Rome. Preservation had left them lifeless, so I asked what it would take to awaken them instead of remodeling them.</p><h4>The idea: start small, the way Luis Barragán began with a fountain or a garden. A place to sit, gardens and orchards, water, a few kiosks, and eventually one vault-like pavilion for screenings and public events. Small, additive interventions that grow over time and bring people back.</h4>
-  
-  <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--sys)">Systems thinking</span><span class="pill" style="--c:var(--design)">Design thinking</span></div>
-  <div class="acts"><a class="btn" href="https://drive.google.com/file/d/1gewpvcBPogtuatoEr-WzsU-TgSz1y1UW/view" target="_blank" rel="noopener">Read the full article (PDF) ↗</a><a class="btn" href="/?mode=map&amp;stop=pub">See it on the map</a></div>
-  </div></article></div><!--/proj--></section>
+  </div></div></article></div><!--/proj-->
+    <p class="also" id="also"></p></section>
   <section class="card sec" id="s-edu" data-sec="edu"><h2>Education and certifications <small id="c-edu"></small></h2><div id="edu"><article class="item" data-id="cert-ai"><div class="logo" style="--c:var(--air)" aria-hidden="true">AA</div><div>
-  <h3>Airtable AI-First Foundations</h3><div class="org">Airtable</div><div class="dim">Feb 2026</div>
-  
-  
-  
-  <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--air)">Airtable</span><span class="pill" style="--c:var(--ai)">AI</span><span class="tag">Airtable</span></div>
-  <div class="acts"></div>
+  <div class="ihead"><span class="it"><h3>Airtable AI-First Foundations</h3><span class="org">Airtable</span><span class="dim">Feb 2026</span>
+  </span></div>
   </div></article><article class="item" data-id="cert-admin"><div class="logo" style="--c:var(--air)" aria-hidden="true">AA</div><div>
-  <h3>Airtable Admin</h3><div class="org">Airtable</div><div class="dim">Nov 2024</div>
-  
-  
-  
-  <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--air)">Airtable</span><span class="pill" style="--c:var(--sys)">Systems thinking</span><span class="tag">Airtable</span></div>
-  <div class="acts"></div>
+  <div class="ihead"><span class="it"><h3>Airtable Admin</h3><span class="org">Airtable</span><span class="dim">Nov 2024</span>
+  </span></div>
   </div></article><article class="item" data-id="cert-builder"><div class="logo" style="--c:var(--air)" aria-hidden="true">AB</div><div>
-  <h3>Airtable Builder</h3><div class="org">Airtable</div><div class="dim">May 2024</div>
-  
-  
-  
-  <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--air)">Airtable</span><span class="tag">Airtable</span></div>
-  <div class="acts"></div>
-  </div></article><article class="item" data-id="bootcamp"><div class="logo" style="--c:var(--auto)" aria-hidden="true">GA</div><div>
-  <h3>General Assembly</h3><div class="dim">Sep – Nov 2020 · 3 mos</div><div class="dim">Remote</div>
-  
-  <p class="sum">Accumulated 500+ hours of full-stack software engineering, fully remote.</p><ul><li>Hands-on experience with JavaScript and SQL.</li></ul>
-  
+  <div class="ihead"><span class="it"><h3>Airtable Builder</h3><span class="org">Airtable</span><span class="dim">May 2024</span>
+  </span></div>
+  </div></article><article class="item" data-id="bootcamp"><div class="logo" style="--c:#e2a400" aria-hidden="true">GA</div><div>
+  <button class="ihead" aria-expanded="false" aria-controls="det-bootcamp"><span class="it"><h3>General Assembly</h3><span class="dim">Sep – Nov 2020 · 3 mos · Remote</span>
+  <span class="lead">Accumulated 500+ hours of full-stack software engineering, fully remote.</span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <div class="det" id="det-bootcamp"><ul><li>Hands-on experience with JavaScript and SQL.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--auto)">Automation &amp; code</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
   <div class="acts"><a class="btn" href="/?mode=map&amp;stop=bootcamp">See it on the map</a></div>
-  </div></article><article class="item" data-id="uh"><div class="logo" style="--c:var(--sys)" aria-hidden="true">UH</div><div>
-  <h3>Bachelor of Architecture</h3><div class="org">University of Houston</div><div class="dim">2008 – 2014 · 5 yrs 10 mos</div><div class="dim">Houston, TX</div>
-  
-  <p class="sum">Earned my Bachelor of Architecture at the University of Houston.</p>
-  
-  <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--sys)">Systems thinking</span><span class="pill" style="--c:var(--make)">Making things</span><span class="pill" style="--c:var(--design)">Design thinking</span></div>
-  <div class="acts"><a class="btn" href="/?mode=map&amp;stop=uh">See it on the map</a></div>
+  </div></div></article><article class="item" data-id="uh"><div class="logo" style="--c:#c0392b" aria-hidden="true">UH</div><div>
+  <div class="ihead"><span class="it"><h3>Bachelor of Architecture</h3><span class="org">University of Houston</span><span class="dim">2008 – 2014 · 5 yrs 10 mos · Houston, TX</span>
+  <span class="lead">Earned my Bachelor of Architecture at the University of Houston.</span></span></div>
   </div></article></div><!--/edu--></section>
   <section class="card sec" id="s-recs" data-sec="recs"><h2>Recommendations</h2><p class="dim" style="margin:-8px 0 14px;color:var(--mute);font-size:13.5px">From my LinkedIn, summarized in my words.</p>
     <div class="recs">
@@ -329,13 +302,17 @@ mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padd
 </main>
 
 <aside class="side">
-  <section class="card sec"><h2>Quick facts</h2><dl>
-    <dt>Looking for</dt><dd>Solutions architect, business systems, operations</dd>
-    <dt>Where</dt><dd>Remote US, or around Sunnyvale. Fine with Eastern hours.</dd>
-    <dt>Strongest at</dt><dd>Discovery and scoping, process redesign, Airtable architecture, automation, AI workflows</dd>
-    <dt>Builds with</dt><dd>Airtable, JavaScript, SQL, Claude, MCP, Supabase, Vercel, Miro</dd>
-  </dl></section>
-  <section class="card sec"><h2>Skills across my career</h2><div class="skillbar" id="skillbar"></div><p style="font-size:12.5px;color:var(--mute);margin:12px 0 0">Tap a skill to filter. Bars count roles and projects.</p></section>
+
+  <section class="card sec"><h2>Core skills</h2><ul class="core">
+    <li><span>Discovery, scoping and requirements</span><b>8 yrs</b></li>
+    <li><span>Process redesign and operations</span><b>8 yrs</b></li>
+    <li><span>Airtable architecture and automation</span><b>7 yrs</b></li>
+    <li><span>JavaScript and SQL</span><b>6 yrs</b></li>
+    <li><span>Training, adoption and governance</span><b>5 yrs</b></li>
+    <li><span>AI workflows with Claude and MCP</span><b>2 yrs</b></li>
+    <li><span>Web apps on Supabase and Vercel</span><b>1 yr</b></li>
+    <li><span>Architecture and spatial design</span><b>BArch</b></li>
+  </ul><p style="font-size:12.5px;color:var(--mute);margin:12px 0 0">Use the skill chips in the search bar to filter my experience.</p></section>
   <p style="font-size:13px;color:var(--mute);margin:12px 4px">Prefer a table? <a href="/cv/" style="font-weight:600">Open my CV as a sortable base</a>.</p>
   <a class="card sec mapcard" href="/?mode=map"><b>Want the fun version?</b><p>The same career as a hand-drawn map you can wander, with a doodle guide.</p><span class="btn">Open the map →</span></a>
 </aside>
@@ -344,7 +321,7 @@ mark{background:light-dark(#ffe58a,#6b5a12);color:inherit;border-radius:3px;padd
 <script src="/contact.js"></script>
 <script>
 const D=window.CVDATA,TH=Object.fromEntries(D.threads.map(t=>[t.id,t]));
-const R=D.records.map(r=>({...r,sec:r.type==='Role'?'exp':['Education','Certification'].includes(r.type)?'edu':'proj'}));
+const R=D.records.map(r=>({...r,sec:r.type==='Role'?'exp':['Education','Certification'].includes(r.type)?'edu':r.type==='Creative'?'also':'proj'}));
 // Display tweaks for a recruiter: company first, real title, no "Personal" org on side builds
 const ORG={uh:'University of Houston',bootcamp:'General Assembly',arch:'dsk architects · Patrick Berrios Designs',apple:'Apple Music (Apple)',people:'People Inc.',netflix:'Netflix',wework:'WeWork',now:'Spark'};
 const ROLE_TYPE={netflix:'Contract',apple:'Contract'};
@@ -361,25 +338,29 @@ const hay=r=>[r.name,r.title,ORG[r.id],r.org,r.type,r.when,r.loc,r.metric,r.summ
 const pill=id=>`<span class="pill" style="--c:var(${TH[id].c})">${esc(TH[id].name)}</span>`;
 const match=r=>(!st.skill||r.skills.includes(st.skill))&&words().every(w=>hay(r).includes(w));
 function item(r){const c=`var(${TH[r.skills[0]]?.c||'--path'})`,org=ORG[r.id]||r.org,isRole=r.sec==='exp';
-  const title=isRole?r.title:r.name,sub=isRole?[org,ROLE_TYPE[r.id]].filter(Boolean).join(' · '):r.sec==='edu'?(r.org===r.name?'':org):(r.title||'');
-  const d=dur(r),bul=r.body.filter(b=>b.b),many=bul.length>3,ws=words().length>0;
-  let body='',n=0;r.body.forEach(b=>{if(b.h){const hx=many&&n>=3&&!ws;body+=`</ul><h4${hx?' class="x hidden"':''}>${hl(b.h)}</h4><ul>`;return}const extra=many&&n>=3&&!ws;body+=`<li${extra?' class="x hidden"':''}>${hl(b.b)}</li>`;n++});
-  return `<article class="item" data-id="${r.id}"><div class="logo" style="--c:${c}" aria-hidden="true">${esc(MON[r.id]||r.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div><div>
-  <h3>${hl(title)}</h3>${sub?`<div class="org">${hl(sub)}</div>`:''}<div class="dim">${hl(r.when)}${d?` · ${d}`:''}</div>${r.loc?`<div class="dim">${hl(r.loc)}</div>`:''}
-  ${r.metric&&r.sec!=='edu'?`<span class="metric">${hl(r.metric)}</span>`:''}
-  ${r.summary?`<p class="sum">${hl(r.summary)}</p>`:''}${body?`<ul>${body}</ul>`.replace(/<ul><\/ul>/g,''):''}
-  ${many&&!ws?`<button class="more showall" data-id="${r.id}" aria-expanded="false">Show all ${bul.length} highlights</button>`:''}
+  const title=isRole?(r.id==='arch'?'Architectural Designer':r.title):r.name,sub=isRole?[org,ROLE_TYPE[r.id]].filter(Boolean).join(' · '):r.sec==='edu'?(r.org===r.name?'':org):'';
+  const d=dur(r),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],f=x=>{const [y,m]=x.split('-');return MN[m-1]+' '+y},when=r.sec==='exp'&&r.start!==r.end?`${f(r.start)} – ${f(r.end)}`:r.when;let body='';r.body.forEach(b=>{body+=b.h?`</ul><h4>${hl(b.h)}</h4><ul>`:`<li>${hl(b.b)}</li>`});
+  const lead0=r.sec==='proj'?r.title:r.summary,first=(lead0||'').split(/(?<=\.)\s/)[0],lead=isRole&&first.length<60&&first.toLowerCase().startsWith(title.toLowerCase().split(',')[0])?lead0.slice(first.length).trim():lead0,rest=r.sec==='proj'?r.summary:'';
+  const hasDet=!!(body||rest||r.links.length||CASE[r.id]||r.sec!=='edu'),open=hasDet&&(words().length>0||OPEN.has(r.id));const loc=r.sec==='proj'?'':r.loc;
+  return `<article class="item${open?' is-open':''}" data-id="${r.id}"><div class="logo" style="--c:${LOGO[r.id]||c}" aria-hidden="true">${esc(MON[r.id]||r.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div><div>
+  <${hasDet?`button class="ihead" aria-expanded="${open}" aria-controls="det-${r.id}"`:'div class="ihead"'}><span class="it"><h3>${hl(title)}</h3>${sub?`<span class="org">${hl(sub)}</span>`:''}<span class="dim">${hl(when)}${d?` · ${d}`:''}${loc?` · ${hl(loc)}`:''}</span>
+  ${r.metric&&r.sec!=='edu'?`<span class="metric">${hl(r.metric)}</span>`:''}${lead&&lead!==title?`<span class="lead">${hl(lead)}</span>`:''}</span>${hasDet?'<span class="chev" aria-hidden="true">▾</span>':''}</${hasDet?'button':'div'}>
+  ${hasDet?`<div class="det" id="det-${r.id}">${rest?`<p class="sum">${hl(rest)}</p>`:''}${body?`<ul>${body}</ul>`.replace(/<ul><\/ul>/g,''):''}
   <div class="sk"><b>Skills:</b>${r.skills.map(pill).join('')}${r.tools.map(t=>`<span class="tag">${hl(t)}</span>`).join('')}</div>
   <div class="acts">${CASE[r.id]?`<button class="btn warm casebtn" data-case="${CASE[r.id]}" aria-expanded="false">Read the case file ▾</button>`:''}${r.links.slice(0,3).map(l=>`<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}${r.id.startsWith('cert')?'':`<a class="btn" href="/?mode=map&stop=${r.id}">See it on the map</a>`}</div>
-  ${CASE[r.id]?`<div class="casebox" id="case-${r.id}"></div>`:''}</div></article>`}
+  ${CASE[r.id]?`<div class="casebox" id="case-${r.id}"></div>`:''}</div>`:''}</div></article>`}
+const OPEN=new Set();
+const LOGO={now:'#2f5fb3',apple:'#8a6fd6',people:'#2e9466',netflix:'#b9542f',wework:'#2aa7bd',arch:'#6f5b4c',uh:'#c0392b',bootcamp:'#e2a400'};
 // tabs jump to a section (like LinkedIn's section links); they never hide anything
 const TABS=[['about','About'],['exp','Experience'],['proj','Projects'],['edu','Education'],['recs','Recommendations']];
-function bars(){const max=Math.max(...D.threads.map(t=>R.filter(r=>r.skills.includes(t.id)).length));
+function bars(){if(!document.getElementById('skillbar'))return;const max=Math.max(...D.threads.map(t=>R.filter(r=>r.skills.includes(t.id)).length));
   document.getElementById('skillbar').innerHTML=D.threads.map(t=>{const n=R.filter(r=>r.skills.includes(t.id)).length;return `<button data-s="${t.id}" style="--c:var(${t.c});--w:${n/max*100}%" aria-pressed="${st.skill===t.id}">${esc(t.name)}<span>${n}</span><i></i></button>`}).join('')}
 function render(){
   document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" aria-current="${spy===k}">${l}</button>`).join('');
   document.getElementById('chips').innerHTML=D.threads.map(t=>`<button data-s="${t.id}" style="--c:var(${t.c})" aria-pressed="${st.skill===t.id}"><i></i>${esc(t.name)}</button>`).join('');
-  bars();let total=0;const filtering=st.skill||words().length;
+  bars();const also=R.filter(r=>r.sec==='also').sort((a,b)=>a.start<b.start?-1:1);
+  document.getElementById('also').innerHTML='<b>Also:</b> '+also.map(r=>{const t=`${esc(r.name)} <span>(${esc(r.org)}, ${esc(r.when)})</span>`;return r.links[0]?`<a href="${esc(r.links[0].url)}" target="_blank" rel="noopener">${t}</a>`:t}).join(' · ');
+  let total=0;const filtering=st.skill||words().length;
   for(const sec of ['exp','proj','edu']){const rs=R.filter(r=>r.sec===sec&&match(r)).sort((a,b)=>a.start<b.start?1:-1);total+=rs.length;
     document.getElementById(sec).innerHTML=rs.map(item).join('');document.getElementById('c-'+sec).textContent=filtering?`${rs.length} match${rs.length===1?'':'es'}`:'';
     document.getElementById('s-'+sec).classList.toggle('hidden',!rs.length)}
@@ -403,7 +384,7 @@ document.addEventListener('click',async e=>{const t=e.target;
     scrollTo({top:sec.getBoundingClientRect().top+scrollY-off,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}return}
   const s=t.closest('[data-s]');if(s){st.skill=st.skill===s.dataset.s?null:s.dataset.s;render();if(s.closest('.side'))document.querySelector('.finder').scrollIntoView({behavior:'smooth'});return}
   if(t.closest('#clr2')||t.closest('#reset')||t.closest('#clear')){st.q='';st.skill=null;q.value='';render();return}
-  const sa=t.closest('.showall');if(sa){const it=sa.closest('.item'),open=sa.getAttribute('aria-expanded')==='true';it.querySelectorAll('li.x,h4.x').forEach(li=>li.classList.toggle('hidden',open));sa.setAttribute('aria-expanded',String(!open));sa.textContent=open?`Show all ${it.querySelectorAll('li').length} highlights`:'Show fewer highlights';return}
+  const ih=t.closest('button.ihead');if(ih){const it=ih.closest('.item'),o=it.classList.toggle('is-open');ih.setAttribute('aria-expanded',o);o?OPEN.add(it.dataset.id):OPEN.delete(it.dataset.id);return}
   const cb=t.closest('.casebtn');if(cb){const box=cb.closest('.item').querySelector('.casebox'),open=box.classList.toggle('open');cb.setAttribute('aria-expanded',open);cb.textContent=open?'Hide the case file ▴':'Read the case file ▾';if(open&&!box.innerHTML){box.innerHTML='<p>Loading…</p>';await loadCase(cb.dataset.case,box)}return}
   if(t.closest('#aboutbtn')){const m=document.getElementById('aboutmore'),b=document.getElementById('aboutbtn'),open=m.classList.toggle('hidden');b.textContent=open?'…see more':'see less';b.setAttribute('aria-expanded',!open)}});
 const q=document.getElementById('q');let tmr;q.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{st.q=q.value;render()},120)});
