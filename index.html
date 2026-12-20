@@ -130,7 +130,7 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
 </div></div>
 <p id="zhint" aria-hidden="true">Pinch to zoom in, or tap any stop</p>
 <header class="top">
-  <nav class="site" aria-label="Site"><a data-site href="/hire/" class="brand"><i aria-hidden="true">⚡</i><span>RM Portfolio</span></a><a data-site href="/hire/" class="hire">Recruiter<span class="lg">&nbsp;view</span></a><a data-site href="/cases/">Case<span class="lg">&nbsp;file</span>s</a><a data-site href="/about/">About</a><button class="mail navmail" type="button">Email<span class="lg">&nbsp;me</span></button></nav>
+  <nav class="site" aria-label="Site"><a data-site href="/" class="brand" id="brandBtn" aria-label="RM Portfolio: start over"><i aria-hidden="true">⚡</i><span>RM Portfolio</span></a><a data-site href="/hire/" class="hire">Recruiter<span class="lg">&nbsp;view</span></a><a data-site href="/cases/">Case<span class="lg">&nbsp;file</span>s</a><a data-site href="/about/">About</a><button class="mail navmail" type="button">Email<span class="lg">&nbsp;me</span></button></nav>
   <div class="acts"><details class="about" id="about"><summary class="btn">About this map</summary><div class="aboutpop"><h1>Rodrigo's career, mapped by hand</h1><p>Each badge is a chapter. Follow the terracotta walkway from Mexico to today; the colored threads are the skills that came along.</p><p>Tap any badge to read its story, take one of the tours, or switch between Plan, 3D and Elevation in the bottom corner.</p><p>Prefer something you can scan? <a class="plain" href="/cv/">See the CV as a base</a> or read the <a class="plain" href="/cases/">case files</a>.</p><div class="poplinks"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div></div></details><button class="btn primary" id="tour" data-tour="career">Walk my career</button><button class="btn" id="tour2" data-tour="village">Visit the Maker’s village</button><button class="btn" id="fit">See it all</button></div>
 </header>
 
@@ -588,7 +588,8 @@ document.querySelectorAll('a.plain,a[data-site]').forEach(a=>a.href=SITE+a.getAt
 {const W=document.getElementById('welcome'),qp=new URLSearchParams(location.search);let seen=null;try{seen=sessionStorage.getItem('rm-mode')}catch(_){}
  const remember=m=>{try{sessionStorage.setItem('rm-mode',m)}catch(_){}};
  if(qp.get('mode')==='map')remember('map');
- if(!seen&&!qp.get('mode')&&!qp.get('stop')){W.hidden=false;setTimeout(()=>W.querySelector('.whire').focus(),60)}
+ const show=()=>{step(1);W.hidden=false;setTimeout(()=>W.querySelector('.whire').focus(),60)};
+ if(!qp.get('mode')&&!qp.get('stop')&&!qp.get('tour'))setTimeout(show,0);
  const close=()=>{remember('map');W.hidden=true};
  const T=document.getElementById('wtitle'),SUB=document.getElementById('wsub'),S1=W.querySelector('.wstep1'),S2=W.querySelector('.wstep2'),JD=document.getElementById('wjd'),FIT=document.getElementById('wfit');
  const T0=T.textContent,SUB0=SUB.textContent;
@@ -597,6 +598,7 @@ document.querySelectorAll('a.plain,a[data-site]').forEach(a=>a.href=SITE+a.getAt
  FIT.onclick=()=>{remember('hire');location.href=SITE+'/hire/#fit='+encodeURIComponent(JD.value.trim().slice(0,8000))};
  document.getElementById('wskip').onclick=()=>{remember('hire');location.href=SITE+'/hire/'};
  document.getElementById('wback').onclick=()=>step(1);
+ document.getElementById('brandBtn').addEventListener('click',e=>{e.preventDefault();show()});
  W.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){if(b.dataset.mode==='hire')step(2);else close()}else if(e.target===W)close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!W.hidden)close()})}
 const order=[...PATH,'next','pub','art','hero','specimen','registry','pw','etsy','agent','books','site','capsule'];
