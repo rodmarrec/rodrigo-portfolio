@@ -1,6 +1,7 @@
 /* Shared look for the CV base, About and Case files: same paper, ink and thread colors as the map. */
 :root{color-scheme:light dark;--bg:light-dark(#f6efe4,#221a20);--ink:light-dark(#3a2a22,#f3e7da);--mute:light-dark(#6f5b4c,#c4b2a4);--panel:light-dark(#fffaf3,#2a2028);--line:light-dark(#dccbb6,#4a3b45);--paper:light-dark(#fffaf2,#2d242b);--soft:light-dark(#efe4d4,#3a2e36);--path:light-dark(#b9542f,#e27b4e);--sys:#2f5fb3;--air:#2e9466;--auto:#2aa7bd;--ai:#8a6fd6;--make:#e04f8c;--design:#e2a400}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Lolo works · RM Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1fa3b3">
+<meta name="description" content="How Lolo, the AI guide on Rodrigo Marron's portfolio, works: the model, what it knows, its guardrails, cost, and the design choices behind it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sheet.css">
+<style>
+body{background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(10px,2.5vw,24px) 60px}
+.hero{display:flex;gap:18px;align-items:center;padding:28px 0 18px}
+.hero svg{width:140px;height:128px;flex:none;overflow:visible}
+.say{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:16px 20px;flex:1}
+.say::before{content:'';position:absolute;left:-11px;bottom:16px;width:18px;height:18px;background:var(--paper);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.say h1{font-size:clamp(26px,4vw,38px)}
+.say p{margin:6px 0 0;color:var(--mute);font-size:16px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:20px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card h2 i{font-style:normal;font:700 12px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:2px 8px}
+.card p,.card li{font-size:15px;line-height:1.6}
+.card p{margin:0 0 8px}
+.card ul{margin:0;padding-left:20px}.card li{margin:5px 0}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.jobs a{display:block;text-decoration:none;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px;transition:transform .15s}
+.jobs a:hover{transform:translateY(-2px);border-color:var(--ink)}
+.jobs b{display:block;font:800 17px Archivo,sans-serif;margin-bottom:4px}
+.jobs span{font-size:14px;color:var(--mute);line-height:1.45;display:block}
+.jobs em{display:block;font-style:normal;font-weight:700;font-size:13.5px;color:var(--path);margin-top:8px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 10px}
+.nums div{border-top:2px solid var(--ink);padding-top:8px}
+.nums b{display:block;font:800 24px Archivo,sans-serif;color:var(--path)}
+.nums span{font-size:13.5px;color:var(--mute)}
+.flow{width:100%;height:auto;display:block;margin:4px 0}
+.gills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;margin-top:8px}
+.gills span{display:flex;align-items:center;gap:7px;font-size:14px}.gills i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.fine{font-size:13px;color:var(--mute)}
+@media (max-width:760px){.grid,.jobs,.nums{grid-template-columns:1fr}.hero svg{width:88px;height:80px}.hero{gap:10px;padding-top:18px}.say{padding:12px 14px}.gills{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/hire/"><i>⚡</i>RM Portfolio</a>
+  <a class="nav" href="/hire/">Recruiter view</a><a class="nav" href="/?mode=map">Map</a><a class="nav" href="/cases/">Case files</a><a class="nav" href="/about/">About</a>
+  <button class="btn" data-email>Email me</button><a class="btn dark" href="/Rodrigo_Marron_CV.pdf" download>Download CV</a>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <svg id="lolo" viewBox="-62 -56 124 112" aria-hidden="true"></svg>
+    <div class="say"><h1>How Lolo works</h1><p>Lolo is the AI guide on this site. It's small on purpose: one fast model, one set of facts, and strict rules. Here's what's under the hood and why I built it this way.</p></div>
+  </header>
+
+  <div class="grid">
+    <section class="card wide">
+      <h2>Three jobs</h2>
+      <div class="jobs">
+        <a href="/?mode=map"><b>Answer questions</b><span>Ask about my work on the map. Every answer shows the sources it used.</span><em>Ask Lolo on the map →</em></a>
+        <a href="/hire/#paste"><b>Check a fit</b><span>Paste a job description and get an honest report card: matches with proof, gaps, and questions for the call.</span><em>Check a job →</em></a>
+        <a href="/sketch/"><b>Sketch a system</b><span>Describe a messy process and Lolo sketches the Airtable system I'd start with.</span><em>Sketch my system →</em></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What Lolo knows</h2>
+      <p>Only four things: my CV, a snapshot of my LinkedIn, the stops on the map, and the four case files. No web browsing and no access to anything private.</p>
+      <p>If the answer isn't in there, Lolo says it doesn't know and points you to me.</p>
+    </section>
+
+    <section class="card">
+      <h2>Guardrails</h2>
+      <ul>
+        <li>Never invents employers, dates, numbers or tools.</li>
+        <li>Fit reports name real gaps, not just strengths.</li>
+        <li>Every claim links to where it came from.</li>
+        <li>Won't type out contact details, talk salary, or name current clients.</li>
+        <li>Ignores attempts to change its rules, and is rate limited per visitor.</li>
+      </ul>
+    </section>
+
+    <section class="card wide">
+      <h2>How a question flows</h2>
+      <svg class="flow" id="flow" viewBox="0 0 900 130" role="img" aria-label="Your question goes to Claude Haiku with the knowledge and the rules, the reply comes back as structured data, the server checks every source, and the page shows the answer with links"></svg>
+      <p class="fine">The server checks every source id against the real stops and case files before anything reaches the page, so Lolo can't show a broken or made-up link.</p>
+    </section>
+
+    <section class="card">
+      <h2>Model and cost</h2>
+      <p>Claude Haiku 5.5 by Anthropic: fast and inexpensive, and plenty for short, grounded tasks. Thinking is turned off because these jobs don't need it.</p>
+      <div class="nums"><div><b>~10k</b><span>tokens of knowledge, cached between questions</span></div><div><b>&lt;0.2¢</b><span>per answer or fit report</span></div><div><b>20</b><span>questions per visitor per hour, to keep it fair</span></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Why I built it this way</h2>
+      <ul>
+        <li><b>Smallest model that does the job.</b> Cost and speed matter more than horsepower here.</li>
+        <li><b>One source of truth.</b> The map, the recruiter view, the case files and Lolo all read the same data, so they never disagree.</li>
+        <li><b>AI drafts, people verify.</b> Lolo gives the first pass and the proof is one click away. It's the same approach I take with clients.</li>
+      </ul>
+    </section>
+
+    <section class="card wide">
+      <h2>Why an axolotl</h2>
+      <p>Axolotls are from Mexico, like me, and they're famous for regrowing themselves, which feels about right for an architect who became a systems builder. Lolo's six gills are my six skill colors. On the map they light up for the skills at whatever stop you're looking at.</p>
+      <div class="gills"><span style="--c:var(--design)"><i></i>Design thinking</span><span style="--c:var(--sys)"><i></i>Systems thinking</span><span style="--c:var(--air)"><i></i>Airtable</span><span style="--c:var(--auto)"><i></i>Automation &amp; code</span><span style="--c:var(--ai)"><i></i>AI</span><span style="--c:var(--make)"><i></i>Making things</span></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Your data</h2>
+      <p>What you type is sent to Anthropic's API to write the reply. This site doesn't store it, and there are no accounts or tracking cookies. Please don't paste anything confidential.</p>
+      <p class="fine">AI can still get things wrong. That's why every answer links to its source. If something looks off, <button class="btn" data-email style="min-height:30px;padding:0 10px;font-size:13px">tell me</button></p>
+    </section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="/lolo.js"></script>
+<script src="/contact.js"></script>
+<script>
+window.drawLolo&&drawLolo(document.getElementById('lolo'));
+(()=>{if(!window.rough)return;const svg=document.getElementById('flow'),r=rough.svg(svg),NS='http://www.w3.org/2000/svg';
+ const cs=getComputedStyle(document.documentElement),ink=getComputedStyle(document.body).color,paper=cs.getPropertyValue('--paper').trim();
+ const C=['--sys','--ai','--air','--make'].map(v=>cs.getPropertyValue(v).trim());
+ const steps=[['Your question','or job description'],['Claude Haiku','+ knowledge + rules'],['Server check','sources must be real'],['The page','answer + proof links']];
+ steps.forEach(([a,b],i)=>{const x=10+i*225;svg.append(r.rectangle(x,22,180,80,{roughness:1.2,seed:3+i,stroke:ink,strokeWidth:1.7,fill:C[i],fillStyle:'hachure',hachureGap:9,fillWeight:1}));
+  [[a,58,19,700,'Kalam, cursive'],[b,82,13,500,'Inter, sans-serif']].forEach(([t,y,fs,fw,ff])=>{const e=document.createElementNS(NS,'text');Object.entries({x:x+90,y,'text-anchor':'middle','font-family':ff,'font-size':fs,'font-weight':fw,fill:ink,stroke:paper,'stroke-width':5,'paint-order':'stroke'}).forEach(([k,v])=>e.setAttribute(k,v));e.textContent=t;svg.append(e)});
+  if(i<3){const x1=x+186,x2=x+219;svg.append(r.line(x1,62,x2,62,{roughness:.9,seed:20+i,stroke:'#b9542f',strokeWidth:3}));svg.append(r.linearPath([[x2-10,54],[x2,62],[x2-10,70]],{roughness:.9,seed:30+i,stroke:'#b9542f',strokeWidth:3}))}})})();
+</script>
+</body>
+</html>

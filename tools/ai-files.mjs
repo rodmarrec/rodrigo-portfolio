@@ -80,6 +80,8 @@ This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate
 - [Recruiter view](${SITE}/hire/): the human-friendly profile
 - [Case files](${SITE}/cases/): four one-page case studies (Netflix, People Inc., Apple Music, this site)
 - [One-page PDF CV](${SITE}/Rodrigo_Marron_CV.pdf)
+- [How Lolo works](${SITE}/lolo/): the AI guide on this site, its knowledge, guardrails and cost
+- [Sketch my system](${SITE}/sketch/): describe a process, get a first-pass Airtable sketch
 `;
 const ld={'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:PROFILE.name,jobTitle:'Solutions Architect',description:PROFILE.summary,url:SITE+'/hire/',sameAs:[PROFILE.linkedin],
  address:{'@type':'PostalAddress',addressLocality:'Sunnyvale',addressRegion:'CA',addressCountry:'US'},

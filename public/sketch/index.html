@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sketch my system · RM Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1fa3b3">
+<meta name="description" content="Describe a messy process and Lolo, Rodrigo Marron's AI guide, sketches the Airtable system he would start with.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sheet.css">
+<style>
+body{background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(10px,2.5vw,24px) 60px}
+.hero{display:flex;gap:18px;align-items:center;padding:28px 0 14px}
+.hero svg{width:130px;height:118px;flex:none;overflow:visible}
+.say{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:16px 20px;flex:1}
+.say::before{content:'';position:absolute;left:-11px;bottom:16px;width:18px;height:18px;background:var(--paper);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.say h1{font-size:clamp(24px,3.6vw,34px)}
+.say p{margin:6px 0 0;color:var(--mute);font-size:15.5px;line-height:1.55}
+.ask{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.ask label{display:block;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+#proc{width:100%;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:12px 14px;resize:vertical;min-height:120px}
+#proc:focus{outline:3px solid color-mix(in srgb,var(--path) 45%,transparent);outline-offset:1px}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;align-items:center}
+.ex span{font-size:13px;color:var(--mute);margin-right:2px}
+.ex button{border:1px dashed var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:6px 12px;font:500 13px Inter,sans-serif;cursor:pointer;text-align:left}
+.ex button:hover{border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.row small{color:var(--mute);font-size:12.5px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+#go{min-height:48px;padding:0 24px;font-size:15.5px}
+.load{font:400 22px Kalam,cursive;color:var(--path);padding:26px 4px}
+.load i{display:inline-block;animation:blink 1.2s infinite}.load i:nth-child(2){animation-delay:.2s}.load i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2}}
+.sheet{margin-top:22px;padding:clamp(20px,4vw,38px);background:var(--paper);border:1.5px solid var(--ink);box-shadow:8px 8px 0 color-mix(in srgb,var(--ink) 12%,transparent);position:relative}
+.sheet::before{content:'';position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+.label{font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:0 0 6px}
+.sheet h2{font-size:clamp(24px,3.6vw,32px)}
+.sheet .sum{font-size:16px;line-height:1.6;margin:8px 0 0;max-width:760px}
+.diawrap{overflow-x:auto;margin:18px 0 8px;-webkit-overflow-scrolling:touch}
+#dia{display:block;width:100%;min-width:640px;height:auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);margin-top:16px}
+.cols h3{font:700 22px Kalam,cursive;color:var(--path);margin:0 0 6px}
+.auto{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.auto li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.45}
+.auto b{font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-right:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.steps div{border-top:3px solid var(--c);padding-top:8px;font-size:14px;line-height:1.5}
+.steps b{display:block;font:700 18px Kalam,cursive}
+.askq{margin-top:20px;background:light-dark(#fff6e8,#30252d);border-left:3px solid var(--ink);padding:12px 16px;font-size:15px}
+.askq b{font-family:Archivo,sans-serif}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.fine{margin:16px 0 0;font-size:12.5px;color:var(--mute)}.fine a{color:var(--ink);font-weight:600}
+.err{margin-top:16px;padding:14px 16px;border:2px dashed var(--path);border-radius:12px;font-size:15px}
+@media (max-width:760px){.hero{gap:10px;padding-top:18px}.hero svg{width:84px;height:76px}.say{padding:12px 14px}.cols{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.ask{padding:16px}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="/hire/"><i>⚡</i>RM Portfolio</a>
+  <a class="nav" href="/hire/">Recruiter view</a><a class="nav" href="/?mode=map">Map</a><a class="nav" href="/cases/">Case files</a><a class="nav" href="/about/">About</a>
+  <button class="btn" data-email>Email me</button><a class="btn dark" href="/Rodrigo_Marron_CV.pdf" download>Download CV</a>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <svg id="lolo" viewBox="-62 -56 124 112" aria-hidden="true"></svg>
+    <div class="say"><h1>Sketch my system</h1><p>Tell me about a messy process at your company. I'll sketch the Airtable system Rodrigo would start with: tables, links, automations, and how he'd roll it out.</p></div>
+  </header>
+  <section class="ask" aria-label="Describe your process">
+    <label for="proc">Your process, in a sentence or two</label>
+    <textarea id="proc" rows="4" maxlength="2500" placeholder="Who does what, and where does it live today? For example: we onboard new vendors with a shared spreadsheet and a pile of emails, and approvals get lost."></textarea>
+    <div class="ex"><span>Or try one:</span>
+      <button data-ex="We onboard new vendors with a shared spreadsheet and email. Finance, legal and the hiring manager all need to approve, and things get stuck with nobody knowing who has the ball.">Vendor onboarding</button>
+      <button data-ex="Marketing requests come in through Slack DMs and email. The design team works off a whiteboard, nobody knows what's in progress, and deadlines get missed.">Marketing requests</button>
+      <button data-ex="Our office lends laptops and camera gear to staff. Checkouts are on a paper sign-out sheet, things go missing, and nobody knows what's overdue.">Equipment checkout</button>
+    </div>
+    <div class="row"><small>Don't include names or private details. Nothing is saved on this site.</small><button class="btn dark" id="go" disabled>Sketch it →</button></div>
+  </section>
+  <div id="out" aria-live="polite"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="/lolo.js"></script>
+<script src="/contact.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.drawLolo&&drawLolo($('lolo'));
+const proc=$('proc'),go=$('go'),out=$('out');
+const sync=()=>{go.disabled=proc.value.trim().length<25};proc.addEventListener('input',sync);
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{proc.value=b.dataset.ex;sync();proc.focus()});
+go.onclick=sketch;proc.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!go.disabled)sketch()});
+async function sketch(){const text=proc.value.trim();if(text.length<25)return;go.disabled=true;$('lolo').classList.add('thinking');
+  const msgs=['Listening to the process','Cutting steps before building any','Drawing the tables'];let k=0;
+  out.innerHTML=`<p class="load"><span id="lm">${msgs[0]}</span><i>.</i><i>.</i><i>.</i></p>`;const tk=setInterval(()=>{k=(k+1)%msgs.length;const m=$('lm');if(m)m.textContent=msgs[k]},2600);
+  let d={};try{const r=await fetch('/api/sketch',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({process:text})});try{d=await r.json()}catch(_){};if(!r.ok&&!d.error)d.error='Something went wrong. Try again in a moment.'}
+  catch(_){d={error:'I can\u2019t reach my brain from here. Sketching only works on the live site.'}}
+  clearInterval(tk);$('lolo').classList.remove('thinking');go.disabled=false;
+  if(d.error||!d.tables){out.innerHTML=`<p class="err">${esc(d.error||'Something went wrong.')}</p>`;return}
+  render(d);out.scrollIntoView({behavior:'smooth',block:'start'})}
+const COLS=['--air','--sys','--ai','--auto','--make'],STEP=[['discover','Discover','--sys'],['simplify','Simplify','--design'],['build','Build','--air'],['handoff','Hand off','--ai']];
+function render(d){
+  out.innerHTML=`<article class="sheet"><p class="label">Sheet S-101 · First-pass sketch by Lolo</p><h2>${esc(d.title||'Your system')}</h2><p class="sum">${esc(d.summary)}</p>
+  <div class="diawrap"><svg id="dia" role="img" aria-label="Tables and how they link"></svg></div>
+  <div class="cols"><div><h3>Automations</h3><ul class="auto">${d.automations.map(a=>`<li><b>When</b>${esc(a.when)}<br><b>Then</b>${esc(a.then)}</li>`).join('')||'<li>None needed yet.</li>'}</ul></div>
+  <div><h3>Interfaces</h3><ul class="auto">${d.interfaces.map(i=>`<li><b>${esc(i.name)}</b><br>${esc(i.for)}</li>`).join('')||'<li>A simple grid view to start.</li>'}</ul></div></div>
+  <div class="steps">${STEP.map(([k,l,c])=>`<div style="--c:var(${c})"><b>${l}</b>${esc(d.steps[k]||'')}</div>`).join('')}</div>
+  ${d.ask?`<p class="askq"><b>The first thing Rodrigo would ask you:</b> ${esc(d.ask)}</p>`:''}
+  <div class="cta"><button class="btn warm" data-email>Want the real version? Email Rodrigo</button><button class="btn" id="again">Sketch another</button><a class="btn" href="/hire/">See his experience</a></div>
+  <p class="fine">A quick AI sketch from a few sentences, not a design. A real build starts with a discovery call. Made by Lolo (Claude Haiku) using Rodrigo's approach. <a href="/lolo/">How Lolo works</a></p></article>`;
+  $('again').onclick=()=>{proc.value='';sync();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>proc.focus(),300)};
+  drawTables(d)}
+function drawTables(d){
+  const svg=$('dia');if(!window.rough){svg.remove();return}
+  const ink=getComputedStyle(document.body).color,paper=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#fffaf2',mute=getComputedStyle(document.documentElement).getPropertyValue('--mute').trim();
+  const css=getComputedStyle(document.documentElement),col=i=>css.getPropertyValue(COLS[i%COLS.length]).trim();
+  const r=rough.svg(svg),NS='http://www.w3.org/2000/svg',mk=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+  const T=d.tables,n=T.length,perRow=n<=3?n:Math.ceil(n/2),W=1000,cw=Math.min(250,(W-60-(perRow-1)*70)/perRow),gapX=(W-40-perRow*cw)/Math.max(1,perRow-1||1);
+  const hOf=t=>48+t.fields.length*24+12,rows=[T.slice(0,perRow),T.slice(perRow)].filter(x=>x.length);
+  const pos={};let y=20;rows.forEach((row,ri)=>{const rh=Math.max(...row.map(hOf)),total=row.length*cw+(row.length-1)*gapX,x0=(W-total)/2;
+    row.forEach((t,i)=>{pos[t.name]={x:x0+i*(cw+gapX),y:y+(ri%2?0:0),w:cw,h:hOf(t),i:T.indexOf(t)}});y+=rh+80});
+  const H=y-40;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  // links first so cards sit on top
+  d.links.forEach((l,k)=>{const a=pos[l.from],b=pos[l.to];if(!a||!b)return;
+    const ac=[a.x+a.w/2,a.y+a.h/2],bc=[b.x+b.w/2,b.y+b.h/2];let p1,p2;
+    if(Math.abs(a.y-b.y)<10){const L=a.x<b.x;p1=[L?a.x+a.w:a.x,a.y+28];p2=[L?b.x:b.x+b.w,b.y+28]}else{const U=a.y<b.y;p1=[ac[0],U?a.y+a.h:a.y];p2=[bc[0],U?b.y:b.y+b.h]}
+    const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2+(Math.abs(a.y-b.y)<10?-26:0);
+    svg.append(r.curve([p1,[mx,my],p2],{roughness:1.1,seed:40+k,stroke:'#b9542f',strokeWidth:2.6}));
+    svg.append(r.circle(p2[0],p2[1],7,{roughness:.8,seed:60+k,stroke:'#b9542f',fill:'#b9542f',fillStyle:'solid'}));
+    const lbl=mk('text',{x:mx,y:my+(Math.abs(a.y-b.y)<10?-6:4),'text-anchor':'middle','font-family':'Kalam, cursive','font-size':15,fill:ink,stroke:paper,'stroke-width':5,'paint-order':'stroke'},l.label);svg.append(lbl)});
+  T.forEach(t=>{const p=pos[t.name],c=col(p.i);
+    svg.append(r.rectangle(p.x,p.y,p.w,p.h,{roughness:1.2,seed:10+p.i,stroke:ink,strokeWidth:1.8,fill:paper,fillStyle:'solid'}));
+    svg.append(r.rectangle(p.x,p.y,p.w,40,{roughness:1.2,seed:20+p.i,stroke:ink,strokeWidth:1.6,fill:c,fillStyle:'hachure',hachureGap:6,fillWeight:1.1}));
+    svg.append(mk('text',{x:p.x+12,y:p.y+27,'font-family':'Archivo, Inter, sans-serif','font-weight':800,'font-size':16,fill:ink,stroke:paper,'stroke-width':4,'paint-order':'stroke'},t.name));
+    t.fields.forEach((f,j)=>{const fy=p.y+64+j*24;
+      const fit=(t,n)=>t.length>n?t.slice(0,n-1)+'\u2026':t,room=Math.floor((p.w-28)/7.2),tn=Math.min(f.type.length,Math.floor(room*.45)),nm=fit(f.name,room-tn-2);
+      const ft=mk('text',{x:p.x+14,y:fy,'font-family':'Inter, sans-serif','font-size':13.5,'font-weight':600,fill:ink},nm);ft.append(mk('title',{},f.name+' ('+f.type+')'));svg.append(ft);
+      svg.append(mk('text',{x:p.x+p.w-12,y:fy,'text-anchor':'end','font-family':'Inter, sans-serif','font-size':11.5,fill:mute},fit(f.type,tn+1)))})});
+}
+</script>
+</body>
+</html>
