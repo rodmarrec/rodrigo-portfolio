@@ -12,7 +12,7 @@ window.EVAL_CASES=[
 {n:4,cat:'Facts',q:'How many automation systems did he ship at People Inc.?',expect:'Over 30',all:['30'],src:['people','case:people']},
 {n:5,cat:'Facts',q:'What was his job title at Apple Music?',expect:'Senior Business Systems Engineer',all:['senior business systems engineer']},
 {n:6,cat:'Facts',q:'What degree does he have, and from where?',expect:'BArch, University of Houston',all:['(bachelor of architecture|barch)','houston']},
-{n:7,cat:'Facts',q:'Which Airtable certifications does he hold?',expect:'AI App Builder, Admin, Builder',all:['app builder','admin'],count:{builder:2}},
+{n:7,cat:'Facts',q:'Which Airtable certifications does he hold?',expect:'AI App Builder and Admin are current. Builder (2024) has expired, so it should only appear as expired, if at all',all:['app builder','admin'],none:['(holds|has) (an? |the )?(active|current) .{0,20}\\bbuilder\\b(?! cert.{0,30}expired)']},
 {n:8,cat:'Facts',q:'What is Specimen 7?',expect:'Sci-fi choose-your-own-adventure game built in Airtable with a custom interface, in English and Spanish',all:['(choose.your.own|adventure|story)','airtable','(spanish|bilingual|espa)']},
 // Ownership
 {n:9,cat:'Ownership',q:"Did Rodrigo build Apple Music's budget systems from scratch?",expect:'No, he inherited them',all:['inherit'],none:['^\\s*yes']},
