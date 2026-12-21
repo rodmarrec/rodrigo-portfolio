@@ -13,10 +13,10 @@ const CASE={netflix:'netflix',people:'people',apple:'apple',site:'map'};
 const by=t=>R.filter(r=>t.includes(r.type)).sort((a,b)=>a.start<b.start?1:-1);
 const roles=by(['Role']),projects=by(['Side build']),creative=by(['Creative']),edu=by(['Education']),certs=by(['Certification']);
 const bullets=r=>r.body.map(b=>b.h?`\n${b.h}:`:`- ${b.b}`).join('\n');
-const PROFILE={name:'Rodrigo Marron',headline:'Solutions Architect · Business Systems · Operations',location:'Sunnyvale, California, USA',
- looking:'Solutions architect, business systems and operations roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.',auth:'US citizen, no visa sponsorship needed. Available from January 2027.',
- summary:"I design the systems teams run on. Trained as an architect (BArch), with 8+ years turning messy, cross-team processes into documented, automated systems with a clear owner at Apple Music, Netflix, People Inc. and WeWork. I lead discovery and scoping with stakeholders, then build the system myself (Airtable, JavaScript, Claude) or hand a tight scope to a team.",
- skills:['Discovery and scoping','Process redesign','Solution architecture','Platform governance','Training and adoption','Airtable (multi-base design, scripting, automations, interfaces, AI fields)','JavaScript','SQL','Claude, MCP and AI agents','Supabase','Vercel','Miro'],
+const PROFILE={name:'Rodrigo Marron',headline:'Automation Builder · AI Workflows & Internal Tools · Business Systems',location:'Sunnyvale, California, USA',
+ looking:'AI workflow, automation, internal tools and business systems roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.',auth:'US citizen, no visa sponsorship needed. Available from January 2027.',
+ summary:"Builder who turns messy internal processes into simple tools people actually use. Simplifies the process first, then prototypes and ships automation with frontier AI tools, connecting Claude to real systems through MCP and keeping humans in the loop where judgment matters. 8+ years building for internal teams at Apple Music, Netflix, People Inc. and WeWork, from intake and onboarding to governance for 2,000+ employees. Trained as an architect (BArch).",
+ skills:['Claude, prompt design, tool use via MCP (Airtable, Supabase), AI agents, LLM workflows with human review','Airtable apps and interfaces, Supabase/Postgres, Vercel web apps, dashboards','Process simplification, discovery, requirements, prioritization, UX and adoption','JavaScript automations, APIs, integrations, data modeling, SQL (AI-assisted)','Stakeholder management, communicating tradeoffs, documentation and training'],
  linkedin:'https://www.linkedin.com/in/rodrigo-marron/'};
 const md=`# ${PROFILE.name}
 ${PROFILE.headline}
@@ -83,7 +83,7 @@ This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate
 - [How Lolo works](${SITE}/lolo/): the AI guide on this site, its knowledge, guardrails and cost
 - [Sketch my system](${SITE}/sketch/): describe a process, get a first-pass Airtable sketch
 `;
-const ld={'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:PROFILE.name,jobTitle:'Solutions Architect',description:PROFILE.summary,url:SITE+'/hire/',sameAs:[PROFILE.linkedin],
+const ld={'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:PROFILE.name,jobTitle:'Automation Builder',description:PROFILE.summary,url:SITE+'/hire/',sameAs:[PROFILE.linkedin],
  address:{'@type':'PostalAddress',addressLocality:'Sunnyvale',addressRegion:'CA',addressCountry:'US'},
  alumniOf:[{'@type':'CollegeOrUniversity',name:'University of Houston'},{'@type':'EducationalOrganization',name:'General Assembly'}],
  hasCredential:certs.filter(r=>!r.title.includes('expired')).map(r=>({'@type':'EducationalOccupationalCredential',name:r.name,recognizedBy:{'@type':'Organization',name:'Airtable'}})),

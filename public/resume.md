@@ -1,17 +1,17 @@
 # Rodrigo Marron
-Solutions Architect · Business Systems · Operations
+Automation Builder · AI Workflows & Internal Tools · Business Systems
 Sunnyvale, California, USA · LinkedIn: https://www.linkedin.com/in/rodrigo-marron/ · Portfolio: https://rodrigo-portfolio-ashy.vercel.app/hire/
 Contact: use the "Email me" button on https://rodrigo-portfolio-ashy.vercel.app/hire/ or message on LinkedIn.
 
 ## Looking for
-Solutions architect, business systems and operations roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.
+AI workflow, automation, internal tools and business systems roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.
 US citizen, no visa sponsorship needed. Available from January 2027.
 
 ## Summary
-I design the systems teams run on. Trained as an architect (BArch), with 8+ years turning messy, cross-team processes into documented, automated systems with a clear owner at Apple Music, Netflix, People Inc. and WeWork. I lead discovery and scoping with stakeholders, then build the system myself (Airtable, JavaScript, Claude) or hand a tight scope to a team.
+Builder who turns messy internal processes into simple tools people actually use. Simplifies the process first, then prototypes and ships automation with frontier AI tools, connecting Claude to real systems through MCP and keeping humans in the loop where judgment matters. 8+ years building for internal teams at Apple Music, Netflix, People Inc. and WeWork, from intake and onboarding to governance for 2,000+ employees. Trained as an architect (BArch).
 
 ## Skills
-Discovery and scoping; Process redesign; Solution architecture; Platform governance; Training and adoption; Airtable (multi-base design, scripting, automations, interfaces, AI fields); JavaScript; SQL; Claude, MCP and AI agents; Supabase; Vercel; Miro
+Claude, prompt design, tool use via MCP (Airtable, Supabase), AI agents, LLM workflows with human review; Airtable apps and interfaces, Supabase/Postgres, Vercel web apps, dashboards; Process simplification, discovery, requirements, prioritization, UX and adoption; JavaScript automations, APIs, integrations, data modeling, SQL (AI-assisted); Stakeholder management, communicating tradeoffs, documentation and training
 
 ## Experience
 ### Senior Solutions Architect, Spark

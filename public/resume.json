@@ -2,9 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Rodrigo Marron",
-    "label": "Solutions Architect · Business Systems · Operations",
+    "label": "Automation Builder · AI Workflows & Internal Tools · Business Systems",
     "url": "https://rodrigo-portfolio-ashy.vercel.app/hire/",
-    "summary": "I design the systems teams run on. Trained as an architect (BArch), with 8+ years turning messy, cross-team processes into documented, automated systems with a clear owner at Apple Music, Netflix, People Inc. and WeWork. I lead discovery and scoping with stakeholders, then build the system myself (Airtable, JavaScript, Claude) or hand a tight scope to a team.",
+    "summary": "Builder who turns messy internal processes into simple tools people actually use. Simplifies the process first, then prototypes and ships automation with frontier AI tools, connecting Claude to real systems through MCP and keeping humans in the loop where judgment matters. 8+ years building for internal teams at Apple Music, Netflix, People Inc. and WeWork, from intake and onboarding to governance for 2,000+ employees. Trained as an architect (BArch).",
     "location": {
       "city": "Sunnyvale",
       "region": "CA",
@@ -319,6 +319,6 @@
   ],
   "meta": {
     "canonical": "https://rodrigo-portfolio-ashy.vercel.app/resume.json",
-    "lastModified": "2026-12-20"
+    "lastModified": "2026-12-21"
   }
 }
