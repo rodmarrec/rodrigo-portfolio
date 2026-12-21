@@ -79,7 +79,7 @@ This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate
 - [JSON Resume](${SITE}/resume.json): the same data in the jsonresume.org schema
 - [Recruiter view](${SITE}/hire/): the human-friendly profile
 - [Case files](${SITE}/cases/): four one-page case studies (Netflix, People Inc., Apple Music, this site)
-- [One-page PDF CV](${SITE}/Rodrigo_Marron_CV.pdf)
+- [PDF resume](${SITE}/Rodrigo_Marron_CV.pdf)
 - [How Lolo works](${SITE}/lolo/): the AI guide on this site, its knowledge, guardrails and cost
 - [Sketch my system](${SITE}/sketch/): describe a process, get a first-pass Airtable sketch
 `;

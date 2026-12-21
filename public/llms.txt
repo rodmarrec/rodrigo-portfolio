@@ -7,6 +7,6 @@ This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate
 - [JSON Resume](https://rodrigo-portfolio-ashy.vercel.app/resume.json): the same data in the jsonresume.org schema
 - [Recruiter view](https://rodrigo-portfolio-ashy.vercel.app/hire/): the human-friendly profile
 - [Case files](https://rodrigo-portfolio-ashy.vercel.app/cases/): four one-page case studies (Netflix, People Inc., Apple Music, this site)
-- [One-page PDF CV](https://rodrigo-portfolio-ashy.vercel.app/Rodrigo_Marron_CV.pdf)
+- [PDF resume](https://rodrigo-portfolio-ashy.vercel.app/Rodrigo_Marron_CV.pdf)
 - [How Lolo works](https://rodrigo-portfolio-ashy.vercel.app/lolo/): the AI guide on this site, its knowledge, guardrails and cost
 - [Sketch my system](https://rodrigo-portfolio-ashy.vercel.app/sketch/): describe a process, get a first-pass Airtable sketch
