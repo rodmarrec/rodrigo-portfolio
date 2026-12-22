@@ -174,11 +174,26 @@ button.li{cursor:pointer}
 
 <style>
 .tools{position:fixed;right:max(3vw,16px);bottom:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.views,.zoom{display:flex;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
-.views button{min-height:40px;padding:0 11px;border:0;background:transparent;font-size:12px;font-weight:600}
-.views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.views button[data-v=blue][aria-pressed=true]{background:#1c4f8c;color:#fff}
-.views button[data-v=cad][aria-pressed=true]{background:#000;color:#00ffff}
+.zoom{display:flex;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+/* one View button; every map style lives in its menu, so new ones (heat map, city view…) just add a row */
+.vset{position:relative}
+.tools.menuopen{z-index:9}
+#viewBtn{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--panel);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+#viewBtn span{color:var(--mute)}#viewBtn em{font-style:normal;font-size:10px;color:var(--mute)}
+#viewBtn[aria-expanded=true] em{transform:rotate(180deg)}
+.views{position:absolute;right:0;bottom:calc(100% + 8px);width:250px;max-height:70vh;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px #0003;padding:6px;z-index:8}
+.views[hidden]{display:none}
+.vgrp{margin:8px 10px 4px;font:700 10.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.views button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.views button:hover{background:var(--bg)}
+.views button b{display:block;font-size:13.5px;font-weight:700}.views button small{display:block;font-size:12px;color:var(--mute)}
+.views button[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sw{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+.sw-plan{background:linear-gradient(var(--paper),var(--paper)) padding-box,radial-gradient(circle at 50% 50%,var(--path) 0 4px,transparent 5px)}
+.sw-iso{background:linear-gradient(135deg,var(--paper) 50%,color-mix(in srgb,var(--path) 30%,var(--paper)) 50%)}
+.sw-elev{background:linear-gradient(to top,color-mix(in srgb,var(--path) 45%,var(--paper)) 0 35%,var(--paper) 35%)}
+.sw-blue{background:#174a83;background-image:linear-gradient(#ffffff30 1px,transparent 1px),linear-gradient(90deg,#ffffff30 1px,transparent 1px);background-size:8px 8px;border-color:#174a83}
+.sw-cad{background:#000;border-color:#000;box-shadow:inset 0 0 0 2px #000,inset 0 -6px 0 -3px #ffff00,inset 6px 0 0 -3px #00ffff}
 html.cad body{background-color:#000;background-image:radial-gradient(#ffffff26 1px,transparent 1.3px);background-size:40px 40px}
 html.cad #map{background:transparent;cursor:crosshair}
 html.cad .lbl{stroke:#000}html.cad .yrs,html.cad .bpt{fill:#f2f2f2}
@@ -189,7 +204,7 @@ html.cad #cadbar{display:flex;position:fixed;left:50%;transform:translateX(-50%)
 html.bp body{background-color:#174a83;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
 html.bp #map{background:transparent}
 html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
-@media(max-width:700px){.views button{padding:0 8px}}
+@media(max-width:700px){#viewBtn{padding:0 12px}.views{width:min(250px,calc(100vw - 32px))}}
 .zoom button{width:44px;height:40px;border:0;background:transparent;font-size:20px;font-weight:600}
 .zoom button+button{border-left:1px solid var(--line)}
 .vrow{display:flex;gap:8px;align-items:center}
@@ -198,7 +213,8 @@ html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
 </style>
 <div class="tools">
   <div class="vrow"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-<div class="views" id="views" aria-label="Views"><button data-v="plan" aria-pressed="false">Plan</button><button data-v="iso" aria-pressed="true">3D</button><button data-v="elev" aria-pressed="false">Elevation</button><button data-v="blue" aria-pressed="false">Blueprint</button><button data-v="cad" aria-pressed="false">CAD</button></div></div>
+<div class="vset"><button id="viewBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="views"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg><span>View</span><b id="viewName">3D</b><em aria-hidden="true">▾</em></button>
+<div class="views" id="views" role="menu" aria-label="Map views" hidden><p class="vgrp">Angle</p><button role="menuitemradio" data-v="plan" aria-pressed="false"><i class="sw sw-plan" aria-hidden="true"></i><span><b>Plan</b><small>Looking straight down</small></span></button><button role="menuitemradio" data-v="iso" aria-pressed="true"><i class="sw sw-iso" aria-hidden="true"></i><span><b>3D</b><small>Tilted, like a model on a table</small></span></button><button role="menuitemradio" data-v="elev" aria-pressed="false"><i class="sw sw-elev" aria-hidden="true"></i><span><b>Elevation</b><small>From the side</small></span></button><p class="vgrp">Drawing style</p><button role="menuitemradio" data-v="blue" aria-pressed="false"><i class="sw sw-blue" aria-hidden="true"></i><span><b>Blueprint</b><small>A sheet from a drawing set</small></span></button><button role="menuitemradio" data-v="cad" aria-pressed="false"><i class="sw sw-cad" aria-hidden="true"></i><span><b>CAD</b><small>Neon layers on black</small></span></button></div></div></div>
   <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
 </div>
 
@@ -587,9 +603,14 @@ document.getElementById('fit').onclick=()=>{closePanel();stopTour();const f=fitA
 function cadCmd(v){const c=document.getElementById('cadcmd');if(c)c.textContent=v==='cad'?'Command: _VSCURRENT  2D Wireframe':'Command:'}
 addEventListener('pointermove',e=>{if(!cad)return;const xy=document.getElementById('cadxy');if(xy)xy.textContent=`X ${Math.round((e.clientX-view.x)/view.k)} · Y ${Math.round(-(e.clientY-view.y)/view.k)}`},{passive:true});
 function setView(v){const wantBlue=v==='blue'||v==='cad',wantCad=v==='cad',m=wantBlue?'plan':v;if(m===mode&&wantBlue===blue&&wantCad===cad)return;mode=m;blue=wantBlue;cad=wantCad;pr=PROJ[m];setH();document.documentElement.classList.toggle('bp',blue&&!cad);document.documentElement.classList.toggle('cad',cad);cadCmd(v);
-  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));{const it=document.querySelector(`#views button[data-v="${v}"] b`);if(it)document.getElementById('viewName').textContent=it.textContent}
   world.classList.add('fade');setTimeout(()=>{draw();if(current)centerOn(byId[current]);else startView();world.classList.remove('fade')},reduce?0:220)}
-document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+const VB=document.getElementById('viewBtn'),VM=document.getElementById('views');
+const viewMenu=open=>{VM.hidden=!open;VB.setAttribute('aria-expanded',String(open));document.querySelector('.tools').classList.toggle('menuopen',open);if(open)document.getElementById('zhint')?.classList.add('gone');if(open)(VM.querySelector('[aria-pressed=true]')||VM.querySelector('button')).focus()};
+VB.addEventListener('click',e=>{e.stopPropagation();viewMenu(VM.hidden)});
+document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>{setView(b.dataset.v);viewMenu(false);VB.focus()}));
+document.addEventListener('pointerdown',e=>{if(!VM.hidden&&!e.target.closest('.vset'))viewMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!VM.hidden){viewMenu(false);VB.focus()}});
 
 // filters
 const chips=document.getElementById('chips');let active=null,current=null;
