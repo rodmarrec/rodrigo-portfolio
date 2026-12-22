@@ -129,6 +129,7 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
   </div>
 </div></div>
 <div id="heatbar" role="toolbar" aria-label="Skill for the heat map"></div>
+<div id="buildbar" role="toolbar" aria-label="Construction sequence"></div>
 <div id="cadbar" aria-hidden="true"><b id="cadcmd">Command:</b><span id="cadxy">X 0 · Y 0</span></div>
 <p id="zhint" aria-hidden="true">Pinch to zoom in, or tap any stop</p>
 <header class="top">
@@ -183,6 +184,22 @@ button.li{cursor:pointer}
 .sw-city{background:repeating-linear-gradient(0deg,transparent 0 5px,#3a2a2240 5px 6px),repeating-linear-gradient(90deg,transparent 0 5px,#3a2a2240 5px 6px),linear-gradient(135deg,var(--paper) 50%,#e9dcc8 50%)}
 .sw-mass{background:linear-gradient(135deg,#fff 45%,#e2ddd2 45% 70%,#efebe3 70%);border-color:#cfc7b6}
 #heatbar{display:none}
+.sw-build{background:linear-gradient(to top,var(--path) 0 30%,transparent 30%) 4px 100%/5px 100% no-repeat,linear-gradient(to top,var(--path) 0 60%,transparent 60%) 12px 100%/5px 100% no-repeat,linear-gradient(to top,var(--path) 0 90%,transparent 90%) 20px 100%/5px 100% no-repeat,var(--paper)}
+.sw-section{background:linear-gradient(to top,#3a2a22 0 15%,#e2a400 15% 35%,#2f5fb3 35% 55%,#2e9466 55% 75%,var(--paper) 75%)}
+.sw-exploded{background:linear-gradient(var(--paper) 0 20%,#3a2a22 20% 26%,var(--paper) 26% 45%,#3a2a22 45% 51%,var(--paper) 51% 70%,#3a2a22 70% 76%,var(--paper) 76%)}
+.sw-night{background:radial-gradient(circle at 40% 45%,#ffd27a 0 2px,transparent 3px),radial-gradient(circle at 65% 60%,#ff9f43 0 2px,transparent 3px),#0b1020;border-color:#0b1020}
+.sw-places{background:radial-gradient(circle at 25% 70%,var(--path) 0 3px,transparent 4px),radial-gradient(circle at 80% 30%,var(--path) 0 3px,transparent 4px),linear-gradient(135deg,transparent 47%,var(--path) 47% 53%,transparent 53%),var(--paper)}
+#buildbar{display:none}
+html.build #buildbar{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:136px;z-index:4;gap:12px;align-items:center;padding:8px 16px 8px 8px;background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:0 6px 18px #0001;width:min(460px,calc(100vw - 24px))}
+#buildbar button{width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:13px;cursor:pointer;flex:none}
+#buildbar input{flex:1;accent-color:var(--path)}
+#buildbar b{font:800 22px Archivo,Inter,sans-serif;min-width:58px;text-align:right}
+html.night body{background:#070b16}
+html.night #map{background:transparent}
+html.night .lbl{stroke:#070b16}html.night .yrs{fill:#f3ead7}
+.dgt{fill:var(--ink)}.ocean{font-family:Kalam,cursive;fill:var(--mute);opacity:.55;letter-spacing:.2em}
+.dlink{cursor:pointer}.dlink:hover .lbl{fill:var(--path)}
+@media(max-width:700px){html.build #buildbar{bottom:200px}}
 html.heat #heatbar{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:136px;z-index:4;gap:6px;align-items:center;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;padding:6px 8px;background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 18px #0001}
 #heatbar span{flex:none;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:0 4px 0 6px;white-space:nowrap}
 #heatbar button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:16px;padding:5px 11px 5px 9px;font:600 12.5px Inter,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
@@ -228,7 +245,7 @@ html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
 <div class="tools">
   <div class="vrow"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
 <div class="vset"><button id="viewBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="views"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg><span>View</span><b id="viewName">3D</b><em aria-hidden="true">▾</em></button>
-<div class="views" id="views" role="menu" aria-label="Map views" hidden><p class="vgrp">Angle</p><button role="menuitemradio" data-v="plan" aria-pressed="false"><i class="sw sw-plan" aria-hidden="true"></i><span><b>Plan</b><small>Looking straight down</small></span></button><button role="menuitemradio" data-v="iso" aria-pressed="true"><i class="sw sw-iso" aria-hidden="true"></i><span><b>3D</b><small>Tilted, like a model on a table</small></span></button><button role="menuitemradio" data-v="elev" aria-pressed="false"><i class="sw sw-elev" aria-hidden="true"></i><span><b>Elevation</b><small>From the side</small></span></button><p class="vgrp">Drawing style</p><button role="menuitemradio" data-v="blue" aria-pressed="false"><i class="sw sw-blue" aria-hidden="true"></i><span><b>Blueprint</b><small>A sheet from a drawing set</small></span></button><button role="menuitemradio" data-v="cad" aria-pressed="false"><i class="sw sw-cad" aria-hidden="true"></i><span><b>CAD</b><small>Neon layers on black</small></span></button><p class="vgrp">Models and data</p><button role="menuitemradio" data-v="heat" aria-pressed="false"><i class="sw sw-heat" aria-hidden="true"></i><span><b>Heat map</b><small>Where each skill was used most</small></span></button><button role="menuitemradio" data-v="city" aria-pressed="false"><i class="sw sw-city" aria-hidden="true"></i><span><b>City</b><small>Street maps of each HQ, stitched</small></span></button><button role="menuitemradio" data-v="mass" aria-pressed="false"><i class="sw sw-mass" aria-hidden="true"></i><span><b>Mass model</b><small>A white study model</small></span></button></div></div></div>
+<div class="views" id="views" role="menu" aria-label="Map views" hidden><p class="vgrp">Angle</p><button role="menuitemradio" data-v="plan" aria-pressed="false"><i class="sw sw-plan" aria-hidden="true"></i><span><b>Plan</b><small>Looking straight down</small></span></button><button role="menuitemradio" data-v="iso" aria-pressed="true"><i class="sw sw-iso" aria-hidden="true"></i><span><b>3D</b><small>Tilted, like a model on a table</small></span></button><button role="menuitemradio" data-v="elev" aria-pressed="false"><i class="sw sw-elev" aria-hidden="true"></i><span><b>Elevation</b><small>From the side</small></span></button><p class="vgrp">Drawing style</p><button role="menuitemradio" data-v="blue" aria-pressed="false"><i class="sw sw-blue" aria-hidden="true"></i><span><b>Blueprint</b><small>A sheet from a drawing set</small></span></button><button role="menuitemradio" data-v="cad" aria-pressed="false"><i class="sw sw-cad" aria-hidden="true"></i><span><b>CAD</b><small>Neon layers on black</small></span></button><p class="vgrp">Models and data</p><button role="menuitemradio" data-v="build" aria-pressed="false"><i class="sw sw-build" aria-hidden="true"></i><span><b>Construction sequence</b><small>Watch the career build, year by year</small></span></button><button role="menuitemradio" data-v="section" aria-pressed="false"><i class="sw sw-section" aria-hidden="true"></i><span><b>Section cut</b><small>Skills as layers, over time</small></span></button><button role="menuitemradio" data-v="exploded" aria-pressed="false"><i class="sw sw-exploded" aria-hidden="true"></i><span><b>Exploded axonometric</b><small>One floor per chapter</small></span></button><button role="menuitemradio" data-v="heat" aria-pressed="false"><i class="sw sw-heat" aria-hidden="true"></i><span><b>Heat map</b><small>Where each skill was used most</small></span></button><button role="menuitemradio" data-v="city" aria-pressed="false"><i class="sw sw-city" aria-hidden="true"></i><span><b>City</b><small>Street maps of each HQ, stitched</small></span></button><button role="menuitemradio" data-v="mass" aria-pressed="false"><i class="sw sw-mass" aria-hidden="true"></i><span><b>Mass model</b><small>A white study model</small></span></button><button role="menuitemradio" data-v="night" aria-pressed="false"><i class="sw sw-night" aria-hidden="true"></i><span><b>Night view</b><small>The city after dark</small></span></button><p class="vgrp">About me</p><button role="menuitemradio" data-v="places" aria-pressed="false"><i class="sw sw-places" aria-hidden="true"></i><span><b>Places I’ve lived</b><small>Mexico, Houston, Tuscany, the Bay</small></span></button></div></div></div>
   <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
 </div>
 
@@ -375,8 +392,12 @@ const PREVIEW={"pw": "https://pw-league.vercel.app", "books": "https://books-sig
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
 // Maker's village collapses into one hub until someone opens it
 const VILLAGE_N=N.filter(n=>n.side).length;
-const HUB={id:'village',x:22,z:-19.5,R:56,H0:60,H:60,t:['make']};byId.village=HUB;let villageOpen=false;
-const shown=n=>!n.side||villageOpen;
+const SIDE_START=0;const HUB={id:'village',x:22,z:-19.5,R:56,H0:60,H:60,t:['make']};byId.village=HUB;let villageOpen=false;
+// years each stop covers, read from its dates (used by the construction sequence and the section)
+function spanOf(n){const w=String(n.when||''),ys=(w.match(/(19|20)\d\d/g)||[]).map(Number);if(!ys.length)return null;let a=Math.min(...ys),b=Math.max(...ys);
+  if(/present|→/i.test(w))b=Math.max(b,2027);if(a===b)b=a+(/–|-/.test(w)?.6:.35);return [a,b]}
+let buildYear=2027;const inTime=n=>{if(style!=='build')return true;if(n===HUB)return SIDE_START<=buildYear;const sp=spanOf(n);return !sp||sp[0]<=buildYear};
+const shown=n=>(!n.side||villageOpen)&&inTime(n);
 N.forEach(n=>{n.R=n.side?32:30+Math.min(n.yrs||1,5)*5;n.H0=n.side?56:64+Math.min(n.yrs||1,5)*6});
 const S=24;
 const PROJ={plan:{a:0,b:.95,c:0},iso:{a:.45,b:.62,c:1},elev:{a:0,b:0,c:1}};
@@ -579,51 +600,156 @@ function drawCityMap(){
   const g=el('g',{class:'city-layer'},null);world.insertBefore(g,world.firstChild);const defs=el('defs',{},g);
   const sites=PATH.concat('next').map(id=>byId[id]).concat(villageOpen?[]:[HUB]).map(n=>{const [X,Y]=P(n.x,n.z);return {id:n.id,X,Y}});
   const xs=sites.map(s=>s.X),ys=sites.map(s=>s.Y),pad=320,box=[[Math.min(...xs)-pad,Math.min(...ys)-pad],[Math.max(...xs)+pad,Math.min(...ys)-pad],[Math.max(...xs)+pad,Math.max(...ys)+pad],[Math.min(...xs)-pad,Math.max(...ys)+pad]];
-  const ink=css('--ink'),paper=css('--paper'),pd=a=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''),sm=a=>a.length<3?pd(a):'M'+a[0].join(' ')+a.slice(1).map((p,i,arr)=>i<arr.length-1?` Q${p[0]} ${p[1]} ${(p[0]+arr[i+1][0])/2} ${(p[1]+arr[i+1][1])/2}`:` L${p[0]} ${p[1]}`).join('');
+  const night=style==='night',ink=night?'#ffd27a':css('--ink'),paper=night?'#0b1020':css('--paper'),pd=a=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''),sm=a=>a.length<3?pd(a):'M'+a[0].join(' ')+a.slice(1).map((p,i,arr)=>i<arr.length-1?` Q${p[0]} ${p[1]} ${(p[0]+arr[i+1][0])/2} ${(p[1]+arr[i+1][1])/2}`:` L${p[0]} ${p[1]}`).join('');
   const done={};
   sites.forEach((s,i)=>{let poly=box.slice();sites.forEach((t,j)=>{if(i===j)return;const a=t.X-s.X,b=t.Y-s.Y;poly=clipHalf(poly,a,b,a*(s.X+t.X)/2+b*(s.Y+t.Y)/2)});if(poly.length<3)return;
     const city=CITY_OF[s.id]||'?',cp=el('clipPath',{id:'cell-'+i},defs);el('path',{d:pd(poly)+'Z'},cp);
     const cg=el('g',{'clip-path':`url(#cell-${i})`},g),bx=poly.map(p=>p[0]),by=poly.map(p=>p[1]),cx=(Math.min(...bx)+Math.max(...bx))/2,cy=(Math.min(...by)+Math.max(...by))/2,R=Math.max(Math.max(...bx)-Math.min(...bx),Math.max(...by)-Math.min(...by))*.75;
     let seed=[...city].reduce((a,ch)=>a*31+ch.charCodeAt(0),7)%2147483647||7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
     const st=cityStreets(city,cx,cy,R,rnd);
-    el('path',{d:pd(poly)+'Z',fill:paper,opacity:.55},cg);
+    el('path',{d:pd(poly)+'Z',fill:paper,opacity:night?.92:.55},cg);
     st.parks.forEach(p=>el('path',{d:pd(p)+'Z',fill:css('--air'),opacity:.18,stroke:css('--air'),'stroke-opacity':.5,'stroke-width':1.2},cg));
-    st.water.forEach(p=>el('path',{d:sm(p),fill:'none',stroke:'#6fa8c9',opacity:.45,'stroke-width':26,'stroke-linecap':'round'},cg));
-    el('path',{d:st.minor.map(sm).join(''),fill:'none',stroke:ink,opacity:.22,'stroke-width':1.3,'stroke-linecap':'round'},cg);
+    st.water.forEach(p=>el('path',{d:sm(p),fill:'none',stroke:night?'#1f3a63':'#6fa8c9',opacity:night?.9:.45,'stroke-width':26,'stroke-linecap':'round'},cg));
+    el('path',{d:st.minor.map(sm).join(''),fill:'none',stroke:ink,opacity:night?.3:.22,'stroke-width':1.3,'stroke-linecap':'round'},cg);
     st.major.forEach(p=>{const rail=p[p.length-1]==='rail';el('path',{d:sm(rail?p.slice(0,-1):p),fill:'none',stroke:ink,opacity:.5,'stroke-width':rail?2:4.5,'stroke-dasharray':rail?'10 6':null,'stroke-linecap':'round'},cg)});
     st.circles.forEach(([x,y,r,k])=>el('circle',{cx:x,cy:y,r,fill:k==='ring'?'none':paper,stroke:ink,opacity:k==='ring'?.6:.45,'stroke-width':k==='ring'?7:1.4},cg));
-    g.appendChild(rc.polygon(poly,{seed:40+i,roughness:1.4,stroke:ink,strokeWidth:2.2,strokeLineDash:[10,6],disableMultiStroke:true}));
+    g.appendChild(rc.polygon(poly,{seed:40+i,roughness:1.4,stroke:night?'#3b4566':ink,strokeWidth:2.2,strokeLineDash:[10,6],disableMultiStroke:true}));
     if(done[city]&&Math.hypot(done[city][0]-s.X,done[city][1]-s.Y)<420)return;done[city]=[s.X,s.Y];
     // label near the top of the tile, along the tile when it's a narrow strip
     const name=city==='?'?'YOUR HQ?':city.toUpperCase(),ty=Math.min(...by)+60,span=(()=>{const xs=[];poly.forEach((p,k)=>{const q=poly[(k+1)%poly.length];if((p[1]-ty)*(q[1]-ty)<=0&&p[1]!==q[1])xs.push(p[0]+(q[0]-p[0])*(ty-p[1])/(q[1]-p[1]))});return xs.length>=2?[Math.min(...xs),Math.max(...xs)]:[cx-80,cx+80]})();
     const wName=name.length*13.5,mid=(span[0]+span[1])/2,t=el('text',{class:'citytag','text-anchor':wName>span[1]-span[0]-16?'start':'middle'},g);t.textContent=name;
     if(wName>span[1]-span[0]-16){t.setAttribute('transform',`translate(${mid+6},${ty-34}) rotate(90)`)}else{t.setAttribute('x',mid);t.setAttribute('y',ty)}})}
+// ── Night: the city collage after dark. Stops glow like lit windows; threads become light trails.
+function nightRecolor(){const ink=css('--ink').toLowerCase(),paper=css('--paper').toLowerCase(),walk=css('--path').toLowerCase();
+  frames.forEach(fr=>fr.querySelectorAll('path,line,circle,ellipse,rect,polygon,polyline').forEach(e=>{if(e.closest('[data-thread]'))return;
+    const st=(e.getAttribute('stroke')||'').toLowerCase(),f=(e.getAttribute('fill')||'').toLowerCase();
+    if(st===walk)e.setAttribute('stroke','#ff9f43');else if(st&&st!=='none')e.setAttribute('stroke','#4a5478');
+    if(f===paper)e.setAttribute('fill','#141a2b')}));
+  world.querySelectorAll('.node path,.node rect,.hub path').forEach(e=>{const st=(e.getAttribute('stroke')||'').toLowerCase(),f=(e.getAttribute('fill')||'').toLowerCase();
+    if(st===ink)e.setAttribute('stroke','#e8e3d6');if(f===paper)e.setAttribute('fill','#1b2236');if(f===ink)e.setAttribute('fill','#000')});
+  world.querySelectorAll('text').forEach(t=>{if(!t.classList.contains('citytag'))t.style.fill='#f3ead7'})}
+
+// Diagram styles draw their own sheet instead of the map; each sets diagBox so the view fits it.
+let diagBox=null;
+const DIAGRAMS={section:drawSection,exploded:drawExploded,places:drawPlaces};
+const diagText=(g,x,y,t,o={})=>{const e=el('text',{x,y,'text-anchor':o.a||'start','font-size':o.size||16,'font-weight':o.w||600,class:o.cls||'dgt',...(o.attrs||{})},g);e.textContent=t;if(o.fill)e.style.fill=o.fill;return e};
+const linkStop=(g,id)=>{g.setAttribute('class','node dlink');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.addEventListener('click',()=>open(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(id)}})};
+
+// ── Section cut: each skill is a layer of ground, thicker in the years it was used most.
+function drawSection(){
+  const g=el('g',{class:'diagram'},world),ink=css('--ink'),paper=css('--paper'),Y0=2008,Y1=2027,K=66,X=y=>(y-Y0)*K,T=34;
+  const stops=N.filter(n=>!n.side&&spanOf(n)),sides=N.filter(n=>n.side&&spanOf(n));
+  const thick=(sk,y)=>{let v=0;stops.forEach(n=>{const [a,b]=spanOf(n),i=n.t.indexOf(sk);if(i>=0&&y>=a&&y<b)v+=i===0?1:.6});sides.forEach(n=>{const [a,b]=spanOf(n),i=n.t.indexOf(sk);if(i>=0&&y>=a-.5&&y<b+.5)v+=i===0?.2:.1});return v};
+  const ys=[];for(let y=Y0;y<=Y1+.001;y+=.25)ys.push(y);
+  let base=ys.map(()=>0);const layers=[];
+  THREADS.forEach((th,li)=>{const raw=ys.map(y=>thick(th.id,y)),sm=raw.map((v,i)=>(raw[Math.max(0,i-2)]+raw[Math.max(0,i-1)]+v+raw[Math.min(raw.length-1,i+1)]+raw[Math.min(raw.length-1,i+2)])/5*T);
+    const top=base.map((b,i)=>b+sm[i]);layers.push({th,bot:base.slice(),top,li});base=top});
+  // earth below the ground line
+  g.appendChild(rc.rectangle(X(Y0)-60,0,X(Y1)-X(Y0)+120,70,{seed:3,roughness:1,stroke:'none',fill:ink,fillStyle:'cross-hatch',hachureGap:14,fillWeight:.6}));
+  layers.forEach(({th,bot,top,li})=>{if(Math.max(...top.map((t,i)=>t-bot[i]))<1)return;
+    const pts=ys.map((y,i)=>[X(y),-top[i]]).concat(ys.map((y,i)=>[X(y),-bot[i]]).reverse());
+    g.appendChild(rc.polygon(pts,{seed:10+li,roughness:.9,stroke:ink,strokeWidth:1.3,fill:css(th.c),fillStyle:'hachure',hachureGap:6,hachureAngle:-60+li*24,fillWeight:1.3}));
+    let bi=0;top.forEach((t,i)=>{if(t-bot[i]>top[bi]-bot[bi])bi=i});const mid=-(top[bi]+bot[bi])/2;
+    if(top[bi]-bot[bi]>14)diagText(g,X(ys[bi]),mid+5,th.name,{a:'middle',size:14,w:700,attrs:{stroke:paper,'stroke-width':5,'paint-order':'stroke'}})});
+  g.appendChild(rc.line(X(Y0)-60,0,X(Y1)+60,0,{seed:2,stroke:ink,strokeWidth:3,roughness:.8}));
+  for(let y=Y0;y<=Y1;y++){g.appendChild(rc.line(X(y),0,X(y),10,{seed:y,stroke:ink,strokeWidth:1.2,roughness:.3}));if(y%2===0)diagText(g,X(y),30,String(y),{a:'middle',size:13,w:700})}
+  // stops as flags along the top, in two staggered rows
+  const peak=Math.max(...base);stops.filter(n=>n.id!=='mx').forEach((n,i)=>{const [a]=spanOf(n),x=X(Math.max(Y0,a)),row=i%3,yy=-peak-40-row*34,fg=el('g',{},g);
+    fg.appendChild(rc.line(x,-peak-12,x,yy+8,{seed:60+i,stroke:ink,strokeWidth:1,roughness:.4,strokeLineDash:[4,4]}));
+    diagText(fg,x+6,yy,n.name,{size:15,w:700,cls:'lbl'});linkStop(fg,n.id)});
+  // section markers and title
+  [[X(Y0)-110,'A'],[X(Y1)+110,'A']].forEach(([x,t],i)=>{g.appendChild(rc.circle(x,-20,48,{seed:90+i,stroke:ink,strokeWidth:2,fill:paper,fillStyle:'solid'}));diagText(g,x,-12,t,{a:'middle',size:22,w:800})});
+  diagText(g,X(Y0)-60,-peak-170,'SECTION A–A',{size:26,w:800});diagText(g,X(Y0)-60,-peak-146,'Each layer is a skill. Thicker means I used it more that year.',{size:14,w:500,fill:css('--mute')});
+  diagBox=[X(Y0)-170,X(Y1)+170,-peak-200,60]}
+
+// ── Exploded axonometric: every role is a floor plate, stacked oldest to newest; side projects form an annex.
+function drawExploded(){
+  const g=el('g',{class:'diagram'},world),ink=css('--ink'),paper=css('--paper'),ids=['mx'].concat(PATH.slice(1)).concat('next'),W=440,D=190,TH=14,GAP=118;
+  const plate=(cx,cy,w,d,fill,dash,seed)=>{const pts=[[cx-w/2,cy],[cx,cy-d/2],[cx+w/2,cy],[cx,cy+d/2]];
+    g.appendChild(rc.polygon([[cx-w/2,cy],[cx,cy+d/2],[cx,cy+d/2+TH],[cx-w/2,cy+TH]],{seed,stroke:ink,strokeWidth:1.2,fill:'#e7dccb',fillStyle:'solid',roughness:.7}));
+    g.appendChild(rc.polygon([[cx,cy+d/2],[cx+w/2,cy],[cx+w/2,cy+TH],[cx,cy+d/2+TH]],{seed:seed+1,stroke:ink,strokeWidth:1.2,fill:'#d6c8b3',fillStyle:'solid',roughness:.7}));
+    g.appendChild(rc.polygon(pts,{seed:seed+2,stroke:ink,strokeWidth:1.6,fill:paper,fillStyle:'solid',roughness:.8,strokeLineDash:dash?[8,6]:undefined}));
+    if(fill)g.appendChild(rc.polygon(pts.map(([x,y])=>[cx+(x-cx)*.8,cy+(y-cy)*.8]),{seed:seed+3,stroke:'none',fill,fillStyle:'hachure',hachureGap:9,fillWeight:1.4,roughness:1}));return pts};
+  let prev=null;const top=-(ids.length-1)*GAP;
+  ids.forEach((id,i)=>{const n=byId[id],cy=-i*GAP,cx=0,pg=el('g',{},g);
+    const pts=plate(cx,cy,W,D,id==='next'?null:css(tc(n.t[0])),id==='next',20+i*5);
+    if(prev)pts.forEach((p,k)=>g.insertBefore(rc.line(p[0],p[1],prev[k][0],prev[k][1],{seed:200+i*4+k,stroke:ink,strokeWidth:1,roughness:.3,strokeLineDash:[5,6]}),g.firstChild));prev=pts;
+    const ic=el('g',{transform:`translate(${cx},${cy-6})`},pg);const d={};['rectangle','polygon','ellipse','line','circle','arc'].forEach(m=>d[m]=(...a)=>ic.appendChild(rc[m](...a)));ICON[n.kind](d,26,{seed:9+i,roughness:.9,stroke:ink,strokeWidth:1.4,fillStyle:'hachure',hachureGap:3});
+    diagText(pg,-W/2-24,cy+2,n.name,{a:'end',size:22,cls:'lbl'});diagText(pg,-W/2-24,cy+24,n.when,{a:'end',size:14,w:600,fill:css('--mute')});
+    n.t.forEach((t,k)=>el('circle',{cx:W/2+26+k*18,cy:cy+4,r:6.5,fill:css(tc(t)),stroke:ink,'stroke-width':1},pg));
+    const hit=el('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:'transparent'},pg);pg.appendChild(hit);linkStop(pg,id)});
+  // annex: the Maker's village beside the recent floors
+  const ax=W/2+300,side=N.filter(n=>n.side).sort((a,b)=>(spanOf(a)||[0])[0]-(spanOf(b)||[0])[0]),ag=el('g',{},g);
+  side.forEach((n,i)=>plate(ax,-GAP*5-i*34,190,82,css(tc(n.t[0])),false,400+i*5));
+  diagText(ag,ax,-GAP*5-side.length*34-70,'Maker\u2019s village annex',{a:'middle',size:20,cls:'lbl'});diagText(ag,ax,-GAP*5-side.length*34-48,side.length+' side projects, stacked by date',{a:'middle',size:14,fill:css('--mute')});
+  ag.addEventListener('click',()=>{setVillage(true);setView('iso')});ag.style.cursor='pointer';
+  diagText(g,-W/2-260,top-90,'EXPLODED AXONOMETRIC',{size:30,w:800});diagText(g,-W/2-260,top-60,'One floor per chapter. Each one built on the last.',{size:16,w:500,fill:css('--mute')});
+  diagBox=[-W/2-300,ax+160,top-130,D/2+TH+40]}
+
+// ── Places I've lived: a hand-drawn navigation chart with flight paths between the cities.
+const PLACES=[{id:'mx',name:'Mexico City',lon:-99.13,lat:19.43,when:'Where it starts',line:'Born here.'},
+  {id:'uh',name:'Houston',lon:-95.37,lat:29.76,when:'2008 – 2014',line:'BArch at the University of Houston.'},
+  {id:null,name:'Tuscany',lon:11.0,lat:43.4,when:'A few months',line:'A few months in Italy.'},
+  {id:'arch',name:'San Francisco',lon:-122.42,lat:37.77,when:'The Bay',line:'Lived and worked here.',dy:-110},
+  {id:'village',name:'Sunnyvale',lon:-122.04,lat:37.37,when:'Home now',line:'Where the side projects happen.',dy:90}];
+function drawPlaces(){
+  const g=el('g',{class:'diagram'},world),ink=css('--ink'),paper=css('--paper'),walk=css('--path'),SC=19,X=lon=>lon<=-75?(lon+130)*SC:(55+(lon+75)*.22)*SC,Y=lat=>(56-lat)*SC*1.25;
+  for(let lon=-130;lon<=-80;lon+=10)el('line',{x1:X(lon),y1:Y(56),x2:X(lon),y2:Y(12),stroke:ink,'stroke-opacity':.13,'stroke-width':1.2},g);
+  {const bx=X(-75);[-1,1].forEach((d,i)=>g.appendChild(rc.curve([[bx+d*6,Y(56)],[bx+d*6+10,Y(44)],[bx+d*6-10,Y(32)],[bx+d*6+10,Y(20)],[bx+d*6,Y(12)]],{seed:150+i,stroke:ink,strokeWidth:1.2,roughness:.6})));diagText(g,bx,Y(12)+16,'not to scale',{a:'middle',size:11,fill:css('--mute')})}
+  for(let lat=15;lat<=55;lat+=10){el('line',{x1:X(-130),y1:Y(lat),x2:X(20),y2:Y(lat),stroke:ink,'stroke-opacity':.13,'stroke-width':1.2},g);diagText(g,X(-130)+6,Y(lat)-6,lat+'°N',{size:12,w:600,fill:css('--mute')})}
+  [['PACIFIC OCEAN',-127,22],['ATLANTIC',-60,30],['GULF OF MEXICO',-91,23.5]].forEach(([t,lo,la])=>diagText(g,X(lo),Y(la),t,{size:t.startsWith('GULF')?16:26,w:700,cls:'ocean'}));
+  const P_=Object.fromEntries(PLACES.map(p=>[p.name,[X(p.lon),Y(p.lat)]]));
+  const arc=(a,b,seed,dash,lift=.28)=>{const [x1,y1]=P_[a],[x2,y2]=P_[b],mx=(x1+x2)/2,my=(y1+y2)/2-Math.hypot(x2-x1,y2-y1)*lift,c=g.appendChild(rc.curve([[x1,y1],[mx,my],[x2,y2]],{seed,stroke:walk,strokeWidth:dash?2.5:4,roughness:.7,strokeLineDash:dash?[10,8]:[16,10]}));
+    const t=.92,ax=(1-t)*(1-t)*x1+2*(1-t)*t*mx+t*t*x2,ay=(1-t)*(1-t)*y1+2*(1-t)*t*my+t*t*y2;arrowHead({poly:(p,x)=>g.appendChild(rc.polygon(p,x)),line:(...q)=>g.appendChild(rc.line(...q))},x=>({seed:seed+1,roughness:.6,stroke:walk,strokeWidth:2.5,...x}),[ax,ay],[x2,y2],13,walk)};
+  arc('Mexico City','Houston',11);arc('Houston','Tuscany',21,true,.22);arc('Tuscany','Houston',31,true,.12);arc('Houston','San Francisco',41);
+  PLACES.forEach((p,i)=>{const [x,y]=P_[p.name],pg=el('g',{},g),dy=p.dy||(p.lat<25?60:-62);
+    pg.appendChild(rc.circle(x,y,22,{seed:70+i,stroke:ink,strokeWidth:2,fill:paper,fillStyle:'solid'}));el('circle',{cx:x,cy:y,r:4,fill:walk},pg);
+    if(p.dy)pg.appendChild(rc.line(x,y+(dy>0?12:-12),x,y+dy*.55,{seed:80+i,stroke:ink,strokeWidth:1,roughness:.3}));
+    const ty=y+dy,w=Math.max(p.line.length*9,(p.when.length+3)*8.4,p.name.length*16)+36;
+    pg.appendChild(rc.rectangle(x-w/2,ty-28,w,84,{seed:90+i,stroke:ink,strokeWidth:1.5,fill:paper,fillStyle:'solid',roughness:1}));
+    diagText(pg,x,ty,p.name,{a:'middle',size:26,cls:'lbl'});diagText(pg,x,ty+22,p.when,{a:'middle',size:15,w:700,fill:css('--path')});diagText(pg,x,ty+42,p.line,{a:'middle',size:15,w:500,fill:css('--mute')});
+    if(p.id)linkStop(pg,p.id)});
+  // compass rose
+  const cx=X(-122),cy=Y(18);g.appendChild(rc.circle(cx,cy,90,{seed:5,stroke:ink,strokeWidth:1.4}));g.appendChild(rc.polygon([[cx,cy-52],[cx+10,cy],[cx,cy+52],[cx-10,cy]],{seed:6,stroke:ink,fill:ink,fillStyle:'hachure',hachureGap:3}));diagText(g,cx,cy-62,'N',{a:'middle',size:18,w:800});
+  diagText(g,X(-130),Y(56)-150,'PLACES I\u2019VE LIVED',{size:30,w:800});diagText(g,X(-130),Y(56)-122,'Tap a city to see what I was doing there.',{size:16,w:500,fill:css('--mute')});
+  diagBox=[X(-131)-40,X(21)+40,Y(56)-190,Y(12)+40]}
+
+// ── Construction sequence: a year slider rebuilds the map up to that year.
+let playT=null;
+function drawBuildBar(){const b=document.getElementById('buildbar');if(!b)return;
+  b.innerHTML=`<button type="button" id="bplay" aria-label="${playT?'Pause':'Play the sequence'}">${playT?'❚❚':'▶'}</button><input id="byear" type="range" min="2008" max="2027" step="1" value="${buildYear}" aria-label="Year"><b id="bylab">${buildYear}</b>`;
+  const r=b.querySelector('#byear');r.oninput=()=>{stopPlay();setYear(+r.value)};b.querySelector('#bplay').onclick=()=>playT?stopPlay():play()}
+function setYear(y){buildYear=y;const l=document.getElementById('bylab'),r=document.getElementById('byear');if(l)l.textContent=y;if(r)r.value=y;draw()}
+function play(){if(buildYear>=2027)setYear(2008);playT=setInterval(()=>{if(buildYear>=2027){stopPlay();return}setYear(buildYear+1)},850);drawBuildBar()}
+function stopPlay(){if(playT){clearInterval(playT);playT=null;drawBuildBar()}}
 function draw(){
   world.innerHTML='';frames=[];threads=villageOpen?T_OPEN:T_CLOSED;HUB.H=HUB.H0+(mode==='elev'?120:0);
   const ink=css('--ink'),paper=css('--paper'),path=css('--path');
-  const wp=PATH.map(id=>P(byId[id].x,byId[id].z));measure.setAttribute('d',smooth(wp));const wlen=measure.getTotalLength();
+  if(DIAGRAMS[style]){world.innerHTML='';frames=[];threads=[];N.forEach(n=>n.g=null);live.innerHTML='';DIAGRAMS[style]();world.appendChild(live);applyFocus();return}
+  if(style==='build')threads=threads.filter(t=>inTime(byId[t.a])&&inTime(byId[t.b]));
+  const wpIds=PATH.filter(id=>inTime(byId[id])),wp=(wpIds.length>1?wpIds:PATH.slice(0,2)).map(id=>P(byId[id].x,byId[id].z));measure.setAttribute('d',smooth(wp));const wlen=measure.getTotalLength();
   for(let f=0;f<FRAMES;f++){
     const g=el('g',{style:f?'display:none':''},world);frames.push(g);
     const seed=11+f*7;let k=0;const o=(x={})=>({seed:seed+(k++),roughness:1.1,bowing:.8,stroke:ink,strokeWidth:1.3,...x});
     const R={rect:(...a)=>g.appendChild(rc.rectangle(...a)),poly:(p,x)=>g.appendChild(rc.polygon(p,x)),ell:(...a)=>g.appendChild(rc.ellipse(...a)),line:(...a)=>g.appendChild(rc.line(...a)),curve:(p,x)=>g.appendChild(rc.curve(p,x)),circ:(...a)=>g.appendChild(rc.circle(...a)),path:(d,x)=>g.appendChild(rc.path(d,x))};
     if(mode==='elev'){const xs=N.map(n=>P(n.x,n.z)[0]);R.line(Math.min(...xs)-200,0,Math.max(...xs)+200,0,o({strokeWidth:2}))}
     // city washes, each its own color
-    if(style!=='city')Object.values(CITIES).forEach(C=>zonesOf(C).forEach(([x,z,r])=>{if(pr.b<.1)return;const [X,Y]=P(x,z);R.ell(X,Y,r*2*S*1.08,r*2*S*pr.b*1.02,o({stroke:'none',fill:C.c,fillStyle:'hachure',hachureGap:10,hachureAngle:-30,fillWeight:1.3,roughness:2}))}));
+    if(style!=='city'&&style!=='night')Object.values(CITIES).forEach(C=>zonesOf(C).forEach(([x,z,r])=>{if(pr.b<.1)return;const [X,Y]=P(x,z);R.ell(X,Y,r*2*S*1.08,r*2*S*pr.b*1.02,o({stroke:'none',fill:C.c,fillStyle:'hachure',hachureGap:10,hachureAngle:-30,fillWeight:1.3,roughness:2}))}));
     // land features
-    if(style!=='city')FEATURES.forEach(F=>feature(R,o,F));
+    if(style!=='city'&&style!=='night')FEATURES.forEach(F=>feature(R,o,F));
     // trees, loosely scattered around each city
     const trng=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(5);
-    if(style!=='city')Object.values(CITIES).forEach(C=>zonesOf(C).forEach(([x,z,r])=>{for(let i=0;i<9;i++){const a=trng()*6.28,d=r*(.6+trng()*.55),tx=x+Math.cos(a)*d,tz=z+Math.sin(a)*d*.85;if(N.filter(shown).concat(villageOpen?[]:[HUB]).some(n=>Math.hypot(n.x-tx,n.z-tz)<(n===HUB?7:4.2))||FEATURES.some(F=>Math.hypot(F[1]-tx,F[2]-tz)<F[3]*2.6))continue;tree(R,o,C.tree,tx,tz)}}));
+    if(style!=='city'&&style!=='night')Object.values(CITIES).forEach(C=>zonesOf(C).forEach(([x,z,r])=>{for(let i=0;i<9;i++){const a=trng()*6.28,d=r*(.6+trng()*.55),tx=x+Math.cos(a)*d,tz=z+Math.sin(a)*d*.85;if(N.filter(shown).concat(villageOpen?[]:[HUB]).some(n=>Math.hypot(n.x-tx,n.z-tz)<(n===HUB?7:4.2))||FEATURES.some(F=>Math.hypot(F[1]-tx,F[2]-tz)<F[3]*2.6))continue;tree(R,o,C.tree,tx,tz)}}));
     // skill threads on the ground, each ending in an arrow
     threads.forEach((t,ti)=>{const pts=projThread(t),c=css(tc(t.th));R.curve(pts,o({stroke:c,strokeWidth:3.4,roughness:.6,bowing:.3})).setAttribute('data-thread',ti);arrowHead(R,o,pts[pts.length-3],pts[pts.length-1],13,c).setAttribute('data-thread',ti)});
     // walkway with direction arrows
-    R.curve(wp,o({stroke:path,strokeWidth:10,roughness:.7}));
-    {const a=P(byId.now.x,byId.now.z),b=P(byId.next.x,byId.next.z);R.line(a[0],a[1],b[0],b[1],o({stroke:path,strokeWidth:6,roughness:.8,strokeLineDash:[14,12]}));arrowHead(R,o,[a[0]+(b[0]-a[0])*.6,a[1]+(b[1]-a[1])*.6],[a[0]+(b[0]-a[0])*.7,a[1]+(b[1]-a[1])*.7],14,path)}
-    for(let s=60;s<wlen-40;s+=110){const p=measure.getPointAtLength(s),q=measure.getPointAtLength(s+12);arrowHead(R,o,[p.x,p.y],[q.x,q.y],11,paper)}
+    if(wpIds.length>1)R.curve(wp,o({stroke:path,strokeWidth:10,roughness:.7}));
+    if(inTime(byId.next)){const a=P(byId.now.x,byId.now.z),b=P(byId.next.x,byId.next.z);R.line(a[0],a[1],b[0],b[1],o({stroke:path,strokeWidth:6,roughness:.8,strokeLineDash:[14,12]}));arrowHead(R,o,[a[0]+(b[0]-a[0])*.6,a[1]+(b[1]-a[1])*.6],[a[0]+(b[0]-a[0])*.7,a[1]+(b[1]-a[1])*.7],14,path)}
+    if(wpIds.length>1)for(let s=60;s<wlen-40;s+=110){const p=measure.getPointAtLength(s),q=measure.getPointAtLength(s+12);arrowHead(R,o,[p.x,p.y],[q.x,q.y],11,paper)}
     // plazas and posts
     N.filter(shown).concat(villageOpen?[]:[HUB]).forEach(n=>{const [X,Y]=P(n.x,n.z),c=css(tc(n.t[0])),ry=Math.max(3,n.R*1.3*pr.b);R.ell(X,Y,n.R*2.6,ry,o({fill:c,fillStyle:'solid',strokeWidth:1.2}));if(pr.b>.1)R.ell(X,Y,n.R*2.1,ry*.78,o({fill:paper,fillStyle:'solid',stroke:'none'}));if(pr.c)R.line(X,Y,X,Y-n.H+n.R,o({strokeWidth:2}))});
   }
-  if(style==='city')drawCityMap();if(style==='heat')drawHeat();if(style==='mass')drawMass();
+  if(style==='city'||style==='night')drawCityMap();if(style==='heat')drawHeat();if(style==='mass')drawMass();
   // badges and labels sit on top
   N.forEach(n=>{
     if(!shown(n)){n.g=null;return}
@@ -647,7 +773,7 @@ function draw(){
     const heat=v=>()=>{hot=v;applyFocus()};g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')heat(n.id)()});g.addEventListener('pointerleave',heat(null));g.addEventListener('focus',heat(n.id));g.addEventListener('blur',heat(null));
     g.addEventListener('click',()=>open(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n.id)}});
   });
-  if(!villageOpen)drawHub();
+  if(!villageOpen&&inTime(HUB))drawHub();
   if(villageOpen&&mode!=='elev'){const ids=['registry','specimen','site','capsule','pw','agent','etsy','art','pub','hero','books'],pts=ids.map(id=>{const n=byId[id],[X,Y]=P(n.x,n.z);return [X,Y-n.H*pr.c,n.R,Y]});
    const x0=Math.min(...pts.map(p=>p[0]-p[2]*1.4))-30,x1=Math.max(...pts.map(p=>p[0]+p[2]*1.4))+30,y0=Math.min(...pts.map(p=>p[1]-p[2]))-24,y1=Math.max(...pts.map(p=>p[3]))+(mode==='plan'?40:80);
    world.insertBefore(rc.rectangle(x0,y0,x1-x0,y1-y0,{seed:31,roughness:1.6,bowing:2,stroke:css('--make'),strokeWidth:3,strokeLineDash:[2,8],disableMultiStroke:true}),world.firstChild.nextSibling);
@@ -655,13 +781,13 @@ function draw(){
    const cl=el('g',{class:'node vclose',tabindex:'0',role:'button','aria-label':'Collapse the Maker\u2019s village'},world);const ct=el('text',{class:'yrs',x:x0+300,y:y0-34,'font-size':16},cl);ct.textContent='\u2212 collapse';ct.style.fill=css('--make');
    cl.addEventListener('click',()=>setVillage(false));cl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setVillage(false)}})}
   // city callouts with leader arrows (the city map labels its own tiles)
-  if(style!=='city')Object.values(CITIES).forEach(C=>{const lz=mode==='elev'?0:C.label[1],[X,Y]=P(mode==='elev'?C.to[0]:C.label[0],lz,mode==='elev'?C.ev:0),[tx,ty]=P(C.to[0],mode==='elev'?0:C.to[1],mode==='elev'?-8:0);
+  if(style!=='city'&&style!=='night')Object.entries(CITIES).forEach(([ck,C])=>{if(style==='build'&&!N.some(n=>n.city===ck&&!n.side&&inTime(n)))return;const lz=mode==='elev'?0:C.label[1],[X,Y]=P(mode==='elev'?C.to[0]:C.label[0],lz,mode==='elev'?C.ev:0),[tx,ty]=P(C.to[0],mode==='elev'?0:C.to[1],mode==='elev'?-8:0);
     const t=el('text',{class:'city',x:X,y:Y,'text-anchor':'middle'},world);t.textContent=C.name;
     const w=C.name.length*14+24;world.appendChild(rc.rectangle(X-w/2,Y-30,w,42,{seed:21,roughness:1.2,stroke:ink,strokeWidth:1.6,fill:paper,fillStyle:'solid'}));world.appendChild(t);
     const sy=ty>Y?Y+12:Y-30;world.appendChild(rc.curve([[X,sy],[(X+tx)/2+20,(sy+ty)/2],[tx,ty]],{seed:22,stroke:ink,strokeWidth:1.6,roughness:1}));
     const ang=Math.atan2(ty-(sy+ty)/2,tx-((X+tx)/2+20));world.appendChild(rc.polygon([[tx,ty],[tx+Math.cos(ang+2.6)*11,ty+Math.sin(ang+2.6)*11],[tx+Math.cos(ang-2.6)*11,ty+Math.sin(ang-2.6)*11]],{seed:23,fill:ink,fillStyle:'solid',stroke:ink}))});
   if(blue)drawBlueprint();
-  world.appendChild(live);buildLive();if(blue)bpRecolor();if(style==='mass')massRecolor();applyFocus();
+  world.appendChild(live);buildLive();if(blue)bpRecolor();if(style==='mass')massRecolor();if(style==='night')nightRecolor();applyFocus();
 }
 
 // moving dots: one on the walkway, one on each thread
@@ -678,13 +804,13 @@ const view={x:0,y:0,k:1};
 const applyView=()=>world.setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
 let anim=null;
 function goTo(x,y,k){const to={x,y,k};if(reduce){Object.assign(view,to);applyView();return}anim={from:{...view},to,s:performance.now()}}
-function bounds(){const xs=[],ys=[];if(blue){const yM=Math.max(...N.map(n=>P(n.x,n.z)[1]));ys.push(yM+150+410);xs.push(Math.max(...PATH.concat('next').map(id=>P(byId[id].x,byId[id].z)[0]))+60)}N.forEach(n=>{const [X,Y]=P(n.x,n.z);xs.push(X-n.R*1.4,X+n.R*1.4);ys.push(Y-n.H*pr.c-n.R,Y+70)});Object.values(CITIES).forEach(C=>{const [X,Y]=P(mode==='elev'?C.to[0]:C.label[0],mode==='elev'?0:C.label[1],mode==='elev'?C.ev:0);xs.push(X-C.name.length*7-14,X+C.name.length*7+14);ys.push(Y-40,Y+20)});return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}
+function bounds(){if(DIAGRAMS[style]&&diagBox)return diagBox;const xs=[],ys=[];if(blue){const yM=Math.max(...N.map(n=>P(n.x,n.z)[1]));ys.push(yM+150+410);xs.push(Math.max(...PATH.concat('next').map(id=>P(byId[id].x,byId[id].z)[0]))+60)}N.forEach(n=>{const [X,Y]=P(n.x,n.z);xs.push(X-n.R*1.4,X+n.R*1.4);ys.push(Y-n.H*pr.c-n.R,Y+70)});Object.values(CITIES).forEach(C=>{const [X,Y]=P(mode==='elev'?C.to[0]:C.label[0],mode==='elev'?0:C.label[1],mode==='elev'?C.ev:0);xs.push(X-C.name.length*7-14,X+C.name.length*7+14);ys.push(Y-40,Y+20)});return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}
 function fitAll(){const ph=innerWidth<=700,tb=document.querySelector('.top'),side=ph?0:150,W=innerWidth-side-(ph?16:30),top=ph&&tb?tb.getBoundingClientRect().bottom+10:110,bot=ph?150:80,H=innerHeight-top-bot,[x0,x1,y0,y1]=bounds();const k=Math.min(W/(x1-x0),H/(y1-y0))*.96;return {k,x:(ph?8:30)+W/2-k*(x0+x1)/2,y:top+H/2-k*(y0+y1)/2}}
 // the whole map fits on screen at the start, on every device; people zoom in or pick a tour from there
 let minK=.25;function startView(){const f=fitAll();minK=Math.min(.25,f.k*.9);Object.assign(view,f);applyView()}
-function centerOn(n,k=1.4){const [X,Y]=P(n.x,n.z),W=innerWidth-(innerWidth>700?420:0);goTo(W/2-k*X,innerHeight*.45-k*(Y-n.H*pr.c*.5),k)}
+function centerOn(n,k=1.4){if(DIAGRAMS[style])return;const [X,Y]=P(n.x,n.z),W=innerWidth-(innerWidth>700?420:0);goTo(W/2-k*X,innerHeight*.45-k*(Y-n.H*pr.c*.5),k)}
 const zoomAt=(f,cx=innerWidth/2,cy=innerHeight/2)=>{const k=Math.max(minK,Math.min(3,view.k*f));view.x=cx-(cx-view.x)*(k/view.k);view.y=cy-(cy-view.y)*(k/view.k);view.k=k;anim=null;applyView();
-  if(!villageOpen&&f>1&&k>=1){const [X,Y]=P(HUB.x,HUB.z),sx=view.x+k*X,sy=view.y+k*(Y-HUB.H*pr.c);if(Math.hypot(sx-cx,sy-cy)<320*Math.min(1.5,k))setVillage(true)}};
+  if(!villageOpen&&!DIAGRAMS[style]&&f>1&&k>=1){const [X,Y]=P(HUB.x,HUB.z),sx=view.x+k*X,sy=view.y+k*(Y-HUB.H*pr.c);if(Math.hypot(sx-cx,sy-cy)<320*Math.min(1.5,k))setVillage(true)}};
 const ptrs=new Map();let last=null,moved=0;
 let moving=0;const still=()=>{moving=performance.now()+300};
 svg.addEventListener('pointerdown',e=>{document.getElementById('zhint').classList.add('gone');moving=Infinity;ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;last=null;svg.classList.add('drag')});
@@ -701,13 +827,16 @@ document.getElementById('fit').onclick=()=>{closePanel();stopTour();const f=fitA
 // views: plan, 3D, elevation
 function cadCmd(v){const c=document.getElementById('cadcmd');if(c)c.textContent=v==='cad'?'Command: _VSCURRENT  2D Wireframe':'Command:'}
 addEventListener('pointermove',e=>{if(!cad)return;const xy=document.getElementById('cadxy');if(xy)xy.textContent=`X ${Math.round((e.clientX-view.x)/view.k)} · Y ${Math.round(-(e.clientY-view.y)/view.k)}`},{passive:true});
-const STYLE_ANGLE={blue:'plan',cad:'plan',heat:'plan',city:'plan',mass:'iso'};
+const STYLE_ANGLE={blue:'plan',cad:'plan',heat:'plan',city:'plan',mass:'iso',night:'plan',build:'iso',section:'plan',exploded:'plan',places:'plan'};
 function setView(v){const sty=STYLE_ANGLE[v]?v:null,m=sty?STYLE_ANGLE[v]:v;if(m===mode&&sty===style)return;
   if(style==='heat'&&sty!=='heat'){active=null;syncChips()}
+  if(style==='build'&&sty!=='build'){stopPlay();buildYear=2027}
+  diagBox=null;
   mode=m;style=sty;blue=sty==='blue'||sty==='cad';cad=sty==='cad';pr=PROJ[m];setH();
-  const H=document.documentElement;H.classList.toggle('bp',sty==='blue');H.classList.toggle('cad',cad);H.classList.toggle('heat',sty==='heat');H.classList.toggle('citymap',sty==='city');H.classList.toggle('mass',sty==='mass');cadCmd(v);
+  const H=document.documentElement;H.classList.toggle('bp',sty==='blue');H.classList.toggle('cad',cad);H.classList.toggle('heat',sty==='heat');H.classList.toggle('citymap',sty==='city');H.classList.toggle('mass',sty==='mass');H.classList.toggle('night',sty==='night');H.classList.toggle('build',sty==='build');H.classList.toggle('diag',!!DIAGRAMS[sty]);cadCmd(v);
   document.getElementById('zhint')?.classList.add('gone');
   if(sty==='heat'){active=heatSkill;syncChips();drawHeatBar()}
+  if(sty==='build'){buildYear=2008;drawBuildBar();setTimeout(play,900)}
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));{const it=document.querySelector(`#views button[data-v="${v}"] b`);if(it)document.getElementById('viewName').textContent=it.textContent}
   world.classList.add('fade');setTimeout(()=>{draw();if(current)centerOn(byId[current]);else startView();world.classList.remove('fade')},reduce?0:220)}
 const VB=document.getElementById('viewBtn'),VM=document.getElementById('views');
