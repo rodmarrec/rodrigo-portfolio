@@ -29,3 +29,4 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:-.0
 @media print{.topnav,.noprint{display:none!important}}
 code{font:600 .88em ui-monospace,SFMono-Regular,Menlo,monospace;background:#0000000d;padding:2px 6px;border-radius:6px;word-break:break-all}
 [id]{scroll-margin-top:90px}
+.lolo-link{display:inline-flex;align-items:center;gap:6px}.lolo-link::before{content:'';width:9px;height:9px;border-radius:50%;background:#f2a0b4;border:1.5px solid #3a2a22}

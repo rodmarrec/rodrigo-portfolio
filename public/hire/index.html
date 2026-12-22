@@ -57,6 +57,7 @@
 /* search bar */
 .finder{position:sticky;top:72px;z-index:10;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 16px #0000000f}
 .frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.finder,.finder>*,.frow>*,.fsearch input{min-width:0}.finder{max-width:100%;box-sizing:border-box}
 .fsearch{flex:1 1 280px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);min-height:42px}
 .fsearch input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;outline:0;padding:8px 0}
 .fsearch button{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;display:none}
@@ -190,7 +191,7 @@ button.ihead:hover .chev{border-color:var(--ink);color:var(--ink)}
 .side{position:sticky;top:76px}
 @media (max-width:900px){.page{display:flex;flex-direction:column;gap:14px;padding-bottom:45vh}.page>main,.page>aside{display:contents}.page .card+.card{margin-top:0}
 .page .card,.page .o-links,.page .alt{order:20}
-.page [aria-label=Profile]{order:1}.page .fitcard{order:2}.page .finder{order:3}#s-about{order:4}.page .o-skills{order:5}#s-exp{order:6}.page .o-how{order:7}.page .o-trick{order:7}.page .o-links{order:8}.page .o-fun{order:9}#s-proj{order:10}#s-edu{order:11}#s-recs{order:12}.page .alt{order:13}#empty{order:14}
+.page [aria-label=Profile]{order:1}.page .fitcard{order:2}.page .finder{order:3}#s-about{order:4}.page .o-skills{order:5}#s-exp{order:6}.page .o-how{order:2}.page .o-trick{order:7}.page .o-links{order:8}.page .o-fun{order:9}#s-proj{order:10}#s-edu{order:11}#s-recs{order:12}.page .alt{order:13}#empty{order:14}
 .page .o-links{margin:0 4px!important}.page .o-how{width:100%;margin-bottom:0}.page .o-trick{margin-bottom:0!important}.page{grid-template-columns:1fr}.side{position:static}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:640px){.open{display:block}.finder{top:0}.who{padding:0 16px 16px}.sec{padding:16px}.avatar{width:104px;height:104px;margin-top:-52px;font-size:36px}.item{grid-template-columns:40px minmax(0,1fr);gap:11px}.logo{width:40px;height:40px;font-size:14px;border-radius:8px}.casebox .cols{grid-template-columns:1fr}.cover{height:90px}}
 </style>
@@ -200,7 +201,7 @@ button.ihead:hover .chev{border-color:var(--ink);color:var(--ink)}
 <body>
 <nav class="topnav">
   <a class="brand" href="/" aria-label="RM Portfolio: start over"><i>⚡</i>RM Portfolio</a>
-  <a class="nav" href="/hire/" aria-current="page">Recruiter view</a><a class="nav" href="/?mode=map">Map</a><a class="nav" href="/cases/">Case files</a><a class="nav" href="/about/">About</a>
+  <a class="nav" href="/hire/" aria-current="page">Recruiter view</a><a class="nav" href="/?mode=map">Map</a><a class="nav" href="/cases/">Case files</a><a class="nav lolo-link" href="/lolo/">How Lolo works</a><a class="nav" href="/about/">About</a>
   <button class="btn" data-email>Email me</button><a class="btn dark" href="/Rodrigo_Marron_CV.pdf" download>Download CV</a>
 </nav>
 <div class="page">
