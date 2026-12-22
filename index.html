@@ -128,6 +128,7 @@ html,body{overscroll-behavior:none;touch-action:none}#panel,#chat .msgs,.key[ope
     <button class="wback" id="wback">← Back</button>
   </div>
 </div></div>
+<div id="cadbar" aria-hidden="true"><b id="cadcmd">Command:</b><span id="cadxy">X 0 · Y 0</span></div>
 <p id="zhint" aria-hidden="true">Pinch to zoom in, or tap any stop</p>
 <header class="top">
   <nav class="site" aria-label="Site"><a data-site href="/" class="brand" id="brandBtn" aria-label="RM Portfolio: start over"><i aria-hidden="true">⚡</i><span>RM Portfolio</span></a><a data-site href="/hire/" class="hire">Recruiter<span class="lg">&nbsp;view</span></a><a data-site href="/cases/">Case<span class="lg">&nbsp;file</span>s</a><a data-site href="/about/">About</a><button class="mail navmail" type="button">Email<span class="lg">&nbsp;me</span></button></nav>
@@ -177,6 +178,14 @@ button.li{cursor:pointer}
 .views button{min-height:40px;padding:0 11px;border:0;background:transparent;font-size:12px;font-weight:600}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .views button[data-v=blue][aria-pressed=true]{background:#1c4f8c;color:#fff}
+.views button[data-v=cad][aria-pressed=true]{background:#000;color:#00ffff}
+html.cad body{background-color:#000;background-image:radial-gradient(#ffffff26 1px,transparent 1.3px);background-size:40px 40px}
+html.cad #map{background:transparent;cursor:crosshair}
+html.cad .lbl{stroke:#000}html.cad .yrs,html.cad .bpt{fill:#f2f2f2}
+#cadbar{display:none}
+html.cad #cadbar{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:4;gap:16px;align-items:center;padding:6px 12px;background:#111;border:1px solid #333;border-radius:6px;font:12px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#cfcfcf;pointer-events:none;white-space:nowrap}
+#cadbar b{color:#00ffff;font-weight:600}#cadbar span{color:#888}
+@media(max-width:700px){html.cad #cadbar{bottom:200px}#cadbar span{display:none}}
 html.bp body{background-color:#174a83;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
 html.bp #map{background:transparent}
 html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
@@ -189,7 +198,7 @@ html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
 </style>
 <div class="tools">
   <div class="vrow"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-<div class="views" id="views" aria-label="Views"><button data-v="plan" aria-pressed="false">Plan</button><button data-v="iso" aria-pressed="true">3D</button><button data-v="elev" aria-pressed="false">Elevation</button><button data-v="blue" aria-pressed="false">Blueprint</button></div></div>
+<div class="views" id="views" aria-label="Views"><button data-v="plan" aria-pressed="false">Plan</button><button data-v="iso" aria-pressed="true">3D</button><button data-v="elev" aria-pressed="false">Elevation</button><button data-v="blue" aria-pressed="false">Blueprint</button><button data-v="cad" aria-pressed="false">CAD</button></div></div>
   <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
 </div>
 
@@ -341,7 +350,7 @@ const shown=n=>!n.side||villageOpen;
 N.forEach(n=>{n.R=n.side?32:30+Math.min(n.yrs||1,5)*5;n.H0=n.side?56:64+Math.min(n.yrs||1,5)*6});
 const S=24;
 const PROJ={plan:{a:0,b:.95,c:0},iso:{a:.45,b:.62,c:1},elev:{a:0,b:0,c:1}};
-let mode='iso',pr=PROJ.iso,blue=false; // blue = blueprint styling on top of the plan view
+let mode='iso',pr=PROJ.iso,blue=false,cad=false; // blue = drawing-sheet styling on top of the plan view; cad = the black-screen CAD version of it
 const P=(x,z,h=0)=>[(x+z*pr.a)*S,z*pr.b*S-h*pr.c];
 const SIDE=N.filter(n=>n.side).sort((a,b)=>a.x-b.x).map(n=>n.id);
 const setH=()=>N.forEach(n=>n.H=n.H0+(mode==='elev'&&n.side?100+(SIDE.indexOf(n.id)%3)*70:0));setH();
@@ -430,15 +439,18 @@ function setVillage(open_,fly){if(villageOpen===open_)return;villageOpen=open_;i
   if(open_&&fly){const vs=N.filter(n=>n.side).map(n=>P(n.x,n.z)),xs=vs.map(p=>p[0]),ys=vs.map(p=>p[1]),W=innerWidth-(innerWidth>700?160:20),H=innerHeight-260,k=Math.min(1.3,Math.min(W/(Math.max(...xs)-Math.min(...xs)+340),H/(Math.max(...ys)-Math.min(...ys)+260)));
     goTo(W/2+10-k*(Math.min(...xs)+Math.max(...xs))/2,innerHeight*.5-k*((Math.min(...ys)+Math.max(...ys))/2-40),k)}}
 // Blueprint: a dimension chain of years under the career path, a title block, then everything recoloured white-on-blue
-const BP={line:'#eaf2ff',fill:'#1f5592',dark:'#0e3261',soft:'#9fc0ea'};
+const BP={line:'#eaf2ff',fill:'#1f5592',dark:'#0e3261',soft:'#9fc0ea',dim:'#eaf2ff'};
+// CAD: model space on black, one neon colour per layer like an old AutoCAD drawing
+const CADP={line:'#f2f2f2',fill:'#000',dark:'#000',dim:'#ff4dff',badge:'#00ffff',walk:'#ffff00',hatch:'#39ff14'};
+const SH=()=>cad?CADP:BP;
 const yearOf=n=>{const m=String(n.when).match(/(19|20)\d\d/);return m?+m[0]:null};
 function drawBlueprint(){
-  const g=el('g',{class:'bp-layer'},world),o={roughness:.6,stroke:BP.line,strokeWidth:1.4,seed:77},line=(a,b,c,d,w=1.4)=>g.appendChild(rc.line(a,b,c,d,{...o,strokeWidth:w}));
+  const C=SH(),g=el('g',{class:'bp-layer'},world),o={roughness:cad?0:.6,stroke:C.line,strokeWidth:cad?1.1:1.4,seed:77},line=(a,b,c,d,w=1.4,st=C.line)=>g.appendChild(rc.line(a,b,c,d,{...o,stroke:st,strokeWidth:cad?Math.min(w,1.2):w}));
   const txt=(x,y,t,sz=14,anchor='middle',w=600)=>{const e=el('text',{x,y,'text-anchor':anchor,'font-size':sz,'font-weight':w,class:'bpt'},g);e.textContent=t;return e};
   const stops=PATH.concat('next').map(id=>byId[id]).filter(n=>yearOf(n)),pts=stops.map(n=>{const [X,Y]=P(n.x,n.z);return {n,X,Y,yr:yearOf(n)}});
   const yMax=Math.max(...N.map(n=>P(n.x,n.z)[1])),cy=yMax+150;
-  line(pts[0].X-40,cy,pts[pts.length-1].X+40,cy,1.6);
-  pts.forEach((p,i)=>{line(p.X,p.Y+40,p.X,cy+14,.8);line(p.X-7,cy+7,p.X+7,cy-7,2);txt(p.X,cy+34,String(p.yr),15,'middle',700);
+  line(pts[0].X-40,cy,pts[pts.length-1].X+40,cy,1.6,C.dim);
+  pts.forEach((p,i)=>{line(p.X,p.Y+40,p.X,cy+14,.8,C.dim);line(p.X-7,cy+7,p.X+7,cy-7,2,C.dim);txt(p.X,cy+34,String(p.yr),15,'middle',700);
     if(i<pts.length-1){const q=pts[i+1],d=q.yr-p.yr;txt((p.X+q.X)/2,cy-10,d<1?'< 1 yr':d+(d===1?' yr':' yrs'),13,'middle',500)}});
   txt(pts[0].X-50,cy+5,'CAREER',12,'end',700);
   // title block, bottom right
@@ -446,18 +458,31 @@ function drawBlueprint(){
   r(x0,y0,430,h);line(x0,y0+50,x1,y0+50);line(x0,y0+100,x1,y0+100);line(x0+250,y0+50,x0+250,y0+h);
   txt(x0+14,y0+22,'PROJECT',10,'start',700);txt(x0+14,y0+42,'The career of Rodrigo Marron',19,'start',700);
   txt(x0+14,y0+68,'DRAWN BY',10,'start',700);txt(x0+14,y0+89,'R. Marron, BArch',15,'start',600);
-  txt(x0+264,y0+68,'SHEET',10,'start',700);txt(x0+264,y0+89,'A-101',15,'start',600);
+  txt(x0+264,y0+68,cad?'LAYOUT':'SHEET',10,'start',700);txt(x0+264,y0+89,cad?'Model':'A-101',15,'start',600);
   txt(x0+14,y0+118,'SCALE',10,'start',700);txt(x0+14,y0+139,'1 badge = 1 chapter',15,'start',600);
   txt(x0+264,y0+118,'DATE',10,'start',700);txt(x0+264,y0+139,'Dec 2026',15,'start',600);
   // north arrow
-  const nx=x0-70,ny=y0+70;g.appendChild(rc.circle(nx,ny,64,o));g.appendChild(rc.polygon([[nx,ny-30],[nx+11,ny+12],[nx,ny+4],[nx-11,ny+12]],{...o,fill:BP.line,fillStyle:'solid'}));txt(nx,ny-38,'N',15,'middle',800);
+  const nx=x0-70,ny=y0+70;if(cad){/* UCS icon instead of a north arrow */const u=CADP.walk;line(nx-30,ny+30,nx+30,ny+30,1.2,'#ff3b3b');line(nx-30,ny+30,nx-30,ny-30,1.2,CADP.hatch);txt(nx+40,ny+35,'X',14,'middle',700).style.fill='#ff3b3b';txt(nx-30,ny-38,'Y',14,'middle',700).style.fill=CADP.hatch;g.appendChild(rc.rectangle(nx-36,ny+24,12,12,{...o,stroke:u}))}
+  else{g.appendChild(rc.circle(nx,ny,64,o));g.appendChild(rc.polygon([[nx,ny-30],[nx+11,ny+12],[nx,ny+4],[nx-11,ny+12]],{...o,fill:BP.line,fillStyle:'solid'}));txt(nx,ny-38,'N',15,'middle',800)}
 }
 function bpRecolor(){
+  if(cad)return cadRecolor();
   world.querySelectorAll('path,line,circle,ellipse,rect,polygon,polyline').forEach(e=>{if(e.closest('[data-thread]'))return;
     const st=e.getAttribute('stroke');if(st&&st!=='none'){e.setAttribute('stroke',BP.line);if(e.getAttribute('stroke-width')==='1.3'&&e.getAttribute('fill')==='none')e.setAttribute('stroke-opacity','.35')}
     const f=e.getAttribute('fill');if(f&&f!=='none'){const dark=/^#(2|3|1|0)|rgb\((\d{1,2}),/.test(f)||f===css('--ink');e.setAttribute('fill',dark?BP.dark:BP.fill)}});
   world.querySelectorAll('text').forEach(t=>{t.style.fill=BP.line});
   world.querySelectorAll('[data-thread]').forEach(e=>e.style.filter='brightness(1.35) saturate(.8)');
+}
+// CAD layers: badges cyan, the walkway yellow, ground hatching green, everything else white, dimensions magenta
+function cadRecolor(){const walk=css('--path').toLowerCase();
+  world.querySelectorAll('path,line,circle,ellipse,rect,polygon,polyline').forEach(e=>{if(e.closest('[data-thread]')||e.closest('.bp-layer'))return;
+    const st=(e.getAttribute('stroke')||'').toLowerCase();
+    if(st&&st!=='none'){const hatch=e.getAttribute('stroke-width')==='1.3'&&e.getAttribute('fill')==='none';
+      e.setAttribute('stroke',st===walk?CADP.walk:e.closest('.node,.hub')?CADP.badge:hatch?CADP.hatch:CADP.line);if(hatch)e.setAttribute('stroke-opacity','.4')}
+    const f=e.getAttribute('fill');if(f&&f!=='none')e.setAttribute('fill','#000')});
+  world.querySelectorAll('text').forEach(t=>{if(!t.closest('.bp-layer')||!t.style.fill)t.style.fill=CADP.line});
+  world.querySelectorAll('.bp-layer text').forEach(t=>{if(t.style.fill===''||t.style.fill==='rgb(242, 242, 242)')t.style.fill=CADP.line});
+  world.querySelectorAll('[data-thread]').forEach(e=>e.style.filter='brightness(1.5) saturate(1.6) drop-shadow(0 0 2px currentColor)');
 }
 function draw(){
   world.innerHTML='';frames=[];threads=villageOpen?T_OPEN:T_CLOSED;HUB.H=HUB.H0+(mode==='elev'?120:0);
@@ -559,7 +584,9 @@ document.getElementById('zin').onclick=()=>zoomAt(1.25);document.getElementById(
 document.getElementById('fit').onclick=()=>{closePanel();stopTour();const f=fitAll();goTo(f.x,f.y,f.k)};
 
 // views: plan, 3D, elevation
-function setView(v){const wantBlue=v==='blue',m=wantBlue?'plan':v;if(m===mode&&wantBlue===blue)return;mode=m;blue=wantBlue;pr=PROJ[m];setH();document.documentElement.classList.toggle('bp',blue);
+function cadCmd(v){const c=document.getElementById('cadcmd');if(c)c.textContent=v==='cad'?'Command: _VSCURRENT  2D Wireframe':'Command:'}
+addEventListener('pointermove',e=>{if(!cad)return;const xy=document.getElementById('cadxy');if(xy)xy.textContent=`X ${Math.round((e.clientX-view.x)/view.k)} · Y ${Math.round(-(e.clientY-view.y)/view.k)}`},{passive:true});
+function setView(v){const wantBlue=v==='blue'||v==='cad',wantCad=v==='cad',m=wantBlue?'plan':v;if(m===mode&&wantBlue===blue&&wantCad===cad)return;mode=m;blue=wantBlue;cad=wantCad;pr=PROJ[m];setH();document.documentElement.classList.toggle('bp',blue&&!cad);document.documentElement.classList.toggle('cad',cad);cadCmd(v);
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
   world.classList.add('fade');setTimeout(()=>{draw();if(current)centerOn(byId[current]);else startView();world.classList.remove('fade')},reduce?0:220)}
 document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
