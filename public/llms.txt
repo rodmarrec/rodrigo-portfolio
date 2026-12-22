@@ -10,3 +10,6 @@ This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate
 - [PDF resume](https://rodrigo-portfolio-ashy.vercel.app/Rodrigo_Marron_CV.pdf)
 - [How Lolo works](https://rodrigo-portfolio-ashy.vercel.app/lolo/): the AI guide on this site, its knowledge, guardrails and cost
 - [Sketch my system](https://rodrigo-portfolio-ashy.vercel.app/sketch/): describe a process, get a first-pass Airtable sketch
+
+## MCP server
+Connect an MCP client to https://rodrigo-portfolio-ashy.vercel.app/mcp (Streamable HTTP, no auth, read-only). Tools: get_profile, get_work_history, search_experience, list_case_files, get_case_file, get_site_pages.
