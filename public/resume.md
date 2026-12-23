@@ -1,7 +1,7 @@
 # Rodrigo Marron
 Automation Builder · AI Workflows & Internal Tools · Business Systems
-Sunnyvale, California, USA · LinkedIn: https://www.linkedin.com/in/rodrigo-marron/ · Portfolio: https://rodrigo-portfolio-ashy.vercel.app/hire/
-Contact: use the "Email me" button on https://rodrigo-portfolio-ashy.vercel.app/hire/ or message on LinkedIn.
+Sunnyvale, California, USA · LinkedIn: https://www.linkedin.com/in/rodrigo-marron/ · Portfolio: https://rodrigomarron.com/hire/
+Contact: use the "Email me" button on https://rodrigomarron.com/hire/ or message on LinkedIn.
 
 ## Looking for
 AI workflow, automation, internal tools and business systems roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.
@@ -42,7 +42,7 @@ Content Campaign Tracker (system owner):
 - Built CRUD automations that handled bundles being repurposed and titles being added or removed, with changes flowing correctly to every downstream table.
 - Mapped the undocumented schema, data flows and hidden dependencies in Miro so changes to a live system were planned and controlled.
 Skills: Airtable, Automation & code, AI. Tools: Airtable, JavaScript, Miro, Claude.
-Case file: https://rodrigo-portfolio-ashy.vercel.app/cases/#apple
+Case file: https://rodrigomarron.com/cases/#apple
 
 ### Business Systems Manager, Airtable Platform, People Inc.
 2022 – 2024 · New York, NY · remote
@@ -54,7 +54,7 @@ Business Systems Manager and Airtable platform owner for 2,000+ employees across
 - Partnered with Product Engineering to build a real-time publishing API integration.
 - Built a citizen developer program with office hours and coaching, helping teams build their own tools safely and supporting people who inherited existing bases.
 Skills: Airtable, Automation & code, Design thinking. Tools: Airtable, JavaScript, APIs.
-Case file: https://rodrigo-portfolio-ashy.vercel.app/cases/#people
+Case file: https://rodrigomarron.com/cases/#people
 
 ### Business Operations Specialist, Vendor Ops, Netflix
 2021 – 2022 · Los Gatos, CA · remote contract
@@ -65,7 +65,7 @@ Business Operations Specialist (contract). Took a defined scope, worked out the 
 - Aligned Business Operations, Vendor Management and Sourcing on centralized data standards.
 - Ran global training rollouts across multiple time zones to drive adoption.
 Skills: Airtable, Systems thinking, Design thinking. Tools: Airtable, Miro.
-Case file: https://rodrigo-portfolio-ashy.vercel.app/cases/#netflix
+Case file: https://rodrigomarron.com/cases/#netflix
 
 ### Associate Project Manager, WeWork
 2018 – 2020 · San Francisco, CA · on-site
@@ -137,7 +137,7 @@ Links: Open the Heroscape app https://airtable-sites.vercel.app/
 - Yongjoon Kim, WeWork enterprise projects: built trust across roles, started a knowledge-sharing effort, keeps learning new tools.
 
 ## Case files
-- https://rodrigo-portfolio-ashy.vercel.app/cases/#netflix
-- https://rodrigo-portfolio-ashy.vercel.app/cases/#people
-- https://rodrigo-portfolio-ashy.vercel.app/cases/#apple
-- https://rodrigo-portfolio-ashy.vercel.app/cases/#map
+- https://rodrigomarron.com/cases/#netflix
+- https://rodrigomarron.com/cases/#people
+- https://rodrigomarron.com/cases/#apple
+- https://rodrigomarron.com/cases/#map

@@ -1,12 +1,12 @@
 // Read-only MCP server for Rodrigo Marron's portfolio.
-// Anyone can connect an AI assistant to https://rodrigo-portfolio-ashy.vercel.app/mcp and ask about his work.
+// Anyone can connect an AI assistant to https://rodrigomarron.com/mcp and ask about his work.
 // Every tool is a lookup over the same public information already on the site.
 // Nothing here writes, edits or deletes anything, and nothing calls a model, so it costs nothing to run.
 import RESUME from './_resume.js'
 import { CASES, PAGES } from './_knowledge.js'
 import { limiter, ipOf } from './_lolo.js'
 
-const SITE = 'https://rodrigo-portfolio-ashy.vercel.app'
+const SITE = 'https://rodrigomarron.com'
 const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
 const limit = limiter(300)
 

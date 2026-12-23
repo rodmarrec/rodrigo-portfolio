@@ -7,7 +7,7 @@ import fs from 'node:fs';
 const root=new URL('..',import.meta.url).pathname;
 global.window={};eval(fs.readFileSync(root+'public/cvdata.js','utf8'));
 const {records:R,threads}=window.CVDATA,TH=Object.fromEntries(threads.map(t=>[t.id,t.name]));
-const SITE='https://rodrigo-portfolio-ashy.vercel.app';
+const SITE='https://rodrigomarron.com';
 const ORG={uh:'University of Houston',bootcamp:'General Assembly',arch:'dsk architects; Patrick Berrios Designs',apple:'Apple (Apple Music)',people:'People Inc.',netflix:'Netflix',wework:'WeWork',now:'Spark'};
 const CASE={netflix:'netflix',people:'people',apple:'apple',site:'map'};
 const by=t=>R.filter(r=>t.includes(r.type)).sort((a,b)=>a.start<b.start?1:-1);

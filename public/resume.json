@@ -3,7 +3,7 @@
   "basics": {
     "name": "Rodrigo Marron",
     "label": "Automation Builder · AI Workflows & Internal Tools · Business Systems",
-    "url": "https://rodrigo-portfolio-ashy.vercel.app/hire/",
+    "url": "https://rodrigomarron.com/hire/",
     "summary": "Builder who turns messy internal processes into simple tools people actually use. Simplifies the process first, then prototypes and ships automation with frontier AI tools, connecting Claude to real systems through MCP and keeping humans in the loop where judgment matters. 8+ years building for internal teams at Apple Music, Netflix, People Inc. and WeWork, from intake and onboarding to governance for 2,000+ employees. Trained as an architect (BArch).",
     "location": {
       "city": "Sunnyvale",
@@ -51,7 +51,7 @@
         "Built CRUD automations that handled bundles being repurposed and titles being added or removed, with changes flowing correctly to every downstream table.",
         "Mapped the undocumented schema, data flows and hidden dependencies in Miro so changes to a live system were planned and controlled."
       ],
-      "url": "https://rodrigo-portfolio-ashy.vercel.app/cases/#apple"
+      "url": "https://rodrigomarron.com/cases/#apple"
     },
     {
       "name": "People Inc.",
@@ -67,7 +67,7 @@
         "Partnered with Product Engineering to build a real-time publishing API integration.",
         "Built a citizen developer program with office hours and coaching, helping teams build their own tools safely and supporting people who inherited existing bases."
       ],
-      "url": "https://rodrigo-portfolio-ashy.vercel.app/cases/#people"
+      "url": "https://rodrigomarron.com/cases/#people"
     },
     {
       "name": "Netflix",
@@ -82,7 +82,7 @@
         "Aligned Business Operations, Vendor Management and Sourcing on centralized data standards.",
         "Ran global training rollouts across multiple time zones to drive adoption."
       ],
-      "url": "https://rodrigo-portfolio-ashy.vercel.app/cases/#netflix"
+      "url": "https://rodrigomarron.com/cases/#netflix"
     },
     {
       "name": "WeWork",
@@ -318,7 +318,7 @@
     }
   ],
   "meta": {
-    "canonical": "https://rodrigo-portfolio-ashy.vercel.app/resume.json",
-    "lastModified": "2026-12-22"
+    "canonical": "https://rodrigomarron.com/resume.json",
+    "lastModified": "2026-12-23"
   }
 }
