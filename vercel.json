@@ -1,3 +1,15 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "missing": [
+        { "type": "query", "key": "mode" },
+        { "type": "query", "key": "stop" },
+        { "type": "query", "key": "tour" }
+      ],
+      "destination": "/hire/",
+      "permanent": false
+    }
+  ],
   "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }]
 }

@@ -1,5 +1,6 @@
 # Rodrigo Marron
-Automation Builder · AI Workflows & Internal Tools · Business Systems
+I turn messy internal processes into simple tools people actually use.
+Business Systems · Internal Tools · AI Workflows
 Sunnyvale, California, USA · LinkedIn: https://www.linkedin.com/in/rodrigo-marron/ · Portfolio: https://rodrigomarron.com/hire/
 Contact: use the "Email me" button on https://rodrigomarron.com/hire/ or message on LinkedIn.
 

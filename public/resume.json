@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Rodrigo Marron",
-    "label": "Automation Builder · AI Workflows & Internal Tools · Business Systems",
+    "label": "Business Systems · Internal Tools · AI Workflows",
     "url": "https://rodrigomarron.com/hire/",
     "summary": "Builder who turns messy internal processes into simple tools people actually use. Simplifies the process first, then prototypes and ships automation with frontier AI tools, connecting Claude to real systems through MCP and keeping humans in the loop where judgment matters. 8+ years building for internal teams at Apple Music, Netflix, People Inc. and WeWork, from intake and onboarding to governance for 2,000+ employees. Trained as an architect (BArch).",
     "location": {

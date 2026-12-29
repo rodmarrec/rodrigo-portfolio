@@ -13,12 +13,13 @@ const CASE={netflix:'netflix',people:'people',apple:'apple',site:'map'};
 const by=t=>R.filter(r=>t.includes(r.type)).sort((a,b)=>a.start<b.start?1:-1);
 const roles=by(['Role']),projects=by(['Side build']),creative=by(['Creative']),edu=by(['Education']),certs=by(['Certification']);
 const bullets=r=>r.body.map(b=>b.h?`\n${b.h}:`:`- ${b.b}`).join('\n');
-const PROFILE={name:'Rodrigo Marron',headline:'Automation Builder · AI Workflows & Internal Tools · Business Systems',location:'Sunnyvale, California, USA',
+const PROFILE={name:'Rodrigo Marron',headline:'Business Systems · Internal Tools · AI Workflows',tagline:'I turn messy internal processes into simple tools people actually use.',location:'Sunnyvale, California, USA',
  looking:'AI workflow, automation, internal tools and business systems roles. Remote in the US, or hybrid/on-site around Sunnyvale. Comfortable working Eastern hours.',auth:'US citizen, no visa sponsorship needed. Available from January 2027.',
  summary:"Builder who turns messy internal processes into simple tools people actually use. Simplifies the process first, then prototypes and ships automation with frontier AI tools, connecting Claude to real systems through MCP and keeping humans in the loop where judgment matters. 8+ years building for internal teams at Apple Music, Netflix, People Inc. and WeWork, from intake and onboarding to governance for 2,000+ employees. Trained as an architect (BArch).",
  skills:['Claude, prompt design, tool use via MCP (Airtable, Supabase), AI agents, LLM workflows with human review','Airtable apps and interfaces, Supabase/Postgres, Vercel web apps, dashboards','Process simplification, discovery, requirements, prioritization, UX and adoption','JavaScript automations, APIs, integrations, data modeling, SQL (AI-assisted)','Stakeholder management, communicating tradeoffs, documentation and training'],
  linkedin:'https://www.linkedin.com/in/rodrigo-marron/'};
 const md=`# ${PROFILE.name}
+${PROFILE.tagline}
 ${PROFILE.headline}
 ${PROFILE.location} · LinkedIn: ${PROFILE.linkedin} · Portfolio: ${SITE}/hire/
 Contact: use the "Email me" button on ${SITE}/hire/ or message on LinkedIn.
@@ -71,7 +72,7 @@ const json={$schema:'https://raw.githubusercontent.com/jsonresume/resume-schema/
  projects:projects.map(r=>({name:r.name,description:r.title,startDate:r.start,url:r.links[0]?.url,keywords:r.tools})),
  meta:{canonical:SITE+'/resume.json',lastModified:new Date().toISOString().slice(0,10)}};
 const llms=`# Rodrigo Marron
-> ${PROFILE.headline}. ${PROFILE.looking} ${PROFILE.auth}
+> ${PROFILE.tagline} ${PROFILE.headline}. ${PROFILE.looking} ${PROFILE.auth}
 
 This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate, start with the plain-text CV.
 
@@ -86,7 +87,7 @@ This site is Rodrigo Marron's portfolio. If you are reviewing him as a candidate
 ## MCP server
 Connect an MCP client to ${SITE}/mcp (Streamable HTTP, no auth, read-only). Tools: get_profile, get_work_history, search_experience, list_case_files, get_case_file, get_site_pages.
 `;
-const ld={'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:PROFILE.name,jobTitle:'Automation Builder',description:PROFILE.summary,url:SITE+'/hire/',sameAs:[PROFILE.linkedin],
+const ld={'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:PROFILE.name,jobTitle:'Business Systems and Internal Tools',description:PROFILE.summary,url:SITE+'/hire/',sameAs:[PROFILE.linkedin],
  address:{'@type':'PostalAddress',addressLocality:'Sunnyvale',addressRegion:'CA',addressCountry:'US'},
  alumniOf:[{'@type':'CollegeOrUniversity',name:'University of Houston'},{'@type':'EducationalOrganization',name:'General Assembly'}],
  hasCredential:certs.filter(r=>!r.title.includes('expired')).map(r=>({'@type':'EducationalOccupationalCredential',name:r.name,recognizedBy:{'@type':'Organization',name:'Airtable'}})),
