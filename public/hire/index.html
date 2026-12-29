@@ -351,14 +351,14 @@ button.ihead:hover .chev{border-color:var(--ink);color:var(--ink)}
   <div class="det" id="det-bootcamp"><ul><li>Hands-on experience with JavaScript and SQL.</li></ul>
   <div class="sk"><b>Skills:</b><span class="pill" style="--c:var(--auto)">Automation &amp; code</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
   <div class="acts"><a class="btn" href="/?mode=map&amp;stop=bootcamp">See it on the map</a></div>
-  </div></div></article><article class="item" data-id="cert-ai"><div class="logo" style="--c:var(--air)" aria-hidden="true">AA</div><div>
+  </div></div></article><article class="item" data-id="cert-ai"><div class="logo img" aria-hidden="true"><img src="/hire/logos/airtable.png" alt="" width="52" height="52" loading="lazy"></div><div>
   <div class="ihead"><span class="it"><h3>Airtable AI App Builder</h3><span class="org">Airtable</span><span class="dim">Feb 2026</span>
   </span></div>
-  </div></article><article class="item" data-id="cert-admin"><div class="logo" style="--c:var(--air)" aria-hidden="true">AA</div><div>
+  </div></article><article class="item" data-id="cert-admin"><div class="logo img" aria-hidden="true"><img src="/hire/logos/airtable.png" alt="" width="52" height="52" loading="lazy"></div><div>
   <div class="ihead"><span class="it"><h3>Airtable Admin</h3><span class="org">Airtable</span><span class="dim">Nov 2024</span>
   </span></div>
-  </div></article><article class="item" data-id="cert-builder"><div class="logo" style="--c:var(--air)" aria-hidden="true">AB</div><div>
-  <div class="ihead"><span class="it"><h3>Airtable Builder</h3><span class="org">Airtable</span><span class="dim">May 2024</span>
+  </div></article><article class="item" data-id="cert-builder"><div class="logo img" aria-hidden="true"><img src="/hire/logos/airtable.png" alt="" width="52" height="52" loading="lazy"></div><div>
+  <div class="ihead"><span class="it"><h3>Airtable Builder</h3><span class="org">Airtable</span><span class="dim">May 2024 · expired</span>
   </span></div>
   </div></article></div><!--/edu--></section>
   <section class="card sec" id="s-recs" data-sec="recs"><h2>Recommendations</h2><p class="dim" style="margin:-8px 0 14px;color:var(--mute);font-size:13.5px">From my LinkedIn, summarized in my words.</p>
@@ -415,10 +415,10 @@ const pill=id=>`<span class="pill" style="--c:var(${TH[id].c})">${esc(TH[id].nam
 const match=r=>(!st.skill||r.skills.includes(st.skill))&&words().every(w=>hay(r).includes(w));
 function item(r){const c=`var(${TH[r.skills[0]]?.c||'--path'})`,org=ORG[r.id]||r.org,isRole=r.sec==='exp';
   const title=isRole?(r.id==='arch'?'Architectural Designer':r.title):r.name,sub=isRole?[org,ROLE_TYPE[r.id]].filter(Boolean).join(' · '):r.sec==='edu'?(r.org===r.name?'':org):'';
-  const d=dur(r),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],f=x=>{const [y,m]=x.split('-');return MN[m-1]+' '+y},when=r.sec==='exp'&&r.start!==r.end?`${f(r.start)} – ${f(r.end)}`:r.when;let body='';r.body.forEach(b=>{body+=b.h?`</ul><h4>${hl(b.h)}</h4><ul>`:`<li>${hl(b.b)}</li>`});
+  const d=dur(r),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],f=x=>{const [y,m]=x.split('-');return MN[m-1]+' '+y},when=(r.sec==='exp'&&r.start!==r.end?`${f(r.start)} – ${f(r.end)}`:r.when)+(/expired/i.test(r.title)?' · expired':'');let body='';r.body.forEach(b=>{body+=b.h?`</ul><h4>${hl(b.h)}</h4><ul>`:`<li>${hl(b.b)}</li>`});
   const lead0=r.sec==='proj'?r.title:r.summary,first=(lead0||'').split(/(?<=\.)\s/)[0],lead=isRole&&first.length<60&&first.toLowerCase().startsWith(title.toLowerCase().split(',')[0])?lead0.slice(first.length).trim():lead0,rest=r.sec==='proj'?r.summary:'';
   const hasDet=!!(body||rest||r.links.length||CASE[r.id]||r.sec!=='edu'),open=hasDet&&(words().length>0||OPEN.has(r.id));const loc=r.sec==='proj'?'':r.loc;
-  return `<article class="item${open?' is-open':''}" data-id="${r.id}">${LOGOIMG.includes(r.id)?`<div class="logo img" aria-hidden="true"><img src="/hire/logos/${r.id}.png" alt="" width="52" height="52" loading="lazy"></div>`:`<div class="logo" style="--c:${LOGO[r.id]||c}" aria-hidden="true">${esc(MON[r.id]||r.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div>`}<div>
+  return `<article class="item${open?' is-open':''}" data-id="${r.id}">${(LOGOIMG.includes(r.id)||r.id.startsWith('cert-'))?`<div class="logo img" aria-hidden="true"><img src="/hire/logos/${r.id.startsWith('cert-')?'airtable':r.id}.png" alt="" width="52" height="52" loading="lazy"></div>`:`<div class="logo" style="--c:${LOGO[r.id]||c}" aria-hidden="true">${esc(MON[r.id]||r.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div>`}<div>
   <${hasDet?`button class="ihead" aria-expanded="${open}" aria-controls="det-${r.id}"`:'div class="ihead"'}><span class="it"><h3>${hl(title)}</h3>${sub?`<span class="org">${hl(sub)}</span>`:''}<span class="dim">${hl(when)}${d?` · ${d}`:''}${loc?` · ${hl(loc)}`:''}</span>
   ${r.metric&&r.sec!=='edu'?`<span class="metric">${hl(r.metric)}</span>`:''}${lead&&lead!==title?`<span class="lead">${hl(lead)}</span>`:''}</span>${hasDet?'<span class="chev" aria-hidden="true">▾</span>':''}</${hasDet?'button':'div'}>
   ${hasDet?`<div class="det" id="det-${r.id}">${rest?`<p class="sum">${hl(rest)}</p>`:''}${body?`<ul>${body}</ul>`.replace(/<ul><\/ul>/g,''):''}
