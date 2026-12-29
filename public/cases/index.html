@@ -171,6 +171,13 @@ svg.dia{width:100%;min-width:620px;height:auto;display:block}
         </ul>
       </div>
     </div>
+        <div class="story">
+      <h3>How it really went</h3>
+      <p><b>A different seat this time.</b> At Apple Music I was back with one team, like at Netflix, but in more of an engineer's role. Someone else gathered the requirements. There was no single project, just a steady stream of features inside two live systems I had inherited, added as needs came up.</p>
+      <p><b>The campaign math was the hard part.</b> The Campaign Tracker handled marketing campaigns across Apple Music, Apple TV, F1, MLB and MLS, from single-title campaigns to multi-title bundles. A bundle's budget split evenly across its titles, but every region had its own percentage. Templates filled in default values, and people could change any of them at any time. Keeping that math right while the system stayed live was the hardest work there.</p>
+      <p><b>Pushing past what Airtable could do natively.</b> This was the first time I leaned heavily on scripts inside automations. One example: the team needed to see how a hold amount changed over time. A formula can calculate the change, but a formula's value never shows up in a record's revision history. So I wrote an automation that calculates the change and writes it into the record, which captures the history. That Allocated Hold feature became the base for every feature that came after it.</p>
+      <p><b>"Make it work like a spreadsheet."</b> Expectations were high. The team didn't want to click into record details, where Airtable lets you show and hide fields by condition. They wanted everything on the first screen, and they wanted it to look and behave like a spreadsheet. So the real work was guardrails: letting people edit fast while blocking them from overwriting numbers that Business Operations had to approve. The team was never against the system. They just needed it to be very simple and very strict at the same time.</p>
+    </div>
     <div class="role"><b>My part:</b> I didn't build either system from scratch. I was system owner of the Campaign Tracker and optimized Forecast vs. Actuals together with my manager. The marketing team ran the budget; I ran the system they used to do it.</div>
     <div class="cfoot"><div class="tools"><span class="tag">Airtable</span><span class="tag">JavaScript</span><span class="tag">Miro</span><span class="tag">Claude</span></div><div class="acts"><a class="btn" href="/?stop=apple">See it on the map</a><a class="btn" href="/cv/?open=apple">Open the CV record</a></div></div>
   </article>
