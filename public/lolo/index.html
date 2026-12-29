@@ -142,7 +142,7 @@ window.drawLolo&&drawLolo(document.getElementById('lolo'));
  const steps=[['Your question','or job description'],['Claude Haiku','+ knowledge + rules'],['Server check','sources must be real'],['The page','answer + proof links']];
  steps.forEach(([a,b],i)=>{const x=10+i*225;svg.append(r.rectangle(x,22,180,80,{roughness:1.2,seed:3+i,stroke:ink,strokeWidth:1.7,fill:C[i],fillStyle:'hachure',hachureGap:9,fillWeight:1}));
   [[a,58,19,700,'Kalam, cursive'],[b,82,13,500,'Inter, sans-serif']].forEach(([t,y,fs,fw,ff])=>{const e=document.createElementNS(NS,'text');Object.entries({x:x+90,y,'text-anchor':'middle','font-family':ff,'font-size':fs,'font-weight':fw,fill:ink,stroke:paper,'stroke-width':5,'paint-order':'stroke'}).forEach(([k,v])=>e.setAttribute(k,v));e.textContent=t;svg.append(e)});
-  if(i<3){const x1=x+186,x2=x+219;svg.append(r.line(x1,62,x2,62,{roughness:.9,seed:20+i,stroke:'#b9542f',strokeWidth:3}));svg.append(r.linearPath([[x2-10,54],[x2,62],[x2-10,70]],{roughness:.9,seed:30+i,stroke:'#b9542f',strokeWidth:3}))}})})();
+  if(i<3){const x1=x+186,x2=x+219;svg.append(r.line(x1,62,x2,62,{roughness:.9,seed:20+i,stroke:'#c2185b',strokeWidth:3}));svg.append(r.linearPath([[x2-10,54],[x2,62],[x2-10,70]],{roughness:.9,seed:30+i,stroke:'#c2185b',strokeWidth:3}))}})})();
 </script>
 </body>
 </html>

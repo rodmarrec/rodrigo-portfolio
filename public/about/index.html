@@ -25,7 +25,7 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transpar
 .guide{display:flex;align-items:flex-end;gap:6px}
 .guide svg{width:120px;height:120px;flex:none;overflow:visible}
 .bubble{font:400 17px/1.35 Kalam,cursive;background:var(--bg);border:1.5px solid var(--ink);border-radius:16px 16px 16px 4px;padding:10px 14px;margin-bottom:58px}
-.look{border:1.5px solid var(--ink);border-radius:4px;padding:16px 18px;background:light-dark(#fff6e8,#30252d)}
+.look{border:1.5px solid var(--ink);border-radius:4px;padding:16px 18px;background:light-dark(#f4f3f6,#26242a)}
 .look h2{font-size:19px;margin-bottom:8px}
 .look ul{margin:0;padding-left:18px;font-size:15px}
 .look li{margin:5px 0}
@@ -157,7 +157,7 @@ section.block>.sub{font:400 18px Kalam,cursive;color:var(--mute);margin:0 0 14px
 <script src="/contact.js"></script>
 <script>
 (()=>{if(!window.rough)return;
-const dark=matchMedia('(prefers-color-scheme: dark)').matches,ink=dark?'#f3e7da':'#3a2a22',paper=dark?'#2d242b':'#fffbf2';
+const dark=matchMedia('(prefers-color-scheme: dark)').matches,ink=dark?'#f2f1f4':'#1e1c22',paper=dark?'#1f1e23':'#ffffff';
 const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 drawLolo(document.getElementById('face'));
 // process diagram: four sketched boxes joined by the map's terracotta walkway
@@ -167,7 +167,7 @@ names.forEach((n,i)=>{const x=i*(w+gap);
   P.append(rp.rectangle(x+4,30,w-8,86,{roughness:1.3,seed:11+i,stroke:ink,strokeWidth:1.7,fill:C[i],fillStyle:'hachure',hachureGap:9,fillWeight:1,hachureAngle:-40+i*20}));
   const t=mk('text',{x:x+w/2,y:84,'text-anchor':'middle','font-family':'Kalam, cursive','font-weight':'700','font-size':'30',fill:ink,stroke:paper,'stroke-width':'7','paint-order':'stroke','stroke-linejoin':'round'});t.textContent=n;P.append(t);
   const k=mk('text',{x:x+14,y:22,'font-family':'Inter, sans-serif','font-weight':'700','font-size':'13',fill:ink,opacity:.6});k.textContent='0'+(i+1);P.append(k);
-  if(i<3){const a=x+w+4,b=x+w+gap-4;P.append(rp.line(a,73,b,73,{roughness:1,seed:40+i,stroke:'#b9542f',strokeWidth:3.2}));P.append(rp.linearPath([[b-14,63],[b,73],[b-14,83]],{roughness:1,seed:50+i,stroke:'#b9542f',strokeWidth:3.2}))}});
+  if(i<3){const a=x+w+4,b=x+w+gap-4;P.append(rp.line(a,73,b,73,{roughness:1,seed:40+i,stroke:'#c2185b',strokeWidth:3.2}));P.append(rp.linearPath([[b-14,63],[b,73],[b-14,83]],{roughness:1,seed:50+i,stroke:'#c2185b',strokeWidth:3.2}))}});
 })();
 </script>
 </body>

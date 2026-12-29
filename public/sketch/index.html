@@ -51,7 +51,7 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transpar
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
 .steps div{border-top:3px solid var(--c);padding-top:8px;font-size:14px;line-height:1.5}
 .steps b{display:block;font:700 18px Kalam,cursive}
-.askq{margin-top:20px;background:light-dark(#fff6e8,#30252d);border-left:3px solid var(--ink);padding:12px 16px;font-size:15px}
+.askq{margin-top:20px;background:light-dark(#f4f3f6,#26242a);border-left:3px solid var(--ink);padding:12px 16px;font-size:15px}
 .askq b{font-family:Archivo,sans-serif}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
 .fine{margin:16px 0 0;font-size:12.5px;color:var(--mute)}.fine a{color:var(--ink);font-weight:600}
@@ -116,7 +116,7 @@ function render(d){
   drawTables(d)}
 function drawTables(d){
   const svg=$('dia');if(!window.rough){svg.remove();return}
-  const ink=getComputedStyle(document.body).color,paper=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#fffaf2',mute=getComputedStyle(document.documentElement).getPropertyValue('--mute').trim();
+  const ink=getComputedStyle(document.body).color,paper=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#ffffff',mute=getComputedStyle(document.documentElement).getPropertyValue('--mute').trim();
   const css=getComputedStyle(document.documentElement),col=i=>css.getPropertyValue(COLS[i%COLS.length]).trim();
   const r=rough.svg(svg),NS='http://www.w3.org/2000/svg',mk=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
   const T=d.tables,n=T.length,perRow=n<=3?n:Math.ceil(n/2),W=1000,cw=Math.min(250,(W-60-(perRow-1)*70)/perRow),gapX=(W-40-perRow*cw)/Math.max(1,perRow-1||1);
@@ -129,8 +129,8 @@ function drawTables(d){
     const ac=[a.x+a.w/2,a.y+a.h/2],bc=[b.x+b.w/2,b.y+b.h/2];let p1,p2;
     if(Math.abs(a.y-b.y)<10){const L=a.x<b.x;p1=[L?a.x+a.w:a.x,a.y+28];p2=[L?b.x:b.x+b.w,b.y+28]}else{const U=a.y<b.y;p1=[ac[0],U?a.y+a.h:a.y];p2=[bc[0],U?b.y:b.y+b.h]}
     const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2+(Math.abs(a.y-b.y)<10?-26:0);
-    svg.append(r.curve([p1,[mx,my],p2],{roughness:1.1,seed:40+k,stroke:'#b9542f',strokeWidth:2.6}));
-    svg.append(r.circle(p2[0],p2[1],7,{roughness:.8,seed:60+k,stroke:'#b9542f',fill:'#b9542f',fillStyle:'solid'}));
+    svg.append(r.curve([p1,[mx,my],p2],{roughness:1.1,seed:40+k,stroke:'#c2185b',strokeWidth:2.6}));
+    svg.append(r.circle(p2[0],p2[1],7,{roughness:.8,seed:60+k,stroke:'#c2185b',fill:'#c2185b',fillStyle:'solid'}));
     const lbl=mk('text',{x:mx,y:my+(Math.abs(a.y-b.y)<10?-6:4),'text-anchor':'middle','font-family':'Kalam, cursive','font-size':15,fill:ink,stroke:paper,'stroke-width':5,'paint-order':'stroke'},l.label);svg.append(lbl)});
   T.forEach(t=>{const p=pos[t.name],c=col(p.i);
     svg.append(r.rectangle(p.x,p.y,p.w,p.h,{roughness:1.2,seed:10+p.i,stroke:ink,strokeWidth:1.8,fill:paper,fillStyle:'solid'}));

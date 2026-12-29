@@ -14,7 +14,7 @@ window.drawLolo=function(el,opt={}){
   if(!window.rough||!el)return;
   const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
   const css=getComputedStyle(document.documentElement),cv=v=>css.getPropertyValue(v).trim()||FALLBACK[v];
-  const ink='#3a2a22',paper='#fffbf2',pink='#f2a0b4',r=rough.svg(el),o={roughness:1.3,seed:opt.seed||5,stroke:ink,strokeWidth:1.8,bowing:1.2};
+  const ink='#1e1c22',paper='#ffffff',pink='#f2a0b4',r=rough.svg(el),o={roughness:1.3,seed:opt.seed||5,stroke:ink,strokeWidth:1.8,bowing:1.2};
   const hand=(g,x,y,a)=>[-0.7,0,0.7].forEach(d=>g.append(r.line(x,y,x+Math.cos(a+d)*5,y+Math.sin(a+d)*5,{...o,strokeWidth:1.4})));
   GILLS.forEach(([v,sd,by,tx,ty],k)=>{const bx=sd*27,c=cv(v),g=mk('g',{class:'lolo-gill',style:`transform-origin:${bx}px ${by}px;animation-delay:${-k*.37}s`});el.append(g);
     g.append(r.curve([[bx,by],[(bx+tx)/2,(by+ty)/2-6],[tx,ty]],{...o,stroke:c,strokeWidth:3.4,roughness:1}));
