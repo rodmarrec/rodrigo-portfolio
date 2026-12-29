@@ -35,7 +35,7 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transpar
 .diawrap{overflow-x:auto;margin:14px 0 6px;-webkit-overflow-scrolling:touch}
 svg.dia{width:100%;min-width:620px;height:auto;display:block}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);margin-top:10px}
-.cols h3{font:700 22px Kalam,cursive;color:var(--path);margin:0 0 4px}
+.cols h3,.story h3{font:700 22px Kalam,cursive;color:var(--path);margin:0 0 4px}.story h3{margin-bottom:10px}
 .cols p{margin:0 0 10px;font-size:15.5px;line-height:1.6}
 .cols ul{margin:0 0 10px;padding-left:18px;font-size:15.5px;line-height:1.55}
 .cols li{margin:5px 0}
@@ -49,6 +49,7 @@ svg.dia{width:100%;min-width:620px;height:auto;display:block}
 .drafts img,.final img{width:100%;height:auto;display:block;border:1.5px solid var(--ink);background:#fff}
 .drafts figcaption,.final figcaption{font:400 15px/1.3 Kalam,cursive;color:var(--mute);margin-top:5px}
 @media (max-width:760px){.cols{grid-template-columns:1fr}.drafts{grid-template-columns:1fr 1fr}.drafts figure:last-child{grid-column:1/-1}}
+.story{margin:20px 0 6px;padding-top:16px;border-top:1.5px dashed var(--line)}.story p{margin:0 0 12px;line-height:1.6}.story p b{color:var(--ink)}
 </style>
 <meta property="og:title" content="Rodrigo Marron · Case files"><meta property="og:description" content="Real projects, real results."><meta property="og:url" content="https://rodrigomarron.com/cases/"><meta property="og:type" content="website">
 <meta property="og:image" content="https://rodrigomarron.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rodrigo Marron, who turns messy processes into simple tools, with Lolo the axolotl and a hand-drawn career map"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://rodrigomarron.com/og.png">
@@ -75,12 +76,12 @@ svg.dia{width:100%;min-width:620px;height:auto;display:block}
     <p class="label">Sheet A-201 · Case file</p>
     <h2>Three onboarding tracks, one platform</h2>
     <p class="meta">Netflix · Business Operations Specialist, Vendor Ops (contract) · 2021 – 2022</p>
-    <div class="big"><div>12 hrs → 1 hr<small>to onboard a batch of 10 linguists</small></div><div>200+<small>users across APAC, EMEA, Americas</small></div><div>3 → 1<small>onboarding tracks</small></div></div>
+    <div class="big"><div>12 hrs → 1 hr<small>to onboard a batch of 10 linguists</small></div><div>200+<small>users across APAC, EMEA, Americas</small></div><div>3 → 1<small>programs on one platform</small></div></div>
     <div class="diawrap"><svg class="dia" data-d="netflix" viewBox="0 0 1000 230" role="img" aria-label="Three separate onboarding tracks merge into one platform"></svg></div>
     <div class="cols">
       <div>
         <h3>The mess</h3>
-        <p>Vendor onboarding for linguists ran as three separate tracks. Three sets of steps, and three teams (Business Operations, Vendor Management and Sourcing) that had never agreed on one set of data standards. Getting a batch of 10 linguists onboarded took about 12 hours.</p>
+        <p>Vendor onboarding for linguists ran as three separate tracks. Three sets of steps, and three teams (Business Operations, Vendor Management and Sourcing) that had never agreed on one set of data standards. Everything lived in one huge spreadsheet that kept slowing down and crashing. Getting a batch of 10 linguists onboarded took about 12 hours.</p>
         <h3>What changed</h3>
         <p>One platform now handles the full intake lifecycle for 200+ users in three regions. A batch of 10 takes about an hour instead of 12.</p>
       </div>
@@ -90,10 +91,18 @@ svg.dia{width:100%;min-width:620px;height:auto;display:block}
           <li>Took the defined scope and worked out the detailed requirements.</li>
           <li>Mapped the roadmap and system blueprint in Miro before building anything.</li>
           <li>Got the three teams to agree on one set of data standards.</li>
-          <li>Built the platform end to end, consolidating the three tracks into one.</li>
+          <li>Built the platform end to end: one shared linguist pool, with each of the three programs keeping its own path.</li>
           <li>Ran training across time zones for the global rollout.</li>
         </ul>
       </div>
+    </div>
+        <div class="story">
+      <h3>How it really went</h3>
+      <p><b>The tool was the bottleneck, not the process.</b> All three onboarding programs ran from one big Excel file that held every linguist. The work itself needed care: each linguist had source and target languages, a role, and the specific content they could access, all set up across several internal tools. One wrong setting could give someone access to the wrong show or the wrong language, so we double and sometimes triple checked everything. On top of that, every checkbox update made the spreadsheet reload, and sometimes it crashed. If someone broke something, only my manager knew how to fix it.</p>
+      <p><b>I did the job before I redesigned it.</b> My manager had already picked Airtable and defined the scope. The how was still open. I was onboarding linguists myself, so I felt the same pain the team did. That's where the small wins came from, like storing each linguist's account ID once so a formula builds direct links into every internal tool. No more searching and waiting for a page to load.</p>
+      <p><b>Three months on paper before building anything.</b> The three programs had to stay separate, but they shared one pool of linguists, and not every vendor supported every program. I spent about three months mapping it in Miro with my manager before touching Airtable. The pushback I got wasn't about the problem, it was about my approach, and working through those questions on the map is how we landed on a design that held up. The build never needed a major redo. The whole project took about nine months, discovery included.</p>
+      <p><b>Working around what Airtable couldn't do yet.</b> This was before Airtable had interfaces. Each vendor needed its own set of views: read-only tracking, offboarding requests, role or language changes, re-evaluations. So I built a faux interface: a PDF made with the Page Designer extension, with color-coded rows of buttons organized by create, read, update and delete, each linking to a shared view. With every vendor needing a dozen or more views, keeping it all up to date was painful.</p>
+      <p><b>What I'd do differently now.</b> Today I'd use interfaces and AI to replace most of those shared views. But with the tools we had, it worked. The rollout went smoothly, and the team got off the spreadsheet for good.</p>
     </div>
     <div class="role"><b>My part:</b> the scope came to me already defined. The detailed requirements, the design and the build were mine.</div>
     <div class="cfoot"><div class="tools"><span class="tag">Airtable</span><span class="tag">Miro</span></div><div class="acts"><a class="btn" href="/?stop=netflix">See it on the map</a><a class="btn" href="/cv/?open=netflix">Open the CV record</a></div></div>
