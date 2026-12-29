@@ -248,7 +248,7 @@ html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
 <div class="tools">
   <div class="vrow"><button class="li mail" type="button">Email me</button><a class="li" href="https://www.linkedin.com/in/rodrigo-marron/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
 <div class="vset"><button id="viewBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="views"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg><span>View</span><b id="viewName">3D</b><em aria-hidden="true">▾</em></button>
-<div class="views" id="views" role="menu" aria-label="Map views" hidden><p class="vgrp">Angle</p><button role="menuitemradio" data-v="plan" aria-pressed="false"><i class="sw sw-plan" aria-hidden="true"></i><span><b>Plan</b><small>Looking straight down</small></span></button><button role="menuitemradio" data-v="iso" aria-pressed="true"><i class="sw sw-iso" aria-hidden="true"></i><span><b>3D</b><small>Tilted, like a model on a table</small></span></button><button role="menuitemradio" data-v="elev" aria-pressed="false"><i class="sw sw-elev" aria-hidden="true"></i><span><b>Elevation</b><small>From the side</small></span></button><p class="vgrp">Drawing style</p><button role="menuitemradio" data-v="cad" aria-pressed="false"><i class="sw sw-cad" aria-hidden="true"></i><span><b>CAD</b><small>Neon layers on black</small></span></button><p class="vgrp">Models and data</p><button role="menuitemradio" data-v="build" aria-pressed="false"><i class="sw sw-build" aria-hidden="true"></i><span><b>Construction sequence</b><small>Watch the career build, year by year</small></span></button><button role="menuitemradio" data-v="section" aria-pressed="false"><i class="sw sw-section" aria-hidden="true"></i><span><b>Section cut</b><small>Skills as layers, over time</small></span></button><button role="menuitemradio" data-v="exploded" aria-pressed="false"><i class="sw sw-exploded" aria-hidden="true"></i><span><b>Exploded axonometric</b><small>One floor per chapter</small></span></button><button role="menuitemradio" data-v="heat" aria-pressed="false"><i class="sw sw-heat" aria-hidden="true"></i><span><b>Heat map</b><small>Where each skill was used most</small></span></button></div></div></div>
+<div class="views" id="views" role="menu" aria-label="Map views" hidden><p class="vgrp">Angle</p><button role="menuitemradio" data-v="plan" aria-pressed="false"><i class="sw sw-plan" aria-hidden="true"></i><span><b>Plan</b><small>Looking straight down</small></span></button><button role="menuitemradio" data-v="iso" aria-pressed="true"><i class="sw sw-iso" aria-hidden="true"></i><span><b>3D</b><small>Tilted, like a model on a table</small></span></button></div></div></div>
   <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
 </div>
 
@@ -346,13 +346,13 @@ html.bp .lbl{stroke:#174a83}html.bp .yrs,html.bp .bpt{fill:#eaf2ff}
 #chat form button{min-height:42px;padding:0 16px;border-radius:21px;border:0;background:var(--ink);color:var(--bg);font:600 14px Inter,sans-serif}
 #chat .fine{padding:0 14px 10px;font-size:11px;color:var(--mute)}
 </style>
-<button class="guide" id="guideBtn" aria-label="Hiring for something? Ask Lolo, my axolotl guide, for a tour tailored to the role"><svg id="guideFace" viewBox="-64 -80 128 140" aria-hidden="true"></svg><span class="say"><b>Hiring for something?</b><small>Tell me the role, I’ll give you a tour</small></span></button>
+<button class="guide" id="guideBtn" aria-label="Ask Lolo, my axolotl guide, about my work"><svg id="guideFace" viewBox="-64 -80 128 140" aria-hidden="true"></svg><span class="say"><b>Ask me anything</b><small>about Rodrigo’s work</small></span></button>
 <div id="toast" role="status" aria-live="polite"></div>
 <section id="chat" aria-label="Ask about Rodrigo">
-  <header><svg id="guideFace2" viewBox="-62 -56 124 112" aria-hidden="true"></svg><div><b>Hiring for something?</b><small>I’m Lolo. Tell me the role and I’ll tailor a tour · <a class="how" data-site href="/lolo/" target="_blank" rel="noopener">How I work</a></small></div><button id="chatClose" aria-label="Close chat">×</button></header>
+  <header><svg id="guideFace2" viewBox="-62 -56 124 112" aria-hidden="true"></svg><div><b>Ask Lolo</b><small>I know his CV, case files and this map · <a class="how" data-site href="/lolo/" target="_blank" rel="noopener">How I work</a></small></div><button id="chatClose" aria-label="Close chat">×</button></header>
   <div class="msgs" id="msgs" aria-live="polite"></div>
   <div class="sugg" id="sugg"></div>
-  <form id="chatForm"><input id="chatIn" maxlength="6000" placeholder="Describe the role, paste a job description, or ask anything…" aria-label="Your question" autocomplete="off"><button>Ask</button></form>
+  <form id="chatForm"><input id="chatIn" maxlength="6000" placeholder="Ask about his work…" aria-label="Your question" autocomplete="off"><button>Ask</button></form>
   <div class="fine">AI answers can be wrong. For anything important, <button type="button" class="mail linkish">email Rodrigo</button> or reach him on LinkedIn.</div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
@@ -995,10 +995,10 @@ const faces=[drawFace(document.getElementById('guideFace'),true),drawFace(docume
 if(!reduce){let gf=0;setInterval(()=>{gf=(gf+1)%3;faces.forEach(b=>b.querySelectorAll(':scope>.fr').forEach((fr,k)=>fr.style.display=k===gf?'':'none'))},380)}
 const chat=document.getElementById('chat'),gBtn=document.getElementById('guideBtn'),msgs=document.getElementById('msgs'),chatIn=document.getElementById('chatIn'),sugg=document.getElementById('sugg');
 const convo=[];let busy=false;
-const SUGG=['Hiring a solutions architect','Hiring for business systems','Check a job description\u2019s fit','Sketch a system for my team','How can I reach him?'];
+const SUGG=['What is he best at?','How has he used AI?','Check a job description\u2019s fit','Sketch a system for my team','How can I reach him?'];
 const SUGG_LINK={'Check a job description\u2019s fit':'/hire/#paste','Sketch a system for my team':'/sketch/'};
 function bubble(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
-function openChat(){chat.classList.add('open');gBtn.classList.add('hide');if(!msgs.children.length){bubble('b','Hi, I\u2019m Lolo the axolotl! Hiring for something? Tell me the role, or paste the job description, and I\u2019ll put together a quick tour of the parts of Rodrigo\u2019s career that fit. You can also just ask me anything about his work.');sugg.innerHTML=SUGG.map(q=>`<button type="button">${esc(q)}</button>`).join('');sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>SUGG_LINK[b.textContent]?location.href=SITE+SUGG_LINK[b.textContent]:ask(b.textContent))}setTimeout(()=>chatIn.focus(),50)}
+function openChat(){chat.classList.add('open');gBtn.classList.add('hide');if(!msgs.children.length){bubble('b','Hi, I\u2019m Lolo the axolotl! Ask me anything about Rodrigo\u2019s work. Hiring? The recruiter view has a job fit check that names the gaps too.');sugg.innerHTML=SUGG.map(q=>`<button type="button">${esc(q)}</button>`).join('');sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>SUGG_LINK[b.textContent]?location.href=SITE+SUGG_LINK[b.textContent]:ask(b.textContent))}setTimeout(()=>chatIn.focus(),50)}
 function closeChat(){chat.classList.remove('open');if(!document.getElementById('key').open)gBtn.classList.remove('hide')}
 gBtn.onclick=openChat;document.getElementById('chatClose').onclick=closeChat;
 document.getElementById('key').addEventListener('toggle',e=>{document.body.classList.toggle('keyopen',e.target.open);if(!chat.classList.contains('open'))gBtn.classList.toggle('hide',e.target.open)});
@@ -1013,7 +1013,7 @@ async function ask(q){if(busy)return;busy=true;sugg.innerHTML='';chatIn.value=''
       d.sources.forEach(id=>{if(id.startsWith('case:')){const a=document.createElement('a');a.href=SITE+'/cases/#'+id.slice(5);a.target='_blank';a.rel='noopener';a.textContent='Case file: '+({netflix:'Netflix',people:'People Inc.',apple:'Apple Music',map:'This map'}[id.slice(5)]||id.slice(5))+' \u2197';sc.append(a)}
         else if(byId[id]){const b=document.createElement('button');b.type='button';b.textContent=byId[id].name;b.onclick=()=>{stopTour();open(id);if(innerWidth<800)closeChat()};sc.append(b)}});
       if(sc.children.length>1)msgs.append(sc)}
-    if(d.tour&&d.tour.length){
+    if(false&&d.tour&&d.tour.length){
       if(d.fit)bubble('b fit','Why he could fit: '+d.fit);
       const b=document.createElement('button');b.className='go tourgo';b.textContent=`Start your tour (${d.tour.length} stops) \u2192`;
       b.onclick=()=>startCustomTour(d.tour);msgs.append(b);
