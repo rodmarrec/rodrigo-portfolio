@@ -28,8 +28,8 @@ export default {
    "endDate": "2026-12",
    "summary": "Senior Solutions Architect in a client-facing role, leading discovery, scoping and delivery of operational systems for enterprise clients.",
    "highlights": [
-    "Delivered a 140-rule automated validation system for a global consumer brand in under 45 days, turning a manual Excel rule set into scripts and AI agents and removing 5 to 8 hours of manual checking per submission.",
-    "Added AI checks that verify intake answers against uploaded PDF evidence, tuning prompts and rules with the client's domain expert after false passes and false flags. A person still reviews anything that needs judgment.",
+    "Built an AI evidence review system the client team uses on every report: for each rule that applies from a 140-rule matrix, AI checks the submitted evidence, decides whether it meets or fails the rule, and gives a confidence score for the decision.",
+    "Extended it to a second report type, where three AI fields check submitted answers against the evidence provided.",
     "Built operational planning and reporting platforms for a global consumer beverage brand, then supported rising adoption and post-launch feature requests across delivery teams.",
     "Delivered a quarterly planning platform with SLA tracking, trend indicators and scripted automations, giving leadership live visibility into bottlenecks.",
     "Designed actual-vs-planned capacity modeling so teams could see where workloads were outpacing plans.",
