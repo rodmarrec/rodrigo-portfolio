@@ -28,7 +28,7 @@ export default {
    "endDate": "2026-12",
    "summary": "Senior Solutions Architect in a client-facing role, leading discovery, scoping and delivery of operational systems for enterprise clients.",
    "highlights": [
-    "Built an AI evidence review system the client team uses on every report: for each rule that applies from a 140-rule matrix, AI checks the submitted evidence, decides whether it meets or fails the rule, and gives a confidence score for the decision.",
+    "Built a 140-rule AI validation system: for each rule that applies, AI checks the submitted evidence and flags what it can't verify. It already saves the client lead time, with a rollout to collectors planned.",
     "Extended it to a second report type, where three AI fields check submitted answers against the evidence provided.",
     "Built operational planning and reporting platforms for a global consumer beverage brand, then supported rising adoption and post-launch feature requests across delivery teams.",
     "Delivered a quarterly planning platform with SLA tracking, trend indicators and scripted automations, giving leadership live visibility into bottlenecks.",
@@ -322,6 +322,6 @@ export default {
  ],
  "meta": {
   "canonical": "https://rodrigomarron.com/resume.json",
-  "lastModified": "2026-12-29"
+  "lastModified": "2026-12-30"
  }
 }

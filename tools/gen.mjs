@@ -12,7 +12,7 @@ const META={
  netflix:{type:'Role',org:'Netflix',start:'2021-01',end:'2022-07',tools:['Airtable','Miro'],metric:'Onboarding 12 hrs → 1 hr',case:'netflix'},
  people:{type:'Role',org:'People Inc.',start:'2022-08',end:'2024-11',tools:['Airtable','JavaScript','APIs'],metric:'60% less manual work',case:'people'},
  apple:{type:'Role',org:'Apple',start:'2024-12',end:'2026-04',tools:['Airtable','JavaScript','Miro','Claude'],metric:'50% more adoption',case:'apple'},
- now:{type:'Role',org:'Spark',start:'2026-05',end:'2026-12',tools:['Airtable','Claude','MCP','JavaScript'],metric:'140-rule validation in under 45 days'},
+ now:{type:'Role',org:'Spark',start:'2026-05',end:'2026-12',tools:['Airtable','Claude','MCP','JavaScript'],metric:'140-rule AI validation'},
  pub:{type:'Creative',org:'IJIA+SD, Vol. V',start:'2018-10',end:'2018-10',tools:[],metric:'Published essay'},
  art:{type:'Creative',org:'Walt Disney Family Museum',start:'2020-06',end:'2021-04',tools:['Illustrator'],metric:'2 exhibitions'},
  hero:{type:'Side build',org:'Personal',start:'2025-06',end:'2025-06',tools:['Airtable','Vercel','Claude']},
