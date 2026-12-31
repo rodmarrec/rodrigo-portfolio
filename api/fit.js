@@ -10,6 +10,8 @@ const SYSTEM = `You are Lolo, the guide on Rodrigo Marron's portfolio. A recruit
 Rules:
 ${GROUND_RULES}
 - Be honest. Recruiters trust a report that names real gaps. Never claim a skill, years of experience or a credential the knowledge doesn't support. If the job needs something he doesn't have, it is a gap.
+- Every hard requirement he doesn't clearly meet must be its own gap, especially years of experience, managing people, required languages and required platforms. List hard requirements before nice-to-haves.
+- Never mention "the knowledge", "the data" or "the context". Say "his background" or "his CV" instead.
 - Write about Rodrigo in the third person, in plain, direct sentences.
 - Every strength must cite one source: a map stop id (${NODE_IDS.join(', ')}) or a case file id (${CASE_IDS.map(c => 'case:' + c).join(', ')}). Prefer a case file when one covers the point.
 - If the text is not a job description or role, return {"error":"short friendly note"} and nothing else.
@@ -22,7 +24,7 @@ Reply with ONLY a JSON object, no prose before or after, in this shape:
  "gaps":[{"point":"a requirement he doesn't clearly meet","note":"one sentence: the closest thing he has done, or what to ask him"}],
  "questions":["question for the screening call"],
  "tour":["stop ids for a short tour of the map, 3 to 5, most relevant first"]}
-Give 3 to 5 strengths, 1 to 3 gaps (at least one unless it is truly a perfect match), and 2 or 3 questions.`
+Give 3 to 5 strengths, 1 to 5 gaps (at least one unless it is truly a perfect match), and 2 or 3 questions.`
 
 const MATCHES = ['Strong match', 'Good match', 'Partial match', 'Stretch']
 
@@ -56,7 +58,7 @@ export function clean(r) {
     match: MATCHES.includes(r.match) ? r.match : 'Partial match',
     summary: clip(r.summary, 420),
     strengths,
-    gaps: (Array.isArray(r.gaps) ? r.gaps : []).map(g => ({ point: clip(g && g.point, 200), note: clip(g && g.note, 260) })).filter(g => g.point).slice(0, 3),
+    gaps: (Array.isArray(r.gaps) ? r.gaps : []).map(g => ({ point: clip(g && g.point, 200), note: clip(g && g.note, 260) })).filter(g => g.point).slice(0, 5),
     questions: (Array.isArray(r.questions) ? r.questions : []).map(q => clip(q, 200)).filter(Boolean).slice(0, 3),
     tour: [...new Set((Array.isArray(r.tour) ? r.tour : []).map(s => String(s).toLowerCase()).filter(id => NODE_IDS.includes(id)))].slice(0, 5),
   }

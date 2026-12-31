@@ -472,7 +472,7 @@ render();
 const FIT={ask:document.querySelector('.fitask'),open:document.getElementById('fitopen'),form:document.getElementById('fitform'),jd:document.getElementById('fitjd'),go:document.getElementById('fitgo'),out:document.getElementById('fitout'),sub:document.getElementById('fitsub'),lolo:document.getElementById('fitlolo')};
 window.drawLolo&&drawLolo(FIT.lolo);window.drawLolo&&drawLolo(document.getElementById('howlolo'),{seed:9,still:true});
 const CASE_REC={netflix:'netflix',people:'people',apple:'apple',map:'site'},CASE_NAME={netflix:'Netflix case file',people:'People Inc. case file',apple:'Apple Music case file',map:'Career map case file'};
-const srcName=id=>id.startsWith('case:')?CASE_NAME[id.slice(5)]||'Case file':(R.find(r=>r.id===id)?.sec==='exp'?`${ORG[id]||R.find(r=>r.id===id).name}`:(R.find(r=>r.id===id)?.name||'See it on the map'));
+const srcName=id=>id.startsWith('case:')?CASE_NAME[id.slice(5)]||'Case file':(R.find(r=>r.id===id)?.sec==='exp'?`${ORG[id]||R.find(r=>r.id===id).name} experience`:(R.find(r=>r.id===id)?.name||'See it on the map'));
 function showForm(on){FIT.form.hidden=!on;FIT.open.hidden=on;if(on)setTimeout(()=>FIT.jd.focus(),50)}
 FIT.open.onclick=()=>showForm(true);document.getElementById('fitcancel').onclick=()=>showForm(false);
 FIT.jd.addEventListener('input',()=>{FIT.go.disabled=FIT.jd.value.trim().length<40;document.getElementById('fitcount').textContent=FIT.jd.value.length.toLocaleString()+' / 8,000'});
