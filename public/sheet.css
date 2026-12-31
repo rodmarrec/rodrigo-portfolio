@@ -1,5 +1,5 @@
 /* Shared look for the CV base, About and Case files: same paper, ink and thread colors as the map. */
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#18171b);--ink:light-dark(#1e1c22,#f2f1f4);--mute:light-dark(#5f5a66,#b5b0bb);--panel:light-dark(#ffffff,#222127);--line:light-dark(#dcdade,#3a3840);--paper:light-dark(#ffffff,#1f1e23);--soft:light-dark(#eeedf0,#2c2a31);--path:light-dark(#c2185b,#ff4f93);--sys:#2f5fb3;--air:#2e9466;--auto:#2aa7bd;--ai:#8a6fd6;--make:#e04f8c;--design:#e2a400}
+:root{color-scheme:dark;--bg:light-dark(#f7f7f5,#18171b);--ink:light-dark(#1e1c22,#f2f1f4);--mute:light-dark(#5f5a66,#b5b0bb);--panel:light-dark(#ffffff,#222127);--line:light-dark(#dcdade,#3a3840);--paper:light-dark(#ffffff,#1f1e23);--soft:light-dark(#eeedf0,#2c2a31);--path:light-dark(#c2185b,#ff4f93);--sys:#2f5fb3;--air:#2e9466;--auto:#2aa7bd;--ai:#8a6fd6;--make:#e04f8c;--design:#e2a400}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
