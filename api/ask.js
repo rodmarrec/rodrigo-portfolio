@@ -45,6 +45,8 @@ export default async function handler(req, res) {
 export function parseReply(text, stop, usage) {
   let node = null, sources = [], fit = ''
   const tour = []
+  // the model sometimes puts its tags at the end of a sentence instead of on their own lines
+  text = String(text || '').replace(/[ \t]*\b(SOURCES?|NODE|TOUR|FIT):/g, '\n$1:')
   let answer = text.split('\n').filter(line => {
     const n = line.match(/^\s*NODE:\s*([a-z]+)\s*$/i)
     if (n) { const id = n[1].toLowerCase(); if (NODE_IDS.includes(id) || SPECIAL.includes(id)) node = id; return false }
